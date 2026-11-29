@@ -599,12 +599,51 @@ header .clock b{white-space:nowrap}@media(max-width:380px){header .clock b{font-
 .onadmin{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}
 .btn.sm,.go.sm{padding:7px 11px;font-size:14px;min-height:0}
 .onrow .go,.onbulk .go{background:var(--navy,#8E1B22)!important;color:#fff!important;border:0;border-radius:10px;font-weight:800;margin-left:0}.onrow .go:hover,.onbulk .go:hover{background:var(--navy2,#B3191B)!important}.onbulk .go{padding:10px 18px;font-size:16px}
-.onkpi{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.onkpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:10px}
+.custid{flex-basis:100%;font-size:13px;margin-top:4px}.custid .btn{margin:2px 4px 0 0}
+.sibnote{border:1px solid #d9c9f3;background:#f6f2fd;border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0;color:#3b2a66}.sibnote .lnk{border:0;background:none;padding:0;font:inherit;font-weight:800;color:#5b3fb0;text-decoration:underline;cursor:pointer}
+.ontabs{contain:inline-size;width:100%;max-width:100%;box-sizing:border-box;display:flex;align-items:stretch;gap:2px;border-bottom:1px solid var(--line);margin:0 0 12px;overflow-x:auto;scrollbar-width:none;background:#fff;border-radius:10px 10px 0 0;padding:0 6px}.ontabs::-webkit-scrollbar{display:none}
+.ont,.ont-back{flex:none;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);padding:12px 12px 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ont:hover{color:var(--ink)}.ont.on{color:#8E1B22;border-bottom-color:#8E1B22}
+.ont-back{color:#8E1B22;padding-right:14px;margin-right:6px;border-right:1px solid var(--line);border-bottom-color:transparent}.ont-back:hover{background:#faf6f1}
+.ont-n{font-size:11.5px;font-weight:800;min-width:20px;padding:1px 7px;border-radius:99px;background:var(--grbg);color:var(--gray);text-align:center;font-variant-numeric:tabular-nums}
+.ont-n.hot{background:#8E1B22;color:#fff}.ont.on .ont-n:not(.hot){background:#f6e3e2;color:#8E1B22}
+.onhome{display:flex;flex-direction:column;gap:12px}
+.onh-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 -4px;font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}.onh-h small{text-transform:none;letter-spacing:0;font-weight:700}
+.onh-badge{font-size:12px;padding:2px 9px;border-radius:99px}.onh-badge.bad{background:var(--rbg);color:var(--rose)}.onh-badge.ok{background:var(--gbg);color:var(--green)}
+.onh-todo{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.onh-td{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);border-left:4px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);min-height:68px}
+.onh-td:hover{box-shadow:0 3px 10px rgba(0,0,0,.06)}.onh-n{font-size:28px;font-weight:800;min-width:34px;text-align:left;color:#b9afa3;font-variant-numeric:tabular-nums}
+.onh-tx{flex:1;min-width:0;display:flex;flex-direction:column}.onh-tx b{font-size:14.5px}.onh-tx small{color:var(--muted);font-size:12.5px;margin-top:2px}.onh-go{font-size:12.5px;font-weight:800;color:var(--red);white-space:nowrap}
+.onh-td.hot{border-left-color:#E0A030}.onh-td.hot .onh-n{color:var(--amber)}.onh-td.bad{border-left-color:var(--rose)}.onh-td.bad .onh-n{color:var(--rose)}
+.onh-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.onh-st{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.onh-st:disabled{cursor:default}
+.onh-st span{font-size:12.5px;font-weight:700;color:var(--muted)}.onh-st b{font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.onh-st small{color:var(--muted);font-size:12px}
+.onh-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}.onh-p{margin:0;padding:12px 14px}
+.onh-ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.onh-ph>b{font-size:15px}
+.onh-seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.onh-seg button{border:0;background:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px;cursor:pointer;color:var(--muted)}.onh-seg button.on{background:#8E1B22;color:#fff}
+.onh-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.onh-sec{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fcfaf7}
+.onh-sec .onh-h{margin:0}.onh-sec .onh-h .unit{text-transform:none;letter-spacing:0;font-weight:500}.onh-sec .onh-h>span{color:var(--ink)}
+.onh-tbl{border-top:1px solid var(--line)}.onh-tbl .onh-row:first-child{border-top:0}
+.onh-no{font-weight:800;font-size:13px;min-width:74px;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}.onh-rush{font-style:normal;font-size:10.5px;font-weight:900;background:var(--rose);color:#fff;border-radius:4px;padding:0 5px;align-self:flex-start}
+.onh-bar2{width:70px;height:6px;border-radius:99px;background:var(--grbg);overflow:hidden;flex:none}.onh-bar2 i{display:block;height:100%;background:var(--green)}
+.onh-dem{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.onh-dem div{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;display:flex;flex-direction:column}.onh-dem span{font-size:12.5px;font-weight:700;color:var(--muted)}.onh-dem b{font-size:17px;font-variant-numeric:tabular-nums}.onh-dem small{font-size:11.5px;color:var(--muted)}
+.onh-f{border:1px solid var(--line);background:#f6f3ee;border-radius:10px;padding:9px 8px;display:flex;flex-direction:column;align-items:flex-start;font:inherit;color:var(--muted);text-align:left}
+.onh-f.has{background:#fff;color:var(--ink)}.onh-f span{font-size:12px;font-weight:700;color:var(--muted)}.onh-f b{font-size:24px;font-variant-numeric:tabular-nums}.onh-f small{font-size:11.5px;color:var(--muted)}.onh-f:not(:disabled){cursor:pointer}
+.onh-bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:6px}.onh-bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}
+.onh-bar i{width:100%;max-width:34px;background:#A8282B;border-radius:5px 5px 2px 2px}.onh-bar small{font-size:11px;font-weight:800;color:var(--ink);min-height:14px}.onh-bar span{font-size:11px;color:var(--muted);font-weight:700}
+.onh-row{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.onh-ph+.onh-row{border-top:0}.onh-row:hover{background:#faf6f1}
+.onh-who{flex:1;min-width:0;display:flex;flex-direction:column}.onh-who small,.onh-amt small{color:var(--muted);font-size:12px;font-weight:400}.onh-amt{display:flex;flex-direction:column;align-items:flex-end;font-weight:800;font-variant-numeric:tabular-nums}
+.onh-pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;min-width:92px;text-align:center}.onh-pill.amber{background:var(--abg);color:var(--amber)}.onh-pill.green{background:var(--gbg);color:var(--green)}.onh-pill.violet{background:var(--vbg,#ece6fb);color:var(--violet,#5b3fb0)}.onh-pill.red{background:var(--rbg);color:var(--rose)}.onh-pill.gray{background:var(--grbg);color:var(--gray)}
+.onh-sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.onh-s{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.onh-s:hover{border-color:#c9b9a6}.onh-s b{font-size:14px}.onh-s small{color:var(--muted);font-size:12px}
+@media(max-width:600px){.onh-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.onh-bar2{display:none}.onh-sec{padding:10px}.onh-amt{display:none}.onkpi{display:flex !important;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.onkpi::-webkit-scrollbar{display:none}.onkpi .kp{flex:0 0 auto;min-width:88px;max-width:112px;padding:7px 6px}.onkpi .kp b{font-size:18px;min-height:20px}.onkpi .kp span{font-size:11.5px;line-height:1.2}}
 .onkpi .kp{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit;color:var(--ink)}
 .onkpi .kp i{font-style:normal;font-size:18px}.onkpi .kp b{font-size:22px;line-height:1.1;min-height:24px}.onkpi .kp span{font-size:12.5px;color:var(--muted);font-weight:700;text-align:center}
 .onkpi .kp.hot b{color:var(--rose)}.onkpi .kp.warn b{color:var(--amber)}.onkpi .kp.ok b{color:var(--green)}
 .onkpi .kp.on{border:2px solid var(--navy,#8E1B22);background:var(--skyl,#FDEDEC);box-shadow:0 2px 8px rgba(142,27,34,.15)}
-.ontools{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ontools{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.ontools #onq{flex:1 1 220px;min-width:0}
 #onq{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
 .selall{white-space:nowrap;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
 .onhint{font-size:13.5px;color:var(--muted);margin:2px 4px 10px}
@@ -1382,7 +1421,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 5:10 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 7:00 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -1512,6 +1551,17 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const r2=n=>Math.round(n*100)/100;
 const fmt=n=>(+r2(n)).toLocaleString('en-US',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ONLINE orders are fresh, prepared ON the delivery day: they show in Preparation from 5:00 AM (ONL_REL) that day — no queue, no Proceed.
+   Order: RUSH first, then first confirmed = first prepared (order no.). Before 5:00 AM they wait in 🛒 Online › Preparation monitoring. */
+const ONL_REL='05:00',relOK=o=>!o||!o.online||o.delivery<today()||(o.delivery===today()&&hm(new Date())>=ONL_REL);
+const onPrepKey=o=>o&&o.online?(o.online.rush?1:2)*1e13+(o.online.verifiedAt||o.online.placedAt||9e12):0;
+const onNo=o=>o.online.no||'Online';
+/* 👥 same customer, several orders (separate checkouts): kept as separate orders, but shown together so they are prepared, checked and delivered as ONE stop */
+const custKey=o=>o.online&&o.online.cust?'c:'+o.online.cust:'n:'+String(o.customer||'').trim().toUpperCase();
+const sibsOf=o=>db.orders.filter(x=>x!==o&&x.id!==o.id&&custKey(x)===custKey(o)&&x.delivery===o.delivery&&!x.closed&&!(x.online&&x.online.status!=='confirmed')&&!(x.delivered&&x.delivered.result));
+const pendSibs=o=>db.orders.filter(x=>x.id!==o.id&&x.online&&x.online.status==='pending'&&custKey(x)===custKey(o));
+function sibNote(o,st){const L=sibsOf(o);if(!L.length)return '';const all=[o].concat(L),cod=all.filter(x=>x.online&&x.online.pay==='cod'&&!x.delivered),codT=cod.reduce((a,x)=>a+(+(x.online.total!=null?x.online.total:x.online.subtotal)||0),0);
+  return `<div class="sibnote"><b>Same customer · ${all.length} orders for ${day(o.delivery)}</b> — ${L.map(x=>`<button class="lnk" data-jump="${x.id}">${esc(x.online?onNo(x):'order '+(x.dr?x.dr.no:''))}</button>`).join(' · ')}<br>${st==='way'||st==='disp'?'Deliver in <b>one stop</b>.':'Prepare and pack together — deliver in <b>one stop</b>.'}${cod.length>1?` Rider collects <b>${peso(codT)}</b> in total (COD: ${cod.map(x=>esc(onNo(x))).join(' + ')}).`:''}</div>`}
 const placedToday=o=>!!(o.online&&o.online.placedAt)&&iso(new Date(o.online.placedAt))===iso(new Date());
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pISO=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -1616,7 +1666,7 @@ function merge(cur,b,cli){
     if(!bi){if(!oi)items.push(ci);return} if(!oi)return;
     keysOf(ci,bi).forEach(f=>{if(!eqv(ci[f],bi[f]))oi[f]=ci[f]===undefined?null:ci[f]})});
   out.items=items; return out}
-let bulkNames=[];const isBulkCust=o=>!o.online&&bulkNames.includes(String(o.customer||'').trim().toUpperCase());
+let bulkNames=[],CUSTS=[];const isBulkCust=o=>!o.online&&(o.custId&&CUSTS.length?(CUSTS.find(c=>c.id===o.custId)||{}).t==='bulk':bulkNames.includes(String(o.customer||'').trim().toUpperCase()));
 let settings={stdBefore:'08:00',okUntil:'08:59',prepBy:'14:00'};
 // RULE: orders are prepared the DAY BEFORE delivery (by settings.prepBy). On delivery day the team only double-checks and dispatches.
 const prepBy=()=>settings.prepBy||'14:00';
@@ -1631,10 +1681,10 @@ function prepWarn(o){ // only for orders still being prepared
     if(o.delivery>td)return{k:'std',m:'⏰ Carry-over · PRIORITY '+day(o.delivery)+' early — before '+b4};
     if(o.delivery===td)return hm(new Date())<settings.stdBefore?{k:'ok',m:'⏰ Carry-over · PRIORITY — prepare now, before '+b4}:{k:'crit',m:'🔴 Carry-over not prepared — past '+b4};
     return{k:'crit',m:'🔴 Carry-over not prepared — was due '+day(o.delivery)}} // additional order: no day-before rule — the dispatch target time shows instead
-  if(o.online){const q=o.online.queue?'Queue #'+o.online.queue:'Online';const td=today(); // online: prepared ON the delivery day, first come first served
+  if(o.online){const q=(o.online.rush?'RUSH · ':'')+onNo(o);const td=today(); // online: prepared ON the delivery day from 5:00 AM, first confirmed first
     if(o.delivery<td)return{k:'crit',m:'🔴 '+q+' — was due '+day(o.delivery)};
     if(o.delivery===td)return{k:'ok',m:'🛒 '+q+' · prepare today'};
-    return{k:'std',m:'🛒 '+q+' · prepare on '+day(o.delivery)}}
+    return{k:'std',m:'🛒 '+q+' · prepare on '+day(o.delivery)+' from 5:00 AM'}}
   const due=prepDue(o),now=Date.now(),added=(o.online&&o.online.verifiedAt)||o.createdAt,addedLate=added&&added>due;
   if(now>due){if(addedLate)return{k:'ok',m:'⚖️ Added late — prepare now'};
     const byDue=o.items.filter(i=>!isCR(i)&&!i.carryFrom&&actualVal(i)!=null&&(i.at||i.prepAt)&&(i.at||i.prepAt)<=due).length;     // some items ready by the standard time = INCOMPLETE (not late)
@@ -1702,7 +1752,7 @@ async function flush(){
     if(pin&&pin===mgrPinForSync)mgrPinForSync=null;
     const sent={};changes.forEach(c=>sent[c.order.id]=c.order);
     r.orders.forEach(m=>{const k=db.orders.findIndex(o=>o.id===m.id),s=sent[m.id];
-      if(k>=0){const l=db.orders[k];db.orders[k]=J(l)===J(s)?m:merge(m,s,l)}
+      if(k>=0){const l=db.orders[k];db.orders[k]=J(l)===J(s)?m:merge(m,s,l)}else db.orders.push(m);   // a delete the server refused (online / billed order) comes back
       base[m.id]=J(m)});
     changes.forEach(c=>{if(c.base&&!r.orders.some(m=>m.id===c.order.id)){db.orders=db.orders.filter(o=>o.id!==c.order.id);delete base[c.order.id]}});
     (r.deleted||[]).forEach(id=>delete base[id]);
@@ -1735,7 +1785,7 @@ async function poll(){
   poll.k=(poll.k||0)+1;
   if(poll.k%4!==1&&await pollSb()){uploadPending();if(session)pollTimer=setTimeout(poll,document.hidden?30000:4000);return}
   try{const r=await api('api_load',session.token,ver);if(r&&r.tgPend)setTimeout(()=>tgShots(r.tgPend),50);
-    if(r.settings)settings=r.settings;if(r.bulk)bulkNames=r.bulk;if(r.stock)setInv(r.stock);
+    if(r.settings)settings=r.settings;if(r.bulk)bulkNames=r.bulk;if(r.custs)CUSTS=r.custs;if(r.stock)setInv(r.stock);
     if(r.me)r.me.role=normRole(r.me.role);if(r.me&&me&&(r.me.role!==me.role||r.me.name!==me.name)){me=r.me;session.user=r.me;localStorage.setItem(SESS,J(session))}
     if(!r.same){applyServer(r.orders);ver=r.ver;renderSafe();if(STOCKV.includes(view)&&!cart.length&&!poEdit&&!recvId&&!document.querySelector('.modal.on')&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list')))renderStock(view,true)}
     setSync('ok'); uploadPending();
@@ -2196,7 +2246,7 @@ function land(){ // open the screen of the process the person chose
   try{if(me&&!localStorage.getItem('dp_help_'+me.role))setTimeout(helpDialog,600)}catch(e){}
   if(!proc||!PROCS[proc]){if(me.role==='cashier'){view='pos';render()}return}const P=PROCS[proc];view=P.view;dateF=null;openId=null;render();
   if(proc==='paste'&&can('paste'))setTimeout(()=>$('#newbtn').click(),300);
-  if(proc==='prep'){const qn=o=>o.online?(o.online.queue||999):0;const srt=db.orders.filter(o=>live(o)&&stage(o)==='prep'&&check(o).notPrep.length).sort((a,b)=>a.delivery.localeCompare(b.delivery)||qn(a)-qn(b));if(srt[0]){openId=srt[0].id;render()}}
+  if(proc==='prep'){const qn=onPrepKey;const srt=db.orders.filter(o=>live(o)&&stage(o)==='prep'&&relOK(o)&&check(o).notPrep.length).sort((a,b)=>a.delivery.localeCompare(b.delivery)||qn(a)-qn(b));if(srt[0]){openId=srt[0].id;render()}}
   if(proc==='disp'){const r=db.orders.find(o=>stage(o)==='prep'&&!check(o).notPrep.length);if(r){openId=r.id;render()}}
 }
 function start(fresh){
@@ -2350,11 +2400,11 @@ function render(){try{if(me)sessionStorage.setItem('fms_here',J({u:me.id,v:view,
   $('#links').style.display='';document.querySelectorAll('#links button:not(#l-help)').forEach(b=>b.style.display=can('admin')?'':'none');
   const by=k=>db.orders.filter(o=>live(o)&&stage(o)===k);
   const onl=db.orders.filter(o=>o.online).sort((a,b)=>(a.online.status==='pending'?0:1)-(b.online.status==='pending'?0:1)||(b.online.placedAt||0)-(a.online.placedAt||0));
-  const qn=o=>o.online?(o.online.queue||999):0;
+  const qn=onPrepKey;
   const srt=(a,b)=>a.delivery.localeCompare(b.delivery)||qn(a)-qn(b)||(a.time||'99').localeCompare(b.time||'99');
   // Delivered / Undelivered = THIS MONTH only (count starts again on the 1st). Older months: 📦 Monthly report.
   const mk=today().slice(0,7),inMonth=t=>t&&iso(new Date(t)).slice(0,7)===mk,MONN=MON[+mk.slice(5,7)-1];
-  const prep=by('prep').sort(srt), way=by('way').sort(srt), del=by('delivered').filter(o=>inMonth(o.delivered.at)).sort((a,b)=>b.delivered.at-a.delivered.at);
+  const prep=by('prep').filter(relOK).sort(srt), way=by('way').sort(srt), del=by('delivered').filter(o=>inMonth(o.delivered.at)).sort((a,b)=>b.delivered.at-a.delivered.at);
   const und=[];db.orders.forEach(o=>{if(o.delivery.slice(0,7)!==mk)return;o.items.forEach(i=>{if(i.short&&i.short.d==='forfeit')und.push({o,i})})});
   und.sort((a,b)=>b.o.delivery.localeCompare(a.o.delivery));
   const nFail=del.filter(o=>!okDel(o)).length,delLbl='Delivered · '+MONN,delOK=del.filter(okDel);
@@ -2441,10 +2491,10 @@ function render(){try{if(me)sessionStorage.setItem('fms_here',J({u:me.id,v:view,
     if(tm.length||stale.length)banner+=`<div class="prepbar${(late&&notDone.length)||stale.length?' late':''}"><b>⚖️ Prepare today</b><span class="unit">standard time: tomorrow's orders ready by ${t24(prepBy())} today · after that: some items ready = 🟡 Incomplete (finish before dispatch) · nothing ready = 🔴 LATE PREPARATION</span><span style="flex:1"></span>
       ${tm.length?`<em class="dtag ${notDone.length?(late?'dt-crit':'dt-ok'):'dt-std'}">${tm.length-notDone.length} of ${tm.length} order(s) for ${day(tmr0)} prepared</em>`:''}
       ${stale.length?`<em class="dtag dt-crit">🔴 ${stale.length} order(s) for today or earlier still not prepared</em>`:''}</div>`;
-    const oq=db.orders.filter(o=>live(o)&&o.online&&!o.dispatched&&o.delivery<=td0).sort((a,b)=>a.delivery.localeCompare(b.delivery)||(a.online.queue||999)-(b.online.queue||999));
-    if(oq.length){const left=oq.filter(o=>check(o).notPrep.length);banner+=`<div class="prepbar" style="border-left-color:#7c3aed"><b>🛒 Online orders today</b><span class="unit">prepared today, first come first served (queue = order of Sales confirmation)</span><span style="flex:1"></span>
-      ${oq.map(o=>`<em class="dtag ${check(o).notPrep.length?(o.delivery<td0?'dt-crit':'dt-ok'):'dt-std'}" data-jump="${o.id}" style="cursor:pointer">#${o.online.queue||'?'} ${esc(o.customer)}${check(o).notPrep.length?'':' ✓'}</em>`).join('')}
-      ${left.length?`<em class="dtag addt">Next: #${left[0].online.queue||'?'}</em>`:'<em class="dtag dt-std">All prepared</em>'}</div>`}}
+    const oq=db.orders.filter(o=>live(o)&&o.online&&!o.dispatched&&o.delivery<=td0&&relOK(o)).sort((a,b)=>a.delivery.localeCompare(b.delivery)||onPrepKey(a)-onPrepKey(b));
+    if(oq.length){const left=oq.filter(o=>check(o).notPrep.length);banner+=`<div class="prepbar" style="border-left-color:#7c3aed"><b>🛒 Online orders today</b><span class="unit">fresh, prepared today from 5:00 AM — first confirmed, first prepared · RUSH first</span><span style="flex:1"></span>
+      ${oq.map(o=>`<em class="dtag ${check(o).notPrep.length?(o.delivery<td0?'dt-crit':'dt-ok'):'dt-std'}" data-jump="${o.id}" style="cursor:pointer">${o.online.rush?'RUSH · ':''}${esc(onNo(o))} ${esc(o.customer)}${check(o).notPrep.length?'':' ✓'}</em>`).join('')}
+      ${left.length?`<em class="dtag addt">Next: ${esc(onNo(left[0]))}</em>`:'<em class="dtag dt-std">All prepared</em>'}</div>`}}
   if(view==='prep'){const ld=[];prep.forEach(o=>o.items.forEach(i=>{if(i.carryFrom&&!isCR(i)&&o.delivery<=td0)ld.push({o,i})/* only items still owed TODAY; next-day carry-overs are in Short deliveries */}));
     if(ld.length)banner=`<div class="ldbox"><b>⏰ Late deliveries — not delivered yet · PRIORITY: deliver later today</b>${ld.map(({o,i})=>`<div data-jump="${o.id}">${esc(i.product)} <b>${fmt(i.qty)} ${esc(i.unit)}</b> → <b>${longDay(o.delivery)}</b> <span class="unit">(from ${day(i.carryFrom)} order · ${status(i).t})</span></div>`).join('')}</div>`}
   const byDay=[];list.forEach(o=>{let g=byDay[byDay.length-1];if(!g||g.d!==o.delivery){g={d:o.delivery,L:[]};byDay.push(g)}g.L.push(o)});
@@ -2546,7 +2596,7 @@ async function feesDialog(){
   $('#fsave').onclick=async()=>{const list=[...document.querySelectorAll('#flist tr')].map(tr=>({area:tr.querySelector('.fa').value.trim(),fee:tr.querySelector('.ff').value})).filter(x=>x.area);
     $('#fsave').disabled=true;try{await api('api_saveAreas',session.token,list);await api('api_saveFreeKg',session.token,$('#freekg').value);box.classList.remove('on');toast('Delivery fees saved — the shop site shows them now')}catch(e){alert('Could not save: '+errMsg(e))}$('#fsave').disabled=false};
 }
-let onF='todo',onQ='';const onSel=new Set(),onOpen=new Set();
+let onF='home',onQ='';const onSel=new Set(),onOpen=new Set();
 const telOf=ph=>String(ph||'').replace(/[^\d+]/g,'');
 const smsBody=(o)=>{const ol=o.online;return `Hi ${o.customer}! This is 3F Meatshop. Confirming your order ${ol.no||''} (${o.items.length} item(s), ${onTot(ol)}${ol.pay==='cod'?', cash on delivery':''}) for delivery TODAY. Please reply YES to confirm. Thank you!`};
 const tries=ol=>(ol.calls||[]).length;
@@ -2559,7 +2609,7 @@ function onlineGroups(list){
     pay:todo.filter(o=>o.online.pay!=='cod'),
     noans:todo.filter(o=>tries(o.online)),
     tmr:pend.filter(placedToday),
-    done:list.filter(o=>o.online.status==='confirmed'&&o.online.verifiedAt&&iso(new Date(o.online.verifiedAt))===td).sort((a,b)=>(a.online.queue||0)-(b.online.queue||0)),
+    done:list.filter(o=>o.online.status==='confirmed'&&o.online.verifiedAt&&iso(new Date(o.online.verifiedAt))===td).sort((a,b)=>onPrepKey(a)-onPrepKey(b)),
     all:list.slice().sort((a,b)=>(b.online.placedAt||0)-(a.online.placedAt||0)).slice(0,80)};
 }
 // 🌐 3F ONLINE MEATSHOP (Supabase) — sync status for the manager
@@ -2588,18 +2638,100 @@ function onQueueHTML(list){const td=iso(new Date()),tm=(()=>{const d=new Date();
      ${mgr?`<button class="btn sm" data-onqup="${i}" ${i?'':'disabled'}>▲</button><button class="btn sm" data-onqdn="${i}" ${i<L.length-1?'':'disabled'}>▼</button>`:''}</div>`}).join('')
      :'<div class="empty">No confirmed online order for this day yet.</div>'}
    ${L.length&&mgr?`<div class="row-end" style="margin-top:10px"><button class="btn" data-onqsave>💾 Save order only</button><button class="go" data-onqgo>✅ Proceed — send ${waiting||L.length} to preparation</button></div>`:L.length?'<div class="unit">Only the Manager can set the queue.</div>':''}</div>`}
+/* 🏠 ONLINE OVERVIEW — the landing page of 🛒 Online (like a seller centre home): what needs action now, today at a glance,
+   the delivery flow, last 7 days, latest orders and shortcuts. Every card opens the list that does the job. */
+let onHD='';
+/* ONLINE OVERVIEW — landing page of Online. Two clear parts:
+   1) FOR CONFIRMATION (Sales): new orders to call / check.
+   2) PREPARATION MONITORING (Operations): confirmed online orders on their delivery day — waiting for 5:00 AM → preparing → ready → out → delivered,
+      plus tomorrow's demand per product (for purchasing / receiving). Then stock alerts, today, last 7 days, latest orders, shortcuts. No icons. */
+function onHomeHTML(list){
+  const td=iso(new Date()),tmD=(()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d)})(),dOf=t=>t?iso(new Date(t)):'',G=onlineGroups(list);
+  const amt=o=>{const ol=o.online;return +(ol.total!=null?ol.total:(ol.subtotal||0))||0},live=o=>o.online.status!=='cancelled',sum=L=>L.reduce((a,o)=>a+amt(o),0);
+  const P=(ST&&ST.products)||null,onP=P?P.filter(p=>p.on):[],na=onP.filter(p=>p.na),out=onP.filter(p=>!p.na&&+p.avail<=0);
+  const names=L=>L.slice(0,3).map(p=>esc(p.name)).join(', ')+(L.length>3?' and '+(L.length-3)+' more':'');
+  const card=x=>`<button class="onh-td ${x.c}" ${x.go}><span class="onh-n">${x.n}</span><span class="onh-tx"><b>${x.t}</b><small>${x.s}</small></span>${x.b?`<span class="onh-go">${x.b} ›</span>`:''}</button>`;
+  const badge=n=>`<small class="onh-badge ${n?'bad':'ok'}">${n?n+' need'+(n>1?'':'s')+' action':'All caught up'}</small>`;
+  // ---- 1) FOR CONFIRMATION
+  const multi=(()=>{const m={};G.todo.forEach(o=>{const k=o.online.cust||o.customer;m[k]=(m[k]||0)+1});return Object.values(m).filter(n=>n>1).length})();
+  const conf=[
+    {n:G.todo.length,t:'New orders to confirm',s:G.todo.length?[G.cod.length?`${G.cod.length} COD to call`:'',G.pay.length?`${G.pay.length} payment${G.pay.length>1?'s':''} to check`:'',G.noans.length?`${G.noans.length} not answering`:''].filter(Boolean).join(' · ')+(multi?` · ${multi} customer${multi>1?'s':''} with several orders`:''):'No new orders waiting',go:'data-onf="todo"',b:'Confirm',c:G.todo.length?'hot':''},
+    {n:G.tmr.length,t:'Placed today · not confirmed yet',s:G.tmr.length?'Confirm today — delivered tomorrow':'None waiting',go:'data-onf="tmr"',b:'View',c:''},
+    {n:G.done.length,t:'Confirmed today',s:G.done.length?'Go to Preparation at 5:00 AM on their delivery day':'Nothing confirmed today yet',go:'data-onf="done"',b:'View',c:''}];
+  // ---- 2) PREPARATION MONITORING
+  const HD=onHD||(new Date().getHours()<15||list.some(o=>o.delivery===td&&live(o)&&o.online.status==='confirmed'&&!o.delivered)?td:tmD);
+  const late=list.filter(o=>live(o)&&o.online.status==='confirmed'&&!o.dispatched&&!o.closed&&o.delivery&&o.delivery<td);
+  const mon=list.filter(o=>o.online.status==='confirmed'&&o.delivery===HD&&!o.closed).concat(HD===td?late:[]).sort((a,b)=>(a.delivery<td?0:1)-(b.delivery<td?0:1)||onPrepKey(a)-onPrepKey(b));
+  const stOf=o=>{const c=check(o),tot=o.items.length,st=stage(o);
+    if(st==='delivered')return o.delivered.result?['Returned / not delivered','red',4]:['Delivered','green',4];
+    if(st==='way')return ['Out for delivery','violet',3];
+    if(!relOK(o))return [o.delivery===td?'Waiting · 5:00 AM':'Waiting · '+day(o.delivery)+' 5:00 AM','gray',0];
+    if(c.notPrep.length)return [`Preparing ${c.prepared}/${tot}`,o.delivery<td?'red':'amber',1];
+    if(c.pend.length)return ['Needs manager approval','red',1];
+    if(c.unchecked.length)return ['Prepared · to check','amber',2];
+    if(needBill(o))return ['For billing','amber',2];
+    return ['Ready to dispatch','green',2]};
+  const grp=[0,1,2,3,4].map(k=>mon.filter(o=>stOf(o)[2]===k));
+  const custN=o=>mon.filter(x=>(x.online.cust||x.customer)===(o.online.cust||o.customer)).length;
+  const dem=(()=>{const m={};list.filter(o=>o.online.status==='confirmed'&&o.delivery===tmD&&!o.closed).forEach(o=>o.items.forEach(i=>{if(isCR(i))return;const k=i.product+'|'+i.unit;m[k]=m[k]||{p:i.product,u:i.unit,q:0,n:0};m[k].q+=+i.qty||0;m[k].n++}));return Object.values(m).sort((a,b)=>b.q-a.q)})();
+  const monAct=late.length+grp[1].filter(o=>o.delivery<=td).length;
+  // ---- stock, today, 7 days, latest
+  const newT=list.filter(o=>dOf(o.online.placedAt)===td),delT=list.filter(o=>o.delivered&&!o.delivered.result&&dOf(o.delivered.at)===td);
+  const cxT=list.filter(o=>o.online.status==='cancelled'&&dOf(o.online.cancelledAt)===td),cxC=cxT.filter(o=>o.online.cancelledBy==='Customer').length;
+  const tile=(l,n,s,go)=>`<button class="onh-st" ${go||'disabled'}><span>${l}</span><b>${n}</b><small>${s||'&nbsp;'}</small></button>`;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=iso(d),L=list.filter(o=>live(o)&&dOf(o.online.placedAt)===k);return {k,n:L.length,s:sum(L),lab:i===6?'Today':d.toLocaleDateString('en-PH',{weekday:'short'})}});
+  const mx=Math.max(1,...days.map(x=>x.s)),wk=days.reduce((a,x)=>a+x.s,0),wn=days.reduce((a,x)=>a+x.n,0);
+  const last=list.slice().sort((a,b)=>(b.online.placedAt||0)-(a.online.placedAt||0)).slice(0,6);
+  const lstOf=o=>{const ol=o.online;return ol.status==='pending'?['To confirm','amber']:ol.status==='cancelled'?['Cancelled'+(ol.cancelledBy==='Customer'?' by customer':''),'gray']:stOf(o)};
+  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':day(dOf(t))};
+  const mgr=me&&me.role==='manager',adm=can('admin');
+  const sc=[[adm,'feesbtn','Delivery fees','Fee per barangay'],[adm,'bulkbtn2','Bulk buyer accounts','KUI and other bulk logins'],[true,'','Online products','Show, hide, unavailable today','data-onprods="1"'],[adm,'sbbtn','Online shop sync','Is the shop up to date?'],[mgr,'','Online sales report','By barangay, customer, payment','data-onrep="1"']].filter(x=>x[0]);
+  const stk=[{n:P?out.length:'–',t:'Out of stock but shown online',s:P?(out.length?names(out):'All online products have stock'):'Tap to check',go:'data-onprods="1"',b:'Products',c:P&&out.length?'bad':''},
+    {n:P?na.length:'–',t:'Unavailable today',s:P?(na.length?names(na):'Every online product can be ordered'):'Tap to check',go:'data-onprods="1"',b:'Change',c:''}];
+  return `<div class="onhome">
+   <section class="onh-sec"><div class="onh-h"><span>1 · For confirmation</span><small class="unit">Sales — call COD customers, check payments</small>${badge(G.todo.length)}</div>
+    <div class="onh-todo">${conf.map(card).join('')}</div></section>
+
+   <section class="onh-sec"><div class="onh-h"><span>2 · Preparation monitoring</span><small class="unit">Operations — fresh, prepared on the delivery day from 5:00 AM</small>${badge(monAct)}</div>
+    <div class="panel onh-p"><div class="onh-ph"><b>${longDay(HD)}</b><span class="unit">${mon.length} online order${mon.length===1?'':'s'}${late.length&&HD===td?` · <b style="color:var(--rose)">${late.length} late from earlier days</b>`:''}</span><span style="flex:1"></span><div class="onh-seg"><button class="${HD===td?'on':''}" data-onhd="${td}">Today</button><button class="${HD===tmD?'on':''}" data-onhd="${tmD}">Tomorrow</button></div></div>
+     <div class="onh-flow">${[['Waiting for 5:00 AM',grp[0]],['Preparing',grp[1]],['Ready / checking',grp[2]],['Out for delivery',grp[3]],['Delivered',grp[4]]].map(([t,L],i)=>`<div class="onh-f${L.length?' has':''}"><span>${t}</span><b>${L.length}</b><small>${L.length?peso(sum(L)):'&nbsp;'}</small></div>`).join('')}</div>
+     ${mon.length?`<div class="onh-tbl">${mon.map(o=>{const s=stOf(o),n=custN(o),c=check(o);return `<button class="onh-row" ${relOK(o)&&o.online.status==='confirmed'?`data-jump="${o.id}"`:`data-onlast="${o.id}"`}><span class="onh-no">${o.online.rush?'<em class="onh-rush">RUSH</em>':''}${esc(onNo(o))}</span><span class="onh-who"><b>${esc(o.customer)}</b><small>${o.items.length} item${o.items.length>1?'s':''} · ${o.online.pay==='cod'?'COD '+peso(amt(o)):'Paid '+peso(amt(o))}${o.delivery<td?' · <b style="color:var(--rose)">due '+day(o.delivery)+'</b>':''}${n>1?` · <b>same customer: ${n} orders</b>`:''}</small></span><span class="onh-bar2"><i style="width:${Math.round((o.items.length?c.prepared/o.items.length:0)*100)}%"></i></span><span class="onh-pill ${s[1]}">${s[0]}</span></button>`}).join('')}</div>`:`<div class="empty">No confirmed online orders for ${longDay(HD)}.</div>`}
+    </div>
+    <div class="panel onh-p"><div class="onh-ph"><b>Tomorrow's online demand</b><span class="unit">${longDay(tmD)} · for purchasing &amp; receiving — confirmed orders only</span></div>
+     ${dem.length?`<div class="onh-dem">${dem.map(x=>`<div><span>${esc(x.p)}</span><b>${qf(x.q)} ${esc(x.u)}</b><small>${x.n} order${x.n>1?'s':''}</small></div>`).join('')}</div>`:'<div class="unit">No confirmed online orders for tomorrow yet.</div>'}</div>
+   </section>
+
+   <section class="onh-sec"><div class="onh-h"><span>Stock for the shop</span></div><div class="onh-todo">${stk.map(card).join('')}</div></section>
+
+   <section class="onh-sec"><div class="onh-h"><span>Today</span><small class="unit">${longDay(td)}</small></div>
+    <div class="onh-stats">${tile('New orders',newT.length,newT.length?peso(sum(newT.filter(live))):'','data-onf="all"')}${tile('Delivered today',delT.length,delT.length?peso(sum(delT)):'')}${tile('Cancelled today',cxT.length,cxT.length?`${cxC} by customer · ${cxT.length-cxC} by shop`:'','data-onf="all"')}${tile('Last 7 days',wn,peso(wk))}</div>
+    <div class="onh-two">
+     <div class="panel onh-p"><div class="onh-ph"><b>Last 7 days</b><span style="flex:1"></span><span class="unit"><b>${wn}</b> orders · <b>${peso(wk)}</b></span></div>
+      <div class="onh-bars">${days.map(x=>`<div class="onh-bar" title="${esc(day(x.k))}: ${x.n} order(s) · ${peso(x.s)}"><small>${x.n||''}</small><i style="height:${Math.max(x.s?6:2,Math.round(x.s/mx*100))}%"></i><span>${x.lab}</span></div>`).join('')}</div>
+      <div class="unit" style="margin-top:6px">Orders placed online, cancelled ones not counted</div></div>
+     <div class="panel onh-p"><div class="onh-ph"><b>Latest orders</b><span style="flex:1"></span><button class="btn sm" data-onf="all">See all ›</button></div>
+      ${last.length?last.map(o=>{const ol=o.online,s=lstOf(o);return `<button class="onh-row" data-onlast="${o.id}"><span class="onh-who"><b>${esc(o.customer)}</b><small>${esc(ol.no||'')}${ol.area?' · '+esc(ol.area):''} · ${ago(ol.placedAt)}</small></span><span class="onh-amt">${peso(amt(o))}<small>${ol.pay==='cod'?'COD':ol.pay==='bank'?'Bank':'GCash / Maya'}</small></span><span class="onh-pill ${s[1]}">${s[0]}</span></button>`}).join(''):'<div class="empty">No online orders yet.</div>'}</div>
+    </div></section>
+
+   <section class="onh-sec"><div class="onh-h"><span>Shortcuts</span></div>
+    <div class="onh-sc">${sc.map(([_,id,t,s,at])=>`<button class="onh-s" ${id?`id="${id}"`:''} ${at||''}><b>${t}</b><small>${s}</small></button>`).join('')}<a class="onh-s" href="https://www.3fmeatshop.com" target="_blank" rel="noopener" style="text-decoration:none"><b>Open the shop ↗</b><small>See it as a customer</small></a></div></section>
+  </div>`;
+}
 function onlineHTML(list){
   const admin=can('admin')?'<div class="onadmin"><button class="btn sm" id="feesbtn">🚚 Delivery fees</button><button class="btn sm" id="bulkbtn2">🏢 Bulk buyer accounts</button><button class="btn sm" id="sbbtn">🌐 Online shop sync</button></div>':'';
   const G=onlineGroups(list),tmr=(()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d)})();
-  const F=[['todo','⏳','To confirm',G.todo.length,'hot'],['cod','📞','COD · call',G.cod.length,''],['pay','🏦','Check payment',G.pay.length,''],['noans','📵','No answer',G.noans.length,'warn'],['tmr','🕑','Placed today · deliver tmrw',G.tmr.length,'mute'],['queue','🔢','Queue · set & proceed',list.filter(o=>o.online.status==='confirmed'&&o.online.released===false&&stage(o)==='prep').length,list.some(o=>o.online.status==='confirmed'&&o.online.released===false&&stage(o)==='prep')?'hot':'mute'],['done','✅','Confirmed today',G.done.length,'ok'],['all','📋','All',null,'mute']];
-  if(!F.some(f=>f[0]===onF))onF='todo';
-  if(onF==='queue')return `${admin}<div class="onkpi">${F.map(([k,ic,l,n,c])=>`<button class="kp ${c}${onF===k?' on':''}" data-onf="${k}"><i>${ic}</i><b>${n==null?'':n}</b><span>${l}</span></button>`).join('')}</div>${onQueueHTML(list)}`;
+  const onTabs=F=>`<nav class="ontabs" role="tablist">${F.map(([k,ic,l,n,c])=>k==='home'?`<button class="ont-back" data-onf="home">‹ Overview</button>`:`<button class="ont${onF===k?' on':''}" data-onf="${k}" role="tab" aria-selected="${onF===k}">${l}${n!=null?`<span class="ont-n${n>0&&(c==='hot'||c==='warn')?' hot':''}">${n}</span>`:''}</button>`).join('')}</nav>`;
+  const F=[['home','‹','Overview',null,'mute'],['todo','⏳','To confirm',G.todo.length,'hot'],['cod','📞','COD to call',G.cod.length,''],['pay','🏦','Payments to check',G.pay.length,''],['noans','📵','No answer',G.noans.length,'warn'],['tmr','🕑','Placed today',G.tmr.length,'mute'],['done','✅','Confirmed today',G.done.length,'ok'],['all','📋','All',null,'mute']];
+  if(!F.some(f=>f[0]===onF))onF='home';   // (the old 🔢 Queue tab is gone: orders go to Preparation by themselves at 5:00 AM)
+  const kbar=`${onTabs(F)}`;
+  if(onF==='home')return onHomeHTML(list);   /* the overview IS the menu — the tab row only shows inside a list */
+  if(onF==='queue')return `${onTabs(F)}${onQueueHTML(list)}`;
   const q=onQ.trim().toLowerCase();
   let rows=G[onF].filter(o=>!q||[o.customer,o.online.no,o.online.phone,o.online.area,o.online.address].join(' ').toLowerCase().includes(q));
   [...onSel].forEach(id=>{if(!G.todo.some(o=>o.id===id))onSel.delete(id)});
   const selectable=rows.filter(o=>o.online.status==='pending');
   const hint={todo:'Oldest first. Call / text, then tap ✓ Confirm. Placed today → prepared & delivered tomorrow; placed earlier → today. Queue number = order you confirm (first come, first served).',cod:'Cash on delivery — call or text the customer, then ✓ Confirm. Nobody answered? Tap 📵 No answer and try again later.',pay:'Bank / GCash — check the reference no. in your account. Received → ✓ Confirm.',noans:'Customers you could not reach. Try again; after several tries you may cancel the order.',tmr:`Placed today — confirm these tomorrow (${day(tmr)}). They are delivered on the day you confirm.`,done:'Confirmed today — already in today’s ⚖️ To Prepare list, in queue order.',all:'Latest 80 online orders.'}[onF];
-  return `${admin}<div class="onkpi">${F.map(([k,ic,l,n,c])=>`<button class="kp ${c}${onF===k?' on':''}" data-onf="${k}"><i>${ic}</i><b>${n==null?'':n}</b><span>${l}</span></button>`).join('')}</div>
+  return `${onTabs(F)}
   <div class="ontools"><input id="onq" type="search" placeholder="🔍 Search name, phone, order no., barangay" value="${esc(onQ)}" autocomplete="off">
     ${selectable.length?`<label class="selall"><input type="checkbox" id="onall" ${selectable.every(o=>onSel.has(o.id))?'checked':''}> Select all (${selectable.length})</label>`:''}</div>
   <div class="onhint">${hint}</div>
@@ -2626,6 +2758,7 @@ function onRow(o){
     <div class="oncall">${tel?`<a class="btn sm" href="tel:${tel}">📞 Call</a><a class="btn sm" href="sms:${tel}?body=${encodeURIComponent(smsBody(o))}">💬 Text</a>`:'<span class="unit">no phone</span>'}<small>${esc(ol.phone||'')}</small></div>
     <div class="onact">${st}
       ${pend&&!early?`<div class="onbtns">${ol.pay==='cod'?`<button class="btn sm" data-onna="${o.id}" title="Called but no answer">📵 No answer</button>`:''}<button class="go sm" data-onconfirm="${o.id}">✓ Confirm</button></div>`:''}
+      ${pend&&pendSibs(o).length?`<div class="sibnote" style="margin-top:6px"><b>${pendSibs(o).length+1} orders from this customer</b> (${[o].concat(pendSibs(o)).map(x=>esc(onNo(x))).join(', ')}) — one call, one delivery. <button class="go sm" data-onconfall="${o.id}">✓ Confirm all ${pendSibs(o).length+1}</button></div>`:''}
       <button class="lnk" data-ontog="${o.id}">${open?'Hide ▲':'Details ▼'}</button></div>
    </div>
    ${open?`<div class="ondet"><table><thead><tr><th>Product</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>
@@ -2762,12 +2895,12 @@ function wayHTML(all){
   const sumCod=a=>a.reduce((x,o)=>x+(+cod(o)||0),0);
   const dates=[...new Set(list.map(o=>o.delivery))].sort(),td=today();
   let n=0;
-  return `<div class="wtop"><div class="wkpi"><b>${all.length}</b><span>stop${all.length>1?'s':''} to deliver</span></div>${sumCod(all)?`<div class="wkpi"><b>${peso(sumCod(all))}</b><span>cash to collect (COD)</span></div>`:''}
+  return `<div class="wtop">${(()=>{const ns=new Set(all.map(o=>custKey(o)+'|'+o.delivery)).size;return `<div class="wkpi"><b>${ns}</b><span>stop${ns>1?'s':''} to deliver${ns<all.length?' · '+all.length+' orders':''}</span></div>`})()}${sumCod(all)?`<div class="wkpi"><b>${peso(sumCod(all))}</b><span>cash to collect (COD)</span></div>`:''}
     ${all.length>3?`<input id="wq" type="search" placeholder="🔍 Search customer, barangay, phone" value="${esc(wayQ)}" autocomplete="off">`:''}</div>
    ${can('deliver')?'<div class="whint">Call / text first → deliver → <b>✅ Delivered</b> (take a photo). Not delivered? Tap <b>❌ Not delivered</b> and pick the reason — no photo needed.</div>':''}
-   ${list.length?dates.map(dt=>{const L=list.filter(o=>o.delivery===dt),d=pISO(dt),c=sumCod(L);
+   ${list.length?dates.map(dt=>{const L0=list.filter(o=>o.delivery===dt),K=[...new Set(L0.map(custKey))],L=K.flatMap(k=>L0.filter(o=>custKey(o)===k)),d=pISO(dt),c=sumCod(L);   /* same customer's orders next to each other = one stop */
      return `<section class="wday${dt<td?' late':dt===td?' today':''}"><div class="wdh"><div class="cal ${dt<td?'late':dt===td?'today':''}"><small>${MON[d.getMonth()].toUpperCase()}</small><b>${d.getDate()}</b><span>${DOW[d.getDay()]}</span></div>
-       <div><b>${dt===td?'Today · ':dt<td?'⚠ Late · ':''}${longDay(dt)}</b><small>${L.length} stop${L.length>1?'s':''}${c?' · collect '+peso(c):''}</small></div></div>
+       <div><b>${dt===td?'Today · ':dt<td?'⚠ Late · ':''}${longDay(dt)}</b><small>${K.length} stop${K.length>1?'s':''}${K.length<L.length?' · '+L.length+' orders':''}${c?' · collect '+peso(c):''}</small></div></div>
        ${L.map(o=>stopHTML(o,++n)).join('')}</section>`}).join(''):`<div class="empty">No stop matches “${esc(wayQ)}”.</div>`}`;
 }
 function stopHTML(o,n){
@@ -2776,11 +2909,11 @@ function stopHTML(o,n){
   const sent=i=>{const a=String(i.actual||'').trim();return /^[crv]$/i.test(a)?{c:'Cancelled',r:'Returned',v:'Void'}[a.toLowerCase()]:actualVal(i)!=null?fmt(actualVal(i))+' '+esc(i.unit):'—'};
   return `<div class="stop${open?' open':''}" id="c-${o.id}">
    <div class="srow">
-    <div class="sno">${ol&&ol.queue?'#'+ol.queue:n}</div>
+    <div class="sno">${n}</div>
     <div class="swho" data-wtog="${o.id}"><b>${esc(o.customer)}</b>${ol?` <em class="tg">${ol.type==='wholesale'?'Wholesale':'Online'}</em>`:` <em class="tg b">Bulk</em>`}${isAdd(o)?' <em class="tg a">➕ Additional</em>':''}${o.balanceOf?' <em class="tg a">Balance</em>':''}
       ${o.posSale||o.dr?`<span class="sinv">${o.posSale?'🧾 SI # <b>'+esc(o.posSale.no)+'</b>':''}${o.posSale&&o.dr?' · ':''}${o.dr?'DR # <b>'+esc(o.dr.no)+'</b>':''}</span>`:''}
       <small>${ol?'📍 '+esc(ol.address||'')+(ol.area?' · '+esc(ol.area):''):(o.use?'Date of use: '+esc(o.use):'Bulk delivery')}</small>
-      <small>🚚 left ${time12(new Date(ds.at||Date.now()))}${ds.riderName?' · 🛵 '+esc(ds.riderName):''} · ${o.items.length} item${o.items.length>1?'s':''}${ol&&ol.note?' · 📝 '+esc(ol.note):''}</small></div>
+      ${sibNote(o,'way')}<small>🚚 left ${time12(new Date(ds.at||Date.now()))}${ds.riderName?' · 🛵 '+esc(ds.riderName):''} · ${o.items.length} item${o.items.length>1?'s':''}${ol&&ol.note?' · 📝 '+esc(ol.note):''}</small></div>
     <div class="scoll">${cod?`<b>${onTot(ol)}</b><small>💵 collect (COD)</small>`:ol?`<b class="paid">Paid ✓</b><small>${PAY[ol.pay]||''}</small>`:''}</div>
     <div class="scall">${tel?`<a class="btn sm" href="tel:${tel}">📞 Call</a><a class="btn sm" href="sms:${tel}?body=${encodeURIComponent('Hi '+o.customer+'! This is 3F Meatshop rider'+(ds.riderName?' '+ds.riderName:'')+'. Your order is out for delivery and arriving soon.')}">💬 Text</a>`:''}</div>
    </div>
@@ -2839,7 +2972,7 @@ function card(o){
     <div class="step${o.dispatched?' on':''}${s2&&st==='prep'?' now':''}"><i>${o.dispatched?'✓':3}</i><b>Dispatched</b>${ev(o.dispatched,'Dispatched')||'Waiting'}${daysLate(o)&&o.dispatched?`<br><em class="late" style="margin:4px 0 0">${dlTxt(o,daysLate(o))}</em>`:rating(o)?`<br><em class="dtag ${RT[rating(o)][1]}" style="margin:4px 0 0">${RT[rating(o)][0]}</em>`:''}</div>
     <div class="step${o.delivered?' on':''}${st==='way'?' now':''}${o.delivered&&o.delivered.result?' fail':''}"><i>${o.delivered?(o.delivered.result?RES[o.delivered.result].i:'✓'):4}</i><b>${o.delivered&&o.delivered.result?RES[o.delivered.result].t:'Delivered'}</b>${ev(o.delivered,'Delivered')||'Waiting'}${o.delivered&&o.delivered.why?'<br><b style="color:var(--rose)">Reason: '+esc(o.delivered.why)+'</b>':''}</div></div>`;
   let foot;
-  if(ed) foot=`<button class="btn" data-additem="${o.id}">+ Add item</button><button class="btn" data-delorder="${o.id}" style="color:var(--rose)">Delete order</button><button class="go" data-editdone="${o.id}">Done</button>`;
+  if(ed) foot=`<button class="btn" data-additem="${o.id}">+ Add item</button>${o.online||o.dispatched||o.delivered||(o.posSale&&!o.posSale.auto)?'':`<button class="btn" data-delorder="${o.id}" style="color:var(--rose)">Delete order</button>`}<button class="go" data-editdone="${o.id}">Done</button>`;
   else if(st==='prep'){
     let action;
     if(c.notPrep.length) action='';
@@ -2859,13 +2992,14 @@ function card(o){
   const hasShort=c.shorts.length&&o.approved;
   return `<div class="card${isOpen?' open':''}${st!=='prep'&&!ed?' simple':''}" id="c-${o.id}">
     <button class="top" data-open="${o.id}">
-      <div class="who2"><div class="cname">${o.online&&o.online.queue?`<em class="qno">🛒 #${o.online.queue}</em> `:''}${esc(o.customer)}</div>
+      <div class="who2"><div class="cname">${o.online?`<em class="qno">${o.online.rush?'RUSH · ':''}🛒 ${esc(onNo(o))}</em> `:''}${esc(o.customer)}</div>
         <div class="ctags">${o.balanceOf?`<em class="bal">BALANCE${o.time?' · by '+t24(o.time):''}</em>`:''}${isAdd(o)?`<em class="addt">➕ ADDITIONAL${o.delivery===t&&st==='prep'?'':' · dispatch by '+t24(o.time)}</em>`:''}${(()=>{const n=daysLate(o);return n?`<em class="late">${dlTxt(o,n)}</em>`:''})()}${(()=>{const u=useDate(o);return u&&u<t&&!o.dispatched&&!o.closed?`<em class="late">⛔ Use date passed (${day(u)})${me.role==='manager'?' — close it?':''}</em>`:''})()}${(()=>{if(me.role==='rider')return'';const dl=daysLate(o),r=rating(o);if(r)return dl?'':`<em class="dtag ${RT[r][1]}">${RT[r][0]}</em>`;const pw=prepWarn(o);if(pw)return`<em class="dtag ${RT[pw.k][1]}${pw.k==='crit'?' blink':''}">${esc(pw.m)}</em>`;if(dl)return '';const w=liveWarn(o);return w?`<em class="dtag ${['std','ok','crit'].includes(w.k)?RT[w.k][1]:''}${w.k==='crit'?' blink':''}">${esc(w.m)}</em>`:''})()}${(()=>{const l=prepDoneLate(o);return l?(l.part?`<em class="dtag dt-ok" title="Standard: ${dueTxt(o)}">🟡 Incomplete at ${t24(prepBy())} · finished ${DOW[new Date(l.last).getDay()]} ${time12(new Date(l.last))}</em>`:`<em class="late" title="Standard: ${dueTxt(o)}">⏰ LATE PREPARATION · done ${DOW[new Date(l.last).getDay()]} ${time12(new Date(l.last))}</em>`):''})()}${o.items.some(i=>i.carryFrom)?`<em class="late">📅 ${o.items.filter(i=>i.carryFrom).length} item(s) late · balance from an earlier order</em>`:''}${o.dr?`<em class="drchip">🧾 ${esc(o.dr.no)}</em>`:''}${o.use==='Carry-over'?'<em class="bal">↪ CARRY-OVER</em>':''}${o.apprNo&&!o.approved&&st==='prep'?'<em class="late">✕ NOT APPROVED</em>':''}${o.note?`<em class="nt">📝 ${esc(o.note.length>48?o.note.slice(0,46)+'…':o.note)}</em>`:''}${o.online&&o.online.pay==='cod'&&!o.delivered?`<em class="nt">💵 collect ${onTot(o.online)}</em>`:''}</div></div>
       <div class="cright">${pill}<span class="arrow">▾</span></div></button>
     <div class="body">
-      <div class="cinfo">📅 <b>${longDay(o.delivery)}</b>${o.use&&o.use!=='Carry-over'?' · use '+esc(o.use):''}${o.balanceOf?' · left qty from the '+day(o.balanceFrom)+' order':''}${o.createdBy?' · by '+esc(o.createdBy):''}</div>
-      ${o.online?`<div class="d2" style="color:var(--ink)">${o.online.queue?`<em class="dtag" style="margin-left:0;background:#7c3aed;color:#fff;font-size:14px">🛒 #${o.online.queue}</em> `:'🛒 '}<b>${esc(o.customer)}</b> · ${PAY[o.online.pay]||''}${o.online.pay==='cod'?` · <b>collect ${onTot(o.online)}</b>`:o.online.status==='confirmed'?' · paid ✓':''}<br>📍 ${esc(o.online.address)}${o.online.phone?` · 📞 <a href="tel:${esc(o.online.phone)}" onclick="event.stopPropagation()">${esc(o.online.phone)}</a> · <a href="sms:${esc(o.online.phone)}" onclick="event.stopPropagation()">text</a>`:''}${o.online.note?' · 📝 '+esc(o.online.note):''}${o.dispatched&&!o.delivered?'<br><b style="color:var(--red)">📞 Call or text the customer now — order is out for delivery</b>':''}</div>`:''}
+      <div class="cinfo">📅 <b>${longDay(o.delivery)}</b>${o.custId?` · <span class="unit">customer ${esc(o.custId)}</span>`:''}${o.use&&o.use!=='Carry-over'?' · use '+esc(o.use):''}${o.balanceOf?' · left qty from the '+day(o.balanceFrom)+' order':''}${o.createdBy?' · by '+esc(o.createdBy):''}</div>
+      ${o.online?`<div class="d2" style="color:var(--ink)"><em class="dtag" style="margin-left:0;background:#7c3aed;color:#fff;font-size:14px">${o.online.rush?'RUSH · ':''}🛒 ${esc(onNo(o))}</em> ${me&&me.role==='manager'&&o.online.status==='confirmed'&&!o.dispatched?`<button class="btn sm" data-onrush="${o.id}">${o.online.rush?'Remove Rush':'Rush — prepare first'}</button> `:''}<b>${esc(o.customer)}</b> · ${PAY[o.online.pay]||''}${o.online.pay==='cod'?` · <b>collect ${onTot(o.online)}</b>`:o.online.status==='confirmed'?' · paid ✓':''}<br>📍 ${esc(o.online.address)}${o.online.phone?` · 📞 <a href="tel:${esc(o.online.phone)}" onclick="event.stopPropagation()">${esc(o.online.phone)}</a> · <a href="sms:${esc(o.online.phone)}" onclick="event.stopPropagation()">text</a>`:''}${o.online.note?' · 📝 '+esc(o.online.note):''}${o.dispatched&&!o.delivered?'<br><b style="color:var(--red)">📞 Call or text the customer now — order is out for delivery</b>':''}</div>`:''}
         ${o.delivered&&o.delivered.result?`<div class="d2" style="color:var(--rose)"><b>${RES[o.delivered.result].i} ${RES[o.delivered.result].t}</b> · reason: <b>${esc(o.delivered.why||'not given')}</b> · by ${esc(o.delivered.by||'')}</div>`:''}
+        ${st!=='delivered'?sibNote(o,st):''}
         
       ${steps}
       ${drBar(o,st)}${retBox(o)}
@@ -2889,7 +3023,7 @@ function nextHTML(o,c,st){ // one clear line: what happens next, and who does it
   const L=(cls,ic,t)=>`<div class="next ${cls}"><span>${ic}</span><div>${t}</div></div>`, mine=r=>me.role===r||me.role==='manager';/* r='ops' */
   if(st==='delivered')return o.delivered.result?L('bad',RES[o.delivered.result].i,`<b>${RES[o.delivered.result].t}</b> at delivery — reason: <b>${esc(o.delivered.why||'not given')}</b> · by ${esc(o.delivered.by||'')} ${stamp(o.delivered.at)}`):L('ok','✅','Delivered — completed');
   if(st==='way')return can('deliver')?L('','🛵',`${o.online&&o.online.phone?`<b>Call or text ${esc(o.customer)} first</b> (${esc(o.online.phone)}). `:''}Deliver to <b>${esc(o.customer)}</b>, then tap <b>DELIVERED</b> and take a photo`):L('wait','🛵','On the way — waiting for the rider');
-  if(c.notPrep.length){const pw=prepWarn(o),due=o.balanceOf?'':o.online?` — online order <b>queue #${o.online.queue||'?'}</b>, prepared on the delivery day (first come, first served)`:isAdd(o)?` — additional order, dispatch by <b>${t24(o.time)}</b>`:` — due <b>${dueTxt(o)}</b> (day before delivery)`;
+  if(c.notPrep.length){const pw=prepWarn(o),due=o.balanceOf?'':o.online?` — online order <b>${esc(onNo(o))}</b>${o.online.rush?' <b>(RUSH)</b>':''}, fresh — prepared on the delivery day from 5:00 AM (first confirmed, first prepared)`:isAdd(o)?` — additional order, dispatch by <b>${t24(o.time)}</b>`:` — due <b>${dueTxt(o)}</b> (day before delivery)`;
     if(pw&&pw.k==='crit')return L('bad','🔴',`LATE PREPARATION: <b>${c.notPrep.length}</b> item(s) should have been ready by the standard time, ${dueTxt(o)}. Prepare now.`);
     return mine('ops')?L('','⚖️',`Weigh and type <b>${c.notPrep.length}</b> item(s)${due}`):L('wait','⏳',`Prep team is weighing — ${c.notPrep.length} item(s) left${due}`)}
   if(c.excess.length)return L('','✂️',`Remove excess on <b>${c.excess.length}</b> item(s)`);
@@ -3342,6 +3476,10 @@ document.addEventListener('click',async e=>{
   if(d.pts){const o=find(d.pts);if(o)pointsDialog(o);else{await poll();const o2=find(d.pts);if(o2)pointsDialog(o2);else toast('Order not loaded')}return}
   if(d.appr){openApproval(find(d.appr));return}
   if(d.onf){onF=d.onf;onSel.clear();render();return}
+  if(d.onhd){onHD=d.onhd;render();return}
+  if(d.onlast){const o=find(d.onlast);if(!o)return;onF='all';onQ=String(o.online.no||o.customer);onOpen.add(o.id);render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(d.onprods){if(!ST||!ST.products){toast('Loading products…');try{await loadStock(true)}catch(e){}}onlineDialog();return}
+  if(d.onrep){repType='online';deptGo('mgr');return}
   if(d.onqd){onQD=d.onqd;onQL=null;render();return}
   if(d.onqup!==undefined||d.onqdn!==undefined){const i=+(d.onqup!==undefined?d.onqup:d.onqdn),j=d.onqup!==undefined?i-1:i+1,a=onQL.ids;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render();return}
   if('onqsave' in d||'onqgo' in d){const go='onqgo' in d;if(go&&!confirm('Send this queue to preparation? Customers will see "Preparing".'))return;b.disabled=true;
@@ -3349,17 +3487,23 @@ document.addEventListener('click',async e=>{
   if(d.ontog){onOpen.has(d.ontog)?onOpen.delete(d.ontog):onOpen.add(d.ontog);render();fillPhotos();return}
   if(d.onclr){onSel.clear();render();return}
   if(d.onna){b.disabled=true;try{await api('api_onlineAction',session.token,d.onna,'noanswer');toast('📵 Noted — try again later (in "No answer")');await poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
+  if(d.onconfall){const o=find(d.onconfall);if(!o)return;const L=[o].concat(pendSibs(o));
+    if(!confirm(`Confirm all ${L.length} orders of ${o.customer}?\n${L.map(x=>onNo(x)+' · '+onTot(x.online)+' · '+(PAY[x.online.pay]||'')).join('\n')}\n\nOnly if you called the customer / checked every payment.`))return;
+    b.disabled=true;let ok=0,bad=[];for(const x of L){try{await api('api_onlineAction',session.token,x.id,'confirm');ok++;onSel.delete(x.id)}catch(e){bad.push(onNo(x)+': '+errMsg(e))}}
+    toast('✓ '+ok+' order(s) of '+o.customer+' confirmed — Preparation at 5:00 AM on the delivery day');if(bad.length)alert('Not confirmed:\n'+bad.join('\n'));await poll();return}
+  if(d.onrush){const o=find(d.onrush);if(!o)return;if(!o.online.rush&&!confirm('Mark '+onNo(o)+' ('+o.customer+') as RUSH?\nIt goes to the top of Preparation.'))return;
+    b.disabled=true;try{await saveThenAsync();await api('api_onlineAction',session.token,o.id,'rush');toast(o.online.rush?'Rush removed':'RUSH — top of Preparation');poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
   if(d.onbulk){const ids=onlineGroups(db.orders.filter(o=>o.online)).todo.filter(o=>onSel.has(o.id)).map(o=>o.id);if(!ids.length)return;
-    if(!confirm('Confirm '+ids.length+' order(s)?\nOnly confirm customers you have called / payments you have checked.\nThey go to today\'s preparation, oldest order first.'))return;
+    if(!confirm('Confirm '+ids.length+' order(s)?\nOnly confirm customers you have called / payments you have checked.\nThey go to Preparation by themselves at 5:00 AM on their delivery day, first confirmed first.'))return;
     b.disabled=true;let ok=0,bad=[];for(const id of ids){try{await api('api_onlineAction',session.token,id,'confirm');ok++;onSel.delete(id)}catch(e){bad.push((find(id)||{}).customer+': '+errMsg(e))}}
-    toast('✓ '+ok+' order(s) confirmed — in today\'s To Prepare');if(bad.length)alert('Not confirmed:\n'+bad.join('\n'));await poll();return}
+    toast('✓ '+ok+' order(s) confirmed — Preparation at 5:00 AM on the delivery day');if(bad.length)alert('Not confirmed:\n'+bad.join('\n'));await poll();return}
   if(d.onunconf){const o=find(d.onunconf);if(!o)return;const w=o.items.some(i=>/^\d/.test(String(i.actual||'').trim()));
-    if(!confirm(`Bring ${o.online.no||''} (${o.customer}) back to confirmation?\n\nIt leaves the queue and Preparation and goes back to ${o.online.pay==='cod'?'To confirm':'Check payment'}. The customer sees it as waiting for confirmation again.${w?'\n\n⚠ Weights already entered are cleared — preparation starts over once it is confirmed again.':''}`))return;
+    if(!confirm(`Bring ${o.online.no||''} (${o.customer}) back to confirmation?\n\nIt leaves Preparation and goes back to ${o.online.pay==='cod'?'To confirm':'Check payment'}. The customer sees it as waiting for confirmation again.${w?'\n\n⚠ Weights already entered are cleared — preparation starts over once it is confirmed again.':''}`))return;
     const why=prompt('Reason (staff only):','Payment not verified');if(why==null)return;
     b.disabled=true;try{await saveThenAsync();await api('api_onlineAction',session.token,o.id,'unconfirm',why);toast('↩ Back to confirmation — check it again, then Confirm or Cancel');poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
   if(d.onconfirm||d.oncancel){const id=d.onconfirm||d.oncancel,o=find(id);let why='';
     if(d.oncancel){onCancelDlg(o);return}
-    b.disabled=true;try{await saveThenAsync();await api('api_onlineAction',session.token,id,d.onconfirm?'confirm':'cancel',why);onSel.delete(id);toast(d.onconfirm?'✓ Confirmed — set the queue in 🔢 Queue, then Proceed':'Order cancelled');poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
+    b.disabled=true;try{await saveThenAsync();await api('api_onlineAction',session.token,id,d.onconfirm?'confirm':'cancel',why);onSel.delete(id);toast(d.onconfirm?'✓ Confirmed — it goes to Preparation by itself at 5:00 AM on the delivery day':'Order cancelled');poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
   if(d.invlink){linkDialog(d.invlink);return}
   if(d.reopen){const o=find(d.reopen);if(!o||!o.dr)return;const why=prompt('Reopen '+o.dr.no+' to change weights? The DR is cancelled and a new one is made after checking again.'+(o.posSale&&o.posSale.auto?'\nThe auto receipt '+o.posSale.no+' is voided — a new one is made with the new DR.':'')+'\n\nReason:');if(why==null)return;
     saveThen(async()=>{const r=await retCall('api_reopenDR',o.id,why);if(r){toast('🔓 '+(r.drOld||[]).slice(-1)[0].no+' reopened — weigh, tally, then a new DR is made');render()}});return}
@@ -3385,6 +3529,9 @@ document.addEventListener('click',async e=>{
   if(d.additem){find(d.additem).items.push(newItem(0,'Kg',''));save();render();const x=document.querySelectorAll(`#c-${d.additem} [data-e="product"]`);x[x.length-1].focus();return}
   if(d.del){const [o,i]=findItem(d.del);if(i.carryFrom){toast('🔒 Carry-over items can\'t be deleted');return}keepUndo();o.items=o.items.filter(x=>x!==i);save();render();toast('Item removed',true);return}
   if(d.delorder){const o=find(d.delorder),cf=o.items.filter(i=>i.carryFrom);
+    if(o.online){alert('Online orders can\'t be deleted — the customer would never be told.\n\nCancel it instead: 🛒 Online → open the order → (Manager) ↩ Back to confirmation → ✕ Cancel order, with the reason. The customer is told, the stock and voucher come back.');return}
+    if(o.dispatched||o.delivered){alert('Already dispatched — it can\'t be deleted. Use returns / undelivered.');return}
+    if(o.posSale&&!o.posSale.auto){alert('Billed by the cashier ('+o.posSale.no+') — void that receipt first.');return}
     if(cf.length===o.items.length){alert('🔒 This order only has carry-over items, so it can\'t be deleted.');return}
     if(cf.length){if(!confirm('Carry-over items can\'t be deleted.\nDelete the other '+(o.items.length-cf.length)+' item(s) and keep the '+cf.length+' carry-over item(s)?'))return;
       keepUndo();o.items=cf;editId=null;save();render();toast('Other items deleted · carry-over kept',true);return}
@@ -3409,8 +3556,13 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- paste window ---------- */
 let cust='KUI';
-function custs(){const names=[...new Set(['KUI','PAX ASIA','J MEATYOULATER',...db.orders.map(o=>o.customer)])].filter(Boolean);
-  $('#custs').innerHTML=names.map(n=>`<button data-c="${esc(n)}" class="${n===cust?'on':''}">${esc(n)}</button>`).join('')+`<input id="custin" placeholder="Other customer…" value="${names.includes(cust)?'':esc(cust)}">`}
+/* 🪪 the order is saved with the CUSTOMER ID (not only the typed name): same name = same price, points and reports; two customers with the same name → pick by the last 4 digits of the mobile */
+let custId='';const cMatch=n=>CUSTS.filter(c=>c.n===String(n||'').trim().toUpperCase()),TYP={bulk:'Bulk',wholesale:'Wholesale',retail:'Retail'};
+function pickCust(n){const L=cMatch(n);custId=L.length===1?L[0].id:L.some(c=>c.id===custId)?custId:''}
+function custs(){const names=[...new Set(['KUI','PAX ASIA','J MEATYOULATER',...CUSTS.filter(c=>c.t==='bulk').map(c=>c.n),...db.orders.filter(o=>!o.online).map(o=>o.customer)])].filter(Boolean);
+  const L=cMatch(cust),c1=CUSTS.find(c=>c.id===custId);
+  $('#custs').innerHTML=names.map(n=>`<button data-c="${esc(n)}" class="${n===cust?'on':''}">${esc(n)}</button>`).join('')+`<input id="custin" list="custdl" placeholder="Other customer…" value="${names.includes(cust)?'':esc(cust)}"><datalist id="custdl">${CUSTS.map(c=>`<option value="${esc(c.n)}">${TYP[c.t]||''}${c.m?' · …'+esc(c.m):''}</option>`).join('')}</datalist>
+   <div class="custid">${!cust?'':c1?`✓ Customer account <b>${esc(c1.id)}</b> · ${TYP[c1.t]||''}${c1.m?' · mobile …'+esc(c1.m):''}`:L.length>1?`<b>${L.length} customers named ${esc(cust)}</b> — pick one: ${L.map(c=>`<button class="btn sm" data-cid="${esc(c.id)}">${TYP[c.t]||''}${c.m?' · …'+esc(c.m):''} · ${esc(c.id)}</button>`).join(' ')}`:CUSTS.length?`<span style="color:var(--amber)">⚠ No customer account named “${esc(cust)}” — saved by name only (price, points and reports go by the name).</span>`:''}</div>`}
 let otype='adv';
 const isAdd=o=>o.kind==='add';
 const dup=r=>otype==='adv'&&db.orders.some(o=>o.customer===cust&&o.delivery===(r.delivery||today())&&!o.balanceOf&&!isAdd(o)&&o.use!=='Carry-over');
@@ -3434,20 +3586,21 @@ function preview(){const res=parse($('#txt').value);
   return res}
 let PICKREM=true;
 $('#prev').addEventListener('change',e=>{if(e.target.dataset.pick!==undefined){PICK[e.target.dataset.pick]=e.target.value;preview()}if(e.target.id==='mtrem')PICKREM=e.target.checked});
-$('#newbtn').onclick=()=>{PICK={};$('#txt').value='';$('#onote').value='';$('#adddate').value='';$('#addtime').value='';document.querySelectorAll('#m .pby').forEach(x=>x.textContent=t24(prepBy()));setOtype('adv');custs();preview();$('#m').classList.add('on');setTimeout(()=>$('#txt').focus(),50)};
-$('#m').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cust=b.dataset.c;custs();preview()}});
-$('#m').addEventListener('input',e=>{if(e.target.id==='custin'){cust=e.target.value.trim().toUpperCase();document.querySelectorAll('#custs button').forEach(x=>x.classList.remove('on'))}preview()});
+$('#newbtn').onclick=()=>{PICK={};pickCust(cust);$('#txt').value='';$('#onote').value='';$('#adddate').value='';$('#addtime').value='';document.querySelectorAll('#m .pby').forEach(x=>x.textContent=t24(prepBy()));setOtype('adv');custs();preview();$('#m').classList.add('on');setTimeout(()=>$('#txt').focus(),50)};
+$('#m').addEventListener('click',e=>{const ci=e.target.closest('[data-cid]');if(ci){custId=ci.dataset.cid;custs();return}const b=e.target.closest('[data-c]');if(b){cust=b.dataset.c;pickCust(cust);custs();preview()}});
+$('#m').addEventListener('input',e=>{if(e.target.id==='custin'){cust=e.target.value.trim().toUpperCase();pickCust(cust);document.querySelectorAll('#custs [data-c]').forEach(x=>x.classList.remove('on'));const d=document.querySelector('#custs .custid');if(d){const k=e.target,pos=k.selectionStart;custs();const k2=$('#custin');k2.focus();try{k2.setSelectionRange(pos,pos)}catch(_){}}}preview()});
 $('#save').onclick=()=>{const res=preview();if(!cust)return alert('Pick a customer first');
+  if(!custId&&cMatch(cust).length>1)return alert(cust+': there are '+cMatch(cust).length+' customers with this name — pick the right one (last 4 digits of the mobile).');
   if(otype==='add'&&!/^\d\d:\d\d$/.test($('#addtime').value))return alert('Set the target dispatch time for the additional order');
   const add=res.filter(r=>!dup(r));if(!add.length)return alert(res.length?'These orders are already saved.':'No items found. Lines should look like: 40kg Pork Ribs');
   keepUndo();const note=$('#onote').value.trim();
   add.forEach(r=>{const date=r.delivery||(otype==='add'?($('#adddate').value||today()):today());
-    if(otype==='add'){db.orders.push({id:uid(),customer:cust,delivery:date,use:r.use,kind:'add',time:$('#addtime').value,createdBy:me.name,createdAt:Date.now(),dispatched:null,delivered:null,approved:null,items:r.items.map(mkLine),note});return}
+    if(otype==='add'){db.orders.push({id:uid(),customer:cust,custId:custId||'',delivery:date,use:r.use,kind:'add',time:$('#addtime').value,createdBy:me.name,createdAt:Date.now(),dispatched:null,delivered:null,approved:null,items:r.items.map(mkLine),note});return}
     // if a carry-over order already exists for that date, merge the new order into it
     const co=db.orders.find(o=>o.customer===cust&&o.delivery===date&&o.use==='Carry-over'&&!o.dispatched);
     const items=r.items.map(mkLine);
     if(co){co.use=r.use;co.items=items.concat(co.items);co.createdBy=me.name;if(note)co.note=[co.note,note].filter(Boolean).join(' · ')}
-    else db.orders.push({id:uid(),customer:cust,delivery:date,use:r.use,createdBy:me.name,createdAt:Date.now(),dispatched:null,delivered:null,approved:null,items,note})});
+    else db.orders.push({id:uid(),customer:cust,custId:custId||'',delivery:date,use:r.use,createdBy:me.name,createdAt:Date.now(),dispatched:null,delivered:null,approved:null,items,note})});
   if(PICKREM){const L=[],seen={};add.forEach(r=>r.items.forEach(i=>{const m=lineMatch(i);if(m.p&&m.how!=='exact'&&!seen[slugN(i.product)]){seen[slugN(i.product)]=1;L.push({code:m.p.c,name:i.product})}}));learnNames(L)}
   save();$('#m').classList.remove('on');view='prep';openId=null;render();toast(add.length+(otype==='add'?' additional':'')+' order'+(add.length>1?'s':'')+' saved',true)};
 

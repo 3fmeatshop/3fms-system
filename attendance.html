@@ -117,7 +117,8 @@ let VOX=null;function voxPick(){try{const V=speechSynthesis.getVoices();VOX=V.fi
 try{voxPick();speechSynthesis.onvoiceschanged=voxPick}catch(e){}
 // Android app (WebView): sound may only start from a tap — the first tap "unlocks" one audio player that the voice reuses later
 let AUD=null;document.addEventListener('pointerdown',()=>{if(AUD)return;try{AUD=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');AUD.play().catch(()=>{})}catch(e){}},true);
-function say(txt){if(!txt)return;let done=false;const audio=()=>{if(done)return;done=true;try{const a=AUD||new Audio();a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=1&q='+encodeURIComponent(txt);a.play().catch(()=>{})}catch(e){}};
+function say(txt){if(!txt)return;try{if(window.FMSVoice&&FMSVoice.speak){FMSVoice.speak(String(txt));return}}catch(e){}   // inside the 3FMS Android app: the phone's own voice
+  let done=false;const audio=()=>{if(done)return;done=true;try{const a=AUD||new Audio();a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&ttsspeed=1&q='+encodeURIComponent(txt);a.play().catch(()=>{})}catch(e){}};
   // 1) the phone's own voice (Chrome: Google voice) · 2) if this device has none (Android app / WebView) → the same Google voice as audio from the internet
   try{const S=window.speechSynthesis;if(!S||typeof SpeechSynthesisUtterance==='undefined')return audio();if(!VOX)voxPick();
     const u=new SpeechSynthesisUtterance(txt);u.lang=VOX?VOX.lang:'en-US';if(VOX)u.voice=VOX;u.rate=1;u.pitch=1;u.onstart=()=>{done=true};u.onerror=()=>{if(!done){done=false;audio()}};

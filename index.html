@@ -856,12 +856,15 @@ function cartBar(){const L=cartLines(),b=$('#cartbar');if(!L.length||isBulk()||v
 const cartKg=()=>Math.round(cartLines().reduce((a,l)=>a+l.qty*(l.p.kg||0),0)*1000)/1000;
 const freeKg=()=>(info&&info.set&&info.set.freeKg)||0;
 const isFree=()=>freeKg()>0&&cartKg()>=freeKg();
-function feeOf(area){if(isWs())return 0;const a=info.areas.find(x=>x.area===area);if(!a)return undefined;return isFree()?0:a.fee}
+/* 🚚 one delivery fee per day: an order placed today that is still active and already carries the fee → this one is delivered together (fee 0) */
+const joinOrd=()=>{if(!me||isWs()||!Array.isArray(orders))return null;const td=new Date().toDateString();return orders.find(o=>o.online&&o.online.status!=='cancelled'&&!o.dispatched&&!o.delivered&&!o.closed&&+o.online.fee>0&&new Date(o.online.placedAt||0).toDateString()===td)||null};
+function feeOf(area){if(isWs())return 0;const a=info.areas.find(x=>x.area===area);if(!a)return undefined;if(isFree())return 0;if(a.fee>0&&joinOrd())return 0;return a.fee}
 function rCart(){
   if(!info){rShop();return}
   const L=cartLines();
   if(!L.length){$('#view').innerHTML=`<div class="card"><h2>🧺 Your cart is empty</h2><p class="lead">Add products from the shop.</p><button class="btn" data-v="shop">Go to shop</button></div>`;return}
   const sub=Math.round(L.reduce((a,l)=>a+l.amt,0)*100)/100;
+  if(me&&orders===null&&!rCart.ld){rCart.ld=1;loadOrders().finally(()=>{rCart.ld=0;if(view==='cart')rCart()})}   /* need today's orders to know if delivery is already paid */
   const area=$('#c-area')?$('#c-area').value:(me&&me.area)||'',fee=feeOf(area),s=info.set||{};
   const keep={addr:$('#c-addr')?$('#c-addr').value:(me&&me.address)||'',ref:$('#c-ref')?$('#c-ref').value:'',note:$('#c-note')?$('#c-note').value:''};
   $('#view').innerHTML=`<div class="card gold"><h2>🧺 Checkout</h2><p class="lead">3 quick steps: check your items → delivery → payment.</p><div class="stepno">1 · Your items</div>
@@ -888,11 +891,11 @@ function rCart(){
     <label class="f">Note to the shop (optional)</label><input class="in" id="c-note" value="${esc(keep.note)}" placeholder="e.g. slice thin, call when near">
     ${me&&!VCH&&!isWs()&&!isBulk()?(loadVch(),''):''}<table class="sum"><tr><td>Subtotal</td><td class="r">${peso(sub)}</td></tr>
       ${vchOn(sub)?`<tr class="vrow"><td>🎟 New customer voucher</td><td class="r">−${peso(VCH.amt)}</td></tr>`:me&&VCH&&VCH.ok&&!isWs()&&!isBulk()?`<tr class="vrow off"><td colspan="2">🎟 Add <b>${peso(Math.round((VCH.min-sub)*100)/100)}</b> more to use your ${peso(VCH.amt)} voucher (min. ${peso(VCH.min)})</td></tr>`:''}
-      <tr><td>Delivery fee</td><td class="r">${isWs()?'FREE':isFree()?'<b style="color:var(--green)">FREE 🎉</b>':!me?'—':fee===undefined?'choose your barangay':fee==null?'to be confirmed by the shop':fee?peso(fee):'FREE'}</td></tr>
+      <tr><td>Delivery fee</td><td class="r">${isWs()?'FREE':isFree()?'<b style="color:var(--green)">FREE 🎉</b>':joinOrd()&&fee===0?'<b style="color:var(--green)">FREE</b>':!me?'—':fee===undefined?'choose your barangay':fee==null?'to be confirmed by the shop':fee?peso(fee):'FREE'}</td></tr>
       <tr class="tot"><td>Total</td><td class="r">${(()=>{const s2=vchOn(sub)?Math.round((sub-VCH.amt)*100)/100:sub;return fee==null||fee===undefined?peso(s2)+(isWs()?'':' + fee'):peso(s2+fee)})()}</td></tr></table>
     <div class="rule nret" style="margin-top:12px">⚠️ <b>No returns once received.</b> Please check your items when the rider arrives. Once the order is received and paid, items can no longer be returned.</div>
     <p class="muted" style="font-size:13px;margin:8px 0 0">By placing an order you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Refund Policy</a>.</p>
-    ${me?`<button class="btn wide" id="place" style="margin-top:14px">Place order · deliver ${DOW[pISO(info.delivery).getDay()]}, ${MON[pISO(info.delivery).getMonth()]} ${pISO(info.delivery).getDate()}</button>`:
+    ${me?`<button class="btn wide" id="place" style="margin-top:14px">Place order</button>`:
       `<div class="rule">Log in or sign up to place your order.</div><button class="btn wide" data-v="login">Log in / Sign up</button>`}
     <div class="err" id="perr"></div></div>`;
   if($('#c-area'))$('#c-area').onchange=()=>rCart();
