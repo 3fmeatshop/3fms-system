@@ -1382,7 +1382,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 4:30 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 4:40 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -5730,7 +5730,7 @@ async function tgShots(P){if(!P||!P.list||!P.list.length||tgBusy)return;tgBusy=t
   try{if(!window.html2canvas)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
     const keep=ST&&ST.rcpt;if(ST&&!ST.rcpt&&P.rcpt)ST.rcpt=P.rcpt;
     for(const s of P.list){if(!s||!s.no||tgDone.has(s.no))continue;tgDone.add(s.no);
-      const d=document.createElement('div');d.className='pvw-paper rcp';d.style.cssText='position:fixed;left:-10000px;top:0;width:320px;box-shadow:none';
+      const d=document.createElement('div');d.className='pvw-paper rcp';d.style.cssText='position:fixed;left:0;top:0;width:320px;box-shadow:none;z-index:-1;pointer-events:none';   /* on the page but BEHIND it — html2canvas draws blank for off-screen elements */
       try{d.innerHTML=receiptHTML(s);document.body.appendChild(d);const cv=await html2canvas(d,{backgroundColor:'#ffffff',scale:2});
         await api('api_tgPhoto',session.token,s.no,cv.toDataURL('image/jpeg',.88))}catch(e){tgDone.delete(s.no)}finally{d.remove()}}
     if(ST&&!keep&&P.rcpt)ST.rcpt=keep}catch(e){}finally{tgBusy=false}}
