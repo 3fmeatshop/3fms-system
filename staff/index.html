@@ -1382,7 +1382,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 28 · 10:50 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 9:10 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -2667,11 +2667,16 @@ function swItemDialog(iid){const[o,i]=findItem(iid);if(!o||!i)return;const box=s
     it.switchFrom={product:it.product,qty:it.qty,unit:it.unit,by:me.name,at:Date.now(),agreed:ag,fromItem:it.fromItem||(db.orders.flatMap(x=>x.items).find(y=>y.short&&y.short.made&&y.short.made.i===iid)||{}).id||''};
     it.product=prod;it.qty=q;it.unit=u;it.actual='';it.checked=null;it.corr=[];it.code='';it.remarks='🔁 Switched from '+it.switchFrom.product+' '+fmt(it.switchFrom.qty)+' '+it.switchFrom.unit+' · customer agreed: '+ag;
     oo.approved=null;oo.prepDone=null;save();clearTimeout(flushTimer);flush();box.classList.remove('on');render();toast('🔁 Switched to '+prod+' '+fmt(q)+' '+u+' — the team prepares it',true)}}
-function lapseDialog(id){const o=find(id);if(!o)return;const box=stBox(),P=o.items.filter(i=>!isCR(i)&&actualVal(i)!=null&&actualVal(i)>0);let cause='';
-  const ON=!!o.online;
-  $('#stb').innerHTML=`<h2>${ON?'✕ Cancel online order '+esc(o.online.no||''):'⛔ Lapsed – close order'}</h2><div class="unit"><b>${esc(o.customer)}</b> · for ${longDay(o.delivery)}${o.use?' · use '+esc(o.use):''}${o.dr?' · <b>'+esc(o.dr.no)+' will be voided</b>':''}</div>
+const canClose=o=>o&&!o.online&&!o.closed&&!o.dispatched&&!o.delivered&&!o.posSale;
+function lapseDialog(id){const o=find(id);if(!o)return;const box=stBox(),P=o.items.filter(i=>!isCR(i)&&actualVal(i)!=null&&actualVal(i)>0);const ON=!!o.online;let cause=!ON&&o.delivery>today()?'customer':'';
+  const sib=ON?[]:db.orders.filter(x=>x.id!==o.id&&canClose(x)&&x.delivery===o.delivery&&String(x.customer).trim().toUpperCase()===String(o.customer).trim().toUpperCase());
+  const its=x=>x.items.filter(i=>!isCR(i)).map(i=>esc(i.product)+' '+fmt(i.qty)+' '+esc(i.unit)).join(' · ');
+  $('#stb').innerHTML=`<h2>${ON?'✕ Cancel online order '+esc(o.online.no||''):'✕ Close order — cancelled / lapsed'}</h2><div class="unit"><b>${esc(o.customer)}</b> · for ${longDay(o.delivery)}${o.use?' · use '+esc(o.use):''}${o.dr?' · <b>'+esc(o.dr.no)+' will be voided</b>':''}</div>
     ${ON?`<div class="snote" style="margin:8px 0">The customer sees <b>Cancelled</b> with your message below. The ordered items go back to the shop stock. It is recorded in <b>Lost sales</b> with its cause.</div>`:`<div class="snote" style="margin:8px 0">The order leaves Prepare / Dispatch, <b>doesn't carry over</b> and is <b>not billed</b>. It stays in history as <b>CLOSED</b> with its Lost Sales and Lost Gross Profit.<br>Some items <b>were delivered</b>? Don't close — edit the order to the delivered qty and dispatch it.</div>`}
-    <h3>Cause</h3><div class="clcause">${CLC.map(([k,t])=>`<button type="button" data-clc="${k}">${t}</button>`).join('')}</div>
+    ${sib.length?`<div class="panel" style="margin:8px 0;padding:10px 12px"><b>Other open orders of ${esc(o.customer)} for ${day(o.delivery)}</b> <small class="unit">tick to close them too (same cause &amp; reason)</small>
+      <label class="unit" style="display:block;margin:6px 0"><input type="checkbox" id="cl-all"> <b>Tick all ${sib.length}</b></label>
+      ${sib.map(x=>`<label class="unit" style="display:block;margin:4px 0"><input type="checkbox" data-clsib="${x.id}"> ${its(x)||'no items'}${x.items.some(i=>!isCR(i)&&actualVal(i)!=null)?' <b>· some prepared — goes back to stock</b>':''}</label>`).join('')}</div>`:''}
+    <h3>Cause</h3><div class="clcause">${CLC.map(([k,t])=>`<button type="button" data-clc="${k}"${k===cause?' class="on"':''}>${t}</button>`).join('')}</div>
     <label class="td-l">Reason <small>(required${ON?' · staff only':''})</small><textarea class="edit-in" id="cl-why" rows="2" placeholder="e.g. date of use passed, customer bought elsewhere"></textarea></label>
     ${ON?`<label class="td-l">Message to the customer<input class="edit-in" id="cl-cm" maxlength="200" value="Sorry — we could not complete this order. Please order again anytime."></label>`:''}
     ${P.length?`<h3 style="margin-top:10px">🗑 Waste — prepared items that can't go back to stock <small>(thawed / spoiled · leave blank if they go back)</small></h3><div class="sc"><table class="stbl"><thead><tr><th>Item</th><th class="r">Prepared</th><th style="width:120px">Spoiled qty</th></tr></thead><tbody>
@@ -2679,15 +2684,19 @@ function lapseDialog(id){const o=find(id);if(!o)return;const box=stBox(),P=o.ite
     <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="cl-ok" style="background:var(--rose)">${ON?'✕ Cancel order':'⛔ Close order'}</button></div>`;
   box.classList.add('on');const B=$('#stb');
   B.querySelectorAll('[data-clc]').forEach(b=>b.onclick=()=>{cause=b.dataset.clc;B.querySelectorAll('[data-clc]').forEach(x=>x.classList.toggle('on',x===b))});
+  const ca=$('#cl-all');if(ca)ca.onchange=()=>B.querySelectorAll('[data-clsib]').forEach(x=>x.checked=ca.checked);
   $('#cl-ok').onclick=async()=>{const why=$('#cl-why').value.trim();if(!cause)return alert('Pick the cause.');if(!why){$('#cl-why').focus();return alert('Type the reason.')}
     const waste=[...B.querySelectorAll('[data-clw]')].map(e=>({iid:e.dataset.clw,qty:e.value})).filter(w=>+w.qty>0);
-    if(!confirm(`${ON?'Cancel online order '+(o.online.no||'')+' of':'Close'} ${o.customer} (${day(o.delivery)})?${waste.length?'\n'+waste.length+' item(s) will be taken out of stock as waste.':''}`))return;
-    const b=$('#cl-ok');b.disabled=true;const r=await retCall('api_closeOrder',id,{cause,reason:why,waste,custMsg:ON?$('#cl-cm').value.trim():''});b.disabled=false;
-    if(r&&r.closed){box.classList.remove('on');openId=null;render();toast(`${ON?'✕ Cancelled — customer told':'⛔ Closed'} · lost gross profit ${peso(r.closed.lostGP)}${r.closed.wasteAmt?' · waste '+peso(r.closed.wasteAmt):''}`,true)}}}
+    const more=[...B.querySelectorAll('[data-clsib]')].filter(x=>x.checked).map(x=>x.dataset.clsib);
+    if(!confirm(`${ON?'Cancel online order '+(o.online.no||'')+' of':'Close'} ${o.customer} (${day(o.delivery)})${more.length?' + '+more.length+' more order(s) of the same customer':''}?${waste.length?'\n'+waste.length+' item(s) will be taken out of stock as waste.':''}`))return;
+    const b=$('#cl-ok');b.disabled=true;const r=await retCall('api_closeOrder',id,{cause,reason:why,waste,custMsg:ON?$('#cl-cm').value.trim():''});
+    let n=r&&r.closed?1:0,gp=r&&r.closed?r.closed.lostGP:0;if(r&&r.closed)for(const sid of more){const r2=await retCall('api_closeOrder',sid,{cause,reason:why,waste:[]});if(r2&&r2.closed){n++;gp+=r2.closed.lostGP}}
+    b.disabled=false;
+    if(n){box.classList.remove('on');openId=null;render();toast(`${ON?'✕ Cancelled — customer told':'✕ Closed '+n+' order'+(n>1?'s':'')} · lost gross profit ${peso(gp)}${r.closed.wasteAmt?' · waste '+peso(r.closed.wasteAmt):''}`,true)}}}
 function closedHTML(){const mk=today().slice(0,7),M=me.role==='manager',L=db.orders.filter(o=>o.closed&&iso(new Date(o.closed.at)).slice(0,7)===mk).sort((a,b)=>b.closed.at-a.closed.at);if(!L.length)return '';
   const gp=r2(L.reduce((a,o)=>a+o.closed.lostGP,0)),sl=r2(L.reduce((a,o)=>a+o.closed.lostSales,0)),ws=r2(L.reduce((a,o)=>a+(o.closed.wasteAmt||0),0));
-  return `<div class="ldbox closedbox"><b>⛔ Closed orders (lapsed) · this month</b><span class="unit">${L.length} order(s)${M?` · Lost Sales <b>${peso(sl)}</b> · Lost Gross Profit <b>${peso(gp)}</b>${ws?' · Waste Loss <b>'+peso(ws)+'</b>':''}`:''}</span></div>
-    ${L.map(o=>{const c=o.closed;return `<div class="pocard closedc"><div class="poh"><b>${esc(o.customer)}</b><span class="sb sb-red">CLOSED</span><span style="flex:1"></span><span class="unit">for ${day(o.delivery)} · closed ${stamp(c.at)} by ${esc(c.by)}</span></div>
+  return `<div class="ldbox closedbox"><b>⛔ Closed orders (cancelled / lapsed) · this month</b><span class="unit">${L.length} order(s)${M?` · Lost Sales <b>${peso(sl)}</b> · Lost Gross Profit <b>${peso(gp)}</b>${ws?' · Waste Loss <b>'+peso(ws)+'</b>':''}`:''}</span></div>
+    ${L.map(o=>{const c=o.closed;return `<div class="pocard closedc"><div class="poh"><b>${esc(o.customer)}</b><span class="sb sb-red">${o.closed.cause==='customer'?'CANCELLED':'CLOSED'}</span><span style="flex:1"></span><span class="unit">for ${day(o.delivery)} · closed ${stamp(c.at)} by ${esc(c.by)}</span></div>
       <div class="unit"><b>${esc(c.causeTxt)}</b> — ${esc(c.reason)}${c.staff&&c.staff.length?' · staff: '+c.staff.map(esc).join(', '):''}${o.drVoid?' · '+esc(o.drVoid.no)+' voided':''}</div>
       ${M?`<div class="rvmoney"><span>Lost Sales<b>${peso(c.lostSales)}</b>${c.disc?`<small>less ${c.disc}% customer discount</small>`:''}</span><span class="ls">Lost Gross Profit<b>${peso(c.lostGP)}</b></span>${c.wasteAmt?`<span class="ls">Waste Loss<b>${peso(c.wasteAmt)}</b><small>${c.waste.map(w=>esc(w.name)+' '+qf(w.qty)).join(', ')}</small></span>`:''}</div>`:''}
       <div class="unit">${o.items.map(i=>esc(i.product)+' '+qf(i.qty)+' '+esc(i.unit)).join(' · ')}${M&&c.noPrice&&c.noPrice.length?`<br>⚠ No selling price set for <b>${c.noPrice.map(esc).join(', ')}</b> — not counted. Set the price in Inventory, then reopen and close again.`:''}</div>
@@ -2840,7 +2849,7 @@ function card(o){
     else if(c.pend.length) action=can('dispatch')?`<button class="go violet" data-appr="${o.id}">⚠ Manager approval (${c.pend.length} short)</button>`:'';
     else if(needBill(o)) action=`<span class="note" style="font-weight:800;color:var(--violet)">🧾 Waiting for the cashier to bill ${o.dr?esc(o.dr.no):''}</span>`;
     else action=can('dispatch')?`<button class="go" data-disp="${o.id}">🚚 DISPATCH · take photo</button>`:'';
-    foot=`<button class="btn" data-print="${o.id}">Print</button>${can('edit')&&!o.dr?`<button class="btn" data-edit="${o.id}">Edit</button>`:''}${o.approved&&can('check')?`<button class="btn" data-appr="${o.id}">Change approval</button>`:''}${o.prepDone&&!o.dr&&!o.approved&&!o.items.some(i=>i.checked)&&can('weigh')?`<button class="btn" data-prepback="${o.id}">↩ Back to Prepare</button>`:''}${me.role==='manager'&&!o.posSale&&!o.online&&o.delivery<=t?`<button class="btn lapseb" data-lapse="${o.id}">⛔ Lapsed – close order</button>`:''}${action}`;
+    foot=`<button class="btn" data-print="${o.id}">Print</button>${can('edit')&&!o.dr?`<button class="btn" data-edit="${o.id}">Edit</button>`:''}${o.approved&&can('check')?`<button class="btn" data-appr="${o.id}">Change approval</button>`:''}${o.prepDone&&!o.dr&&!o.approved&&!o.items.some(i=>i.checked)&&can('weigh')?`<button class="btn" data-prepback="${o.id}">↩ Back to Prepare</button>`:''}${me.role==='manager'&&!o.posSale&&!o.online&&!o.closed&&!o.dispatched&&!o.delivered?`<button class="btn lapseb" data-lapse="${o.id}">✕ Cancelled / lapsed – close order</button>`:''}${action}`;
   }
   else if(st==='way') foot=`<button class="btn" data-print="${o.id}">Print</button>${can('undo')?`<button class="btn" data-undisp="${o.id}">Undo dispatch</button>`:''}
       ${can('deliver')?`<button class="go blue" data-deliv="${o.id}">✅ DELIVERED · take photo</button>`:''}`;
@@ -3614,7 +3623,7 @@ function opsHomeHTML(prepTodo,dispTodo,way){
   const pRows=pO.map(o=>({o,n:pAct(o).length,d:pAct(o).filter(done).length})).filter(r=>r.n);
   const pN=pRows.reduce((a,r)=>a+r.n,0),pD=pRows.reduce((a,r)=>a+r.d,0);
   // DISPATCHED TODAY = delivery date today only: items dispatched / items prepared
-  const dO=db.orders.filter(o=>!o.closed&&o.delivery===td);
+  const dO=db.orders.filter(o=>live(o)&&o.delivery===td);   // live = not closed · online: confirmed only (cancelled / waiting for confirmation are not tasks)
   // ITEMS FOR DISPATCH TODAY = orders (customers) delivering today: dispatched / total, each with its delivery time
   // PREPARATION & DISPATCH TODAY = every order delivering today: prepare what's left + dispatch · carry-overs / balances = ⏰ PRIORITY (on top)
   const dRows=dO.filter(o=>act(o).length).map(o=>({o,n:act(o).length,p:act(o).filter(done).length,x:out(o),w:dWin(o),pr:!!(o.balanceOf||o.items.some(i=>i.carryFrom))})).sort((a,b)=>a.x-b.x||b.pr-a.pr||String(a.w.k).localeCompare(b.w.k));
@@ -3648,7 +3657,7 @@ function opsHomeHTML(prepTodo,dispTodo,way){
   // customer row: avatar · name + delivery time · status pill (+ mini progress) — tap to drop down the items
   const row=(o,P,k)=>{if(typeof P==='string')P={pill:P};const w=dWin(o);const sub=P.sub!=null?P.sub:'🕖 '+w.t+(w.u?' · usual':'');
     return `<details class="oh-li oh-dd${k?' oh-'+k:''}"><summary>${av(o.customer)}<span class="oh-nm"><b>${esc(o.customer)}</b><small>${sub}</small>${mbar(P.pct,k)}</span>${pill(P.pill,k)}<i>▾</i></summary>`+rowEnd(o)};
-  const rowEnd=o=>`<div class="oh-ddb"><div class="oh-it oh-ith"><span>Product</span><span class="oh-q">Order</span><b>Prepared</b></div>${ddItems(o)||'<div class="oh-it"><span>No items</span></div>'}${o.note?`<div class="oh-note">📝 ${esc(o.note)}</div>`:''}<button class="btn sm oh-open" data-jump="${o.id}">Open order ›</button></div></details>`;
+  const rowEnd=o=>`<div class="oh-ddb"><div class="oh-it oh-ith"><span>Product</span><span class="oh-q">Order</span><b>Prepared</b></div>${ddItems(o)||'<div class="oh-it"><span>No items</span></div>'}${o.note?`<div class="oh-note">📝 ${esc(o.note)}</div>`:''}<button class="btn sm oh-open" data-jump="${o.id}">Open order ›</button>${me.role==='manager'&&canClose(o)?` <button class="btn sm oh-open" data-lapse="${o.id}" style="color:var(--rose)">✕ Customer cancelled</button>`:''}</div></details>`;
   const card=(key,ic,title,big,sub,st,pct,body)=>`<details class="oh-card oh-${st}"${OHOPEN.has(key)?' open':''} data-ohk="${key}"><summary><span class="oh-hd"><span class="oh-ic">${ic}</span><span class="oh-t">${title}</span></span><span class="oh-big">${big}</span><span class="oh-sub">${sub}</span>${pct!=null?`<span class="oh-bar"><i style="width:${Math.round(pct*100)}%"></i></span>`:''}<span class="oh-more">${body?'View list <i>›</i>':''}</span></summary>${body?`<div class="oh-list">${body}</div>`:''}</details>`;
   const pSt=!pN?'ok':pD===pN?'ok':hm>=pCut?'bad':'warn',dSt=!dP?'ok':dX===dP?'ok':hm>=dCut?'bad':'warn';
   const pBody=pRows.sort((a,b)=>(a.d===a.n)-(b.d===b.n)).map(r=>row(r.o,{sub:'🚚 '+day(r.o.delivery)+' · 🕖 '+dWin(r.o).t,pill:r.d===r.n?'✓ '+r.n+'/'+r.n:r.d+'/'+r.n,pct:r.d/r.n},r.d===r.n?'ok':hm>=pCut?'bad':'warn')).join('');
@@ -4908,7 +4917,8 @@ const PIECE_CUTS=['Pork Skull'];   // counted per piece — not part of the weig
 const YLOSS={good:17,band:0.5};    // lost weight 17% of liveweight = good (83% yield); below = very good; above = bad (needs a reason)
 function yRate(lossPct){return lossPct<YLOSS.good-YLOSS.band?{k:'vgood',t:'Very good yield',c:'green'}:lossPct<=YLOSS.good+YLOSS.band?{k:'good',t:'Good yield',c:'green'}:{k:'bad',t:'Bad yield — give the reason',c:'red'}}
 const PIG_CUTS=['Pork Skull','Pork Belly','Pork Pigue','Pork Kasim','Pork Lomo','Pork Ribs','Pork Pata','Pork Fats','Pork Tail','Pork Bone','Pork Mask','Pork Kidney','Pork Liver','Pork Heart','Igado','Large Intestine','Pork Lungs','Small Intestine','Porkchop','Pork Laman'];
-let rcC=null;   // carcass receiving form {id, lw, exp, cuts:[{name,code,kg}]}
+let rcC=null;   // carcass receiving form {id, lw, exp, cuts:[{name,code,kg}]} · correction: + fx:true, cc:{P.O. fields being corrected}
+const rcCC=()=>rcC&&rcC.cc?rcC.cc:((ST.pos||[]).find(p=>p.id===(rcC&&rcC.id))||{}).carcass;
 const sl=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
 const tk=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,' $& ').split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.replace(/s$/,''));
 function matchCut(name){const P=ST.products,n=sl(name),fresh=L=>L.sort((a,b)=>(/fresh/i.test(b.name)-/fresh/i.test(a.name))||(/frozen/i.test(a.name)-/frozen/i.test(b.name))||a.name.length-b.name.length)[0];
@@ -4958,15 +4968,44 @@ function carcassRecvForm(po){const c=po.carcass;
     ${rxHTML(po)}
     <div class="panel"><div class="fgrid"><label>Actual liveweight (kg) <small class="unit">P.O.: ${qf(c.lw)} kg</small>${ccIn('rc','lw',rcC.lw,qf(c.lw))}</label></div></div>
     ${expHTML('rc',rcC.exp)}
-    <div class="panel"><h3 style="margin:0 0 6px">🔪 Cuts — weigh (kg) or count (pc)</h3><div class="sc"><table class="stbl"><thead><tr><th>Cut</th><th>Product in inventory</th><th style="width:110px">Qty</th><th style="width:80px">Unit</th><th></th></tr></thead><tbody>
-      ${rcC.cuts.map((k,i)=>`<tr><td><b>${esc(k.name||'Other cut')}</b></td><td>${uSel(k.code,'','data-cutp="'+i+'"')}</td><td>${ccIn('rc','cuts.'+i+'.kg',k.kg,k.u==='Pc'?'pc':'kg',k.u==='Pc'?'1':'0.001')}</td>
-        <td><select class="edit-in" data-cutu="${i}"><option${k.u!=='Pc'?' selected':''}>Kg</option><option${k.u==='Pc'?' selected':''}>Pc</option></select></td><td><button class="del" data-cutdel="${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</tbody></table></div>
-      <button class="btn sm" data-cutadd>+ Add cut</button><div class="unit" style="margin-top:6px">Per piece (pc) cuts like the skull are counted, not weighed — they are not part of the lost weight.</div></div>
+    ${cutsPanel()}
     <div class="panel" id="cc-yield">${yieldHTML(c)}</div>
     <div class="panel"><h3 style="margin:0 0 6px">🧮 Cost per cut</h3><div id="cc-split">${ckHTML(c)}</div>
       <div class="fgrid"><label class="full">Note<input class="edit-in" id="rc-note" data-k="rcn"></label><label class="full">📷 Photo of the receipt (optional)<input type="file" accept="image/*" capture="environment" id="rc-ph"></label></div><div id="rc-prev" class="unit">${recvPhoto?'✓ Photo ready':''}</div>
       <div class="stoff" style="margin:8px 0">🏷 After saving: <b>LABEL every item</b> — product · kg / pcs · date received · GRN no. — before it goes to the chiller / inventory or a bulk order delivery.</div>
     <div class="row-end"><button class="btn" data-rcback>Back</button><button class="go" data-rcsave="${po.id}">✓ Save receiving</button></div></div>`}
+function cutsPanel(){return `<div class="panel"><h3 style="margin:0 0 6px">🔪 Cuts — weigh (kg) or count (pc)</h3><div class="sc"><table class="stbl"><thead><tr><th>Cut</th><th>Product in inventory</th><th style="width:110px">Qty</th><th style="width:80px">Unit</th><th></th></tr></thead><tbody>
+      ${rcC.cuts.map((k,i)=>`<tr><td><b>${esc(k.name||'Other cut')}</b>${k.was!=null?`<br><small class="unit">was ${qf(k.was)} ${k.u==='Pc'?'pc':'kg'}</small>`:''}</td><td>${uSel(k.code,'','data-cutp="'+i+'"')}</td><td>${ccIn('rc','cuts.'+i+'.kg',k.kg,k.u==='Pc'?'pc':'kg',k.u==='Pc'?'1':'0.001')}</td>
+        <td><select class="edit-in" data-cutu="${i}"><option${k.u!=='Pc'?' selected':''}>Kg</option><option${k.u==='Pc'?' selected':''}>Pc</option></select></td><td><button class="del" data-cutdel="${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</tbody></table></div>
+      <button class="btn sm" data-cutadd>+ Add cut</button><div class="unit" style="margin-top:6px">Per piece (pc) cuts like the skull are counted, not weighed — they are not part of the lost weight.</div></div>`}
+/* ✏ CORRECT A RECEIVED LIVE-PIG P.O. (manager) — everything can be changed; the system warns before saving if something can't follow cleanly */
+function fxOpen(po){const rc=po.recv.carcass,al=rc.alloc||[],c=po.carcass;
+  rcC={id:po.id,fx:true,lw:String(rc.lw),exp:JSON.parse(JSON.stringify(rc.exp||c.exp)),lossWhy:rc.lossWhy||'',note:po.recv.note||'',why:'',
+    cuts:(rc.cuts||[]).map(k=>{const a=al.find(z=>z.code===k.code);return {name:k.name,code:k.code,kg:String(k.kg),was:k.kg,u:k.u||'Kg',ck:a?String(a.costKg):'',ckSet:!!a}}),
+    cc:{supplier:po.supplier,expected:po.expected||'',rtype:po.recv.type||po.rtype||'delivery',note:po.note||'',payBy:po.payBy||'mgr',heads:String(c.heads),lw:String(c.lw),price:String(c.price),pay:c.pay||'cash',due:c.due||'',orNo:c.orNo||'',exp:c.exp}};
+  if(!rcC.exp.others)rcC.exp.others=[];if(!rcC.exp.others.length)rcC.exp.others.push({desc:'',amt:''})}
+const fxCh=x=>x.t!=null?x.t:(x.qty[1]===0&&x.qty[0]?'removed ('+qf(x.qty[0])+' '+(x.u||'kg')+')':(x.qty[0]!==x.qty[1]?qf(x.qty[0])+' → ':'')+qf(x.qty[1])+' '+(x.u||'kg'))+(x.cost?' · cost '+peso(x.cost[0])+' → '+peso(x.cost[1])+'/'+(x.u||'kg'):'');
+function fxMoney(){const po=(ST.pos||[]).find(p=>p.id===rcC.id);if(!po)return '';const a=ccMoney(po.carcass,po.recv.carcass),b=ccMoney(rcC.cc,rcC),paid=po.payInfo?po.payInfo.paid:0,bal=r2(b.total-paid);
+  const row=(t,x,y,f)=>`<tr class="${r2(x)!==r2(y)?'rlow':''}"><td>${t}</td><td class="r">${f(x)}</td><td class="r"><b>${f(y)}</b></td></tr>`;
+  return `<div class="sc"><table class="stbl"><thead><tr><th></th><th class="r">Before</th><th class="r">After correction</th></tr></thead><tbody>${row('Liveweight',a.lw,b.lw,v=>qf(v)+' kg')}${row('Payment (pig)',a.pay,b.pay,peso)}${row('Expenses',a.et,b.et,peso)}${row('<b>Total cost</b>',a.total,b.total,peso)}</tbody></table></div>
+    <div class="unit">Paid so far ${peso(paid)} · ${bal<-0.009?`<b style="color:var(--rose)">paid ${peso(-bal)} too much</b>`:`balance after correction <b>${peso(bal)}</b>`}</div>`}
+function carcassFixForm(po){const c=rcC.cc,fi=(k,v,ph)=>`<input class="edit-in" data-cft="fx" data-cf="${k}" data-k="fx${k}" value="${esc(v??'')}" placeholder="${ph||''}">`;
+  return `<div class="shead"><div><h2>✏ Correct receiving · ${esc(po.no)} <small class="unit">🐖 live pig · manager only</small></h2><div class="unit">Received ${stamp(po.recv.at)} by ${esc(po.recv.by)}${po.approval&&po.approval.by!==po.recv.by?' · approved by '+esc(po.approval.by):''}. Change anything that is wrong. The stock of each cut moves by the <b>difference</b> (“Receiving correction”), the cost per kg is re-done and the supplier amount follows. Before saving, the system shows the changes and warns if something can't follow cleanly.</div></div></div>
+    <div class="panel"><h3 style="margin:0 0 6px">📝 P.O.</h3><div class="fgrid"><label>Supplier${fi('supplier',c.supplier,'Supplier / hog raiser')}</label><label>Expected date<input class="edit-in" type="date" data-cft="fx" data-cf="expected" value="${esc(c.expected)}"></label>
+      <label>Receiving<select class="edit-in" data-cft="fx" data-cf="rtype"><option value="delivery"${c.rtype==='delivery'?' selected':''}>🚚 Delivered by the supplier</option><option value="pickup"${c.rtype==='pickup'?' selected':''}>🛻 Pick up by us</option></select></label>
+      <label>No. of heads (pc)${ccIn('fx','heads',c.heads,'1','1')}</label><label>P.O. liveweight (kg)${ccIn('fx','lw',c.lw,'kg','0.01')}</label><label>Price per kg liveweight (₱)${ccIn('fx','price',c.price,'₱')}</label>
+      <label>Payment<select class="edit-in" data-cft="fx" data-cf="pay">${termOpts(c.pay)}</select></label>${c.pay==='charge'?`<label>Due date<input class="edit-in" type="date" data-cft="fx" data-cf="due" value="${esc(c.due)}"></label>`:`<label>OR / receipt no.${fi('orNo',c.orNo,'optional')}</label>`}
+      <label>Who pays<select class="edit-in" data-cft="fx" data-cf="payBy">${[['mgr','👔 Manager (bank / safe / e-wallet)'],['cashier','🧾 Cashier (from the drawer)']].map(([k,t])=>`<option value="${k}"${c.payBy===k?' selected':''}>${t}</option>`).join('')}</select></label>
+      <label class="full">P.O. note${fi('note',c.note,'')}</label></div></div>
+    <div class="panel"><div class="fgrid"><label>Actual liveweight (kg) <small class="unit">was ${qf(po.recv.carcass.lw)} kg</small>${ccIn('rc','lw',rcC.lw,'kg')}</label></div></div>
+    ${expHTML('rc',rcC.exp)}
+    ${cutsPanel()}
+    <div class="panel" id="cc-yield">${yieldHTML(c)}</div>
+    <div class="panel"><h3 style="margin:0 0 6px">🧮 Cost per cut</h3><div id="cc-split">${ckHTML(c)}</div></div>
+    <div class="panel"><h3 style="margin:0 0 6px">💳 Money</h3><div id="fx-money">${fxMoney()}</div>
+      <div class="fgrid" style="margin-top:8px"><label class="full">Receiving note<input class="edit-in" data-cft="rc" data-cf="note" data-k="fxrn" value="${esc(rcC.note||'')}"></label>
+      <label class="full"><b>Reason for the correction</b> <small>(required)</small><input class="edit-in" id="fx-why" data-k="fxwhy" value="${esc(rcC.why||'')}" placeholder="e.g. Liveweight typed 95 instead of 59 · Pork Belly put as Pork Pigue"></label></div>
+      <div class="row-end"><button class="btn" data-ccfxx>Cancel</button><button class="go" data-ccfxsave="${po.id}">✓ Save correction</button></div></div>`}
 function yieldHTML(cc){const s=ccSplit(cc,rcC);if(!(s.lw>0)||!s.kgAll)return '<h3 style="margin:0">⚖ Yield</h3><div class="unit">Type the liveweight and the kg of the cuts.</div>';const y=yRate(s.lossPct);
   return `<h3 style="margin:0 0 6px">⚖ Yield</h3><div class="ygrid"><div><span>Liveweight</span><b>${qf(s.lw)} kg</b></div><div><span>Cuts (kg only)</span><b>${qf(s.kgAll)} kg</b></div><div class="${y.k==='bad'?'bad':''}"><span>Total lost weight</span><b>${qf(s.loss)} kg</b><small>${s.lossPct}% of liveweight</small></div><div><span>Yield</span><b>${s.yieldPct}%</b></div></div>
     <div class="yrem y-${y.k}">${y.k==='bad'?'⚠':'✓'} <b>${y.t}</b> <span class="unit">· standard: 83% yield / 17% lost weight</span></div>
@@ -4986,16 +5025,16 @@ function ckHTML(cc){const S=ckRows(cc);if(!S.rows.length)return '<div class="uni
     </tbody><tfoot id="ck-ft">${ckFoot(S)}</tfoot></table></div>
     <div class="row-end" style="justify-content:flex-start;flex-wrap:wrap;gap:8px"><button class="btn sm" data-ckbal>⚖ Balance the difference</button><button class="btn sm" data-ckauto>↺ Suggested prices (by selling value)</button></div>
     <div class="unit">Adjust any cut's cost per kg. The total of all cuts must equal the total cost — <b>⚖ Balance</b> spreads what's left over the cuts you didn't change.</div>`}
-function ckLive(){const po=(ST.pos||[]).find(p=>p.id===rcC.id);if(!po)return;const S=ckRows(po.carcass);S.rows.forEach(r=>{const a=$('#ck-a'+r.i);if(a)a.textContent=peso(r.amt)});const f=$('#ck-ft');if(f)f.innerHTML=ckFoot(S)}
-function ckBalance(){const po=(ST.pos||[]).find(p=>p.id===rcC.id),S=ckRows(po.carcass);if(Math.abs(S.diff)<0.005)return;
+function ckLive(){const cc=rcCC();if(!cc)return;const S=ckRows(cc);S.rows.forEach(r=>{const a=$('#ck-a'+r.i);if(a)a.textContent=peso(r.amt)});const f=$('#ck-ft');if(f)f.innerHTML=ckFoot(S)}
+function ckBalance(){const cc=rcCC(),S=ckRows(cc);if(Math.abs(S.diff)<0.005)return;
   let free=S.rows.filter(r=>!r.manual);if(!free.length)free=S.rows;const amtBase=free.reduce((a,r)=>a+r.amt,0),kgBase=free.reduce((a,r)=>a+r.kg,0);
   S.rows.forEach(r=>{const c=rcC.cuts[r.i];c.ck=String(r.ck);c.ckSet=true});           // freeze every price…
   free.forEach(r=>{const share=amtBase?r.amt/amtBase:r.kg/kgBase;rcC.cuts[r.i].ck=String(r2((r.amt+S.diff*share)/r.kg))});   // …then spread the difference
-  const T=ckRows(po.carcass);if(Math.abs(T.diff)>=0.005){const big=T.rows.slice().sort((a,b)=>b.kg-a.kg)[0];rcC.cuts[big.i].ck=String(r2((big.amt+T.diff)/big.kg))}
+  const T=ckRows(cc);if(Math.abs(T.diff)>=0.005){const big=T.rows.slice().sort((a,b)=>b.kg-a.kg)[0];rcC.cuts[big.i].ck=String(r2((big.amt+T.diff)/big.kg))}
   drawStock()}
 function ccLive(t){if(t==='po'){const c=poEdit.carcass,m=ccMoney(c);[['pay',m.pay],['pay2',m.pay],['et2',m.et],['tot',m.total]].forEach(([k,v])=>{const e=$('#cc-po-'+k);if(e)e.textContent=peso(v)});
     const e=$('#cc-po-et');if(e)e.textContent=peso(m.et);const pk=$('#cc-po-pkg');if(pk)pk.textContent=m.lw?'= '+peso(m.total/m.lw)+' per kg liveweight':''}
-  else{const po=(ST.pos||[]).find(p=>p.id===rcC.id);const e=$('#cc-rc-et');if(e)e.textContent=peso(expTot(rcC.exp));const s=$('#cc-split');if(s&&po)s.innerHTML=ckHTML(po.carcass);const yy=$('#cc-yield');if(yy&&po&&!(document.activeElement&&document.activeElement.id==='rc-why'))yy.innerHTML=yieldHTML(po.carcass)}}
+  else{const cc=rcCC();const e=$('#cc-rc-et');if(e)e.textContent=peso(expTot(rcC.exp));const s=$('#cc-split');if(s&&cc)s.innerHTML=ckHTML(cc);const yy=$('#cc-yield');if(yy&&cc&&!(document.activeElement&&document.activeElement.id==='rc-why'))yy.innerHTML=yieldHTML(cc);const fm=$('#fx-money');if(fm&&rcC.fx)fm.innerHTML=fxMoney()}}
 // 📈 INVENTORY FORECAST (was Suggested P.O.): what the open advance orders need vs stock + open P.O.s — approve / change, then make the P.O. per supplier
 let PS=null,PSload=false,PSerr='',PSdays=3,PSx={},PSon=false,PSback=false;
 function psLoad(){if(PSload)return;PSload=true;PSerr='';api('api_poSuggest',session.token,PSdays).then(r=>{PS=r;PSx={};r.rows.forEach(x=>PSx[x.code]={on:!x.made,qty:String(x.suggest),cost:x.cost?String(x.cost):'',sup:x.supplier})}).catch(e=>PSerr=errMsg(e)).finally(()=>{PSload=false;if(view==='inv')drawStock()})}
@@ -5021,6 +5060,7 @@ function poSugHTML(){if(!PS&&!PSerr)psLoad();const head=`<div class="shead"><div
 const psOdd=()=>`<div class="snote">🔎 Not counted (no matching product or different unit): ${PS.odd.map(esc).join(' · ')}. Add the name under <b>Other names</b> of the product.</div>`;
 function poHTML(){
   const all=ST.pos||[],appr=all.filter(p=>p.status==='for approval');
+  if(rcC&&rcC.fx){const fp=all.find(p=>p.id===rcC.id);if(fp&&fp.status==='received')return carcassFixForm(fp);rcC=null}
   if(poEdit&&poEdit.kind==='carcass')return carcassPOForm();
   if(poEdit&&poEdit.direct){const tot=poEdit.items.reduce((s,l)=>s+(+l.qty||0)*(+l.cost||0),0);
     return `<div class="shead"><div><h2>🧾 Supplier invoice — receive without a P.O.</h2><div class="unit">Copy the supplier's invoice: the items go into stock <b>now</b>, the cost updates and the amount goes to <b>Payables</b> (cash or charge) — the same as a received P.O.</div></div></div>
@@ -5045,8 +5085,9 @@ function poHTML(){
     ${p.carcass&&p.recv&&p.recv.carcass&&p.status==='received'?`<details><summary class="unit"><b>🔪 Cuts received & cost per kg</b></summary>${cutTable(p.recv.carcass,p.carcass)}</details>`:''}
     ${p.status!=='cancelled'?poPayHTML(p):''}
     ${p.recv&&p.status!=='for approval'?`<div class="unit">📥 Received ${stamp(p.recv.at)} by ${esc(p.recv.by)}${p.recv.diff?' · <b>different from P.O.</b>':''}${p.approval&&p.recv.diff?' · approved by '+esc(p.approval.by):''}</div>`:''}
-    ${p.fixes&&p.fixes.length?`<div class="unit">✏ Corrected ${p.fixes.map(f=>`${stamp(f.at)} by ${esc(f.by)} — ${esc(f.reason)} (${f.ch.map(x=>esc(x.name)+' '+qf(x.qty[0])+'→'+qf(x.qty[1])).join(', ')})`).join(' · ')}</div>`:''}
+    ${p.fixes&&p.fixes.length?`<div class="unit">✏ Corrected ${p.fixes.map(f=>`${stamp(f.at)} by ${esc(f.by)} — ${esc(f.reason)} (${f.ch.map(x=>esc(x.name)+' '+esc(fxCh(x))).join(', ')})`).join(' · ')}</div>`:''}
     ${p.status==='received'&&!p.carcass&&p.kind!=='carcass'&&me.role==='manager'&&p.recv&&p.recv.lines?`<div class="row-end" style="justify-content:flex-start"><button class="btn sm" data-recvfix="${p.id}">✏ Correct receiving</button></div>`:''}
+    ${p.status==='received'&&p.carcass&&me.role==='manager'&&p.recv&&p.recv.carcass?`<div class="row-end" style="justify-content:flex-start"><button class="btn sm" data-ccfix="${p.id}">✏ Correct receiving</button></div>`:''}
     ${p.status==='open'?`<div class="row-end" style="justify-content:flex-start"><button class="btn sm" data-poedit="${p.id}">✎ Edit</button><button class="btn sm" data-pokill="${p.id}" style="color:var(--rose)">✕ Cancel P.O.</button></div>`:''}</div>`;
   return `<div class="shead"><div><h2>📝 Purchase orders</h2><div class="unit">Make a P.O. for each supplier delivery. Operations counts what arrives in <b>📥 Receiving</b>. Stock goes up only when it matches — or when you approve the difference.</div></div>
     <div class="sbtns"><button class="go sm" data-ponew>+ New P.O.</button><button class="go sm" data-ponewc>🐖 + Live pig P.O.</button><button class="btn sm" data-sref>↻ Refresh</button></div></div>
@@ -5185,6 +5226,7 @@ const rxOut=()=>({type:rxS.type,freight:+rxS.amt>0,freightAmt:rxS.amt});
 function recvHTML(){
   if(poEdit&&poEdit.direct)return poHTML();                      // 🧾 supplier invoice (no P.O.) — manager
   const all=ST.pos||[],open=all.filter(p=>p.status==='open'),wait=all.filter(p=>p.status==='for approval'),done=all.filter(p=>p.status==='received').slice(0,10);
+  if(rcC&&rcC.fx){const fp=all.find(p=>p.id===rcC.id);if(fp&&fp.status==='received')return carcassFixForm(fp);rcC=null}
   const po=recvId&&open.find(p=>p.id===recvId);
   if(po&&po.kind==='carcass')return carcassRecvForm(po);
   if(po){if(rvF.id!==po.id){rvF={id:po.id,L:{},nf:false,why:'',no:''};po.items.forEach(i=>rvF.L[rvK(po,i)]={r:String(i.qty),q:'',p:''})}
@@ -5211,7 +5253,7 @@ function recvHTML(){
     <div class="panel"><h3>🚚 Waiting for delivery</h3>${open.map(p=>`<div class="pocard"><div class="poh"><b>${esc(p.no)}</b> · ${esc(p.supplier)}${p.direct?` <span class="pill" style="background:#E0F2FE;color:#075985">🧾 Invoice ${esc(p.direct.inv)}</span>`:''}<span style="flex:1"></span>${p.expected?`<span class="unit">expected ${day(p.expected)}</span>`:''}<span class="unit">&nbsp;${p.rtype==='pickup'?'🛻 Pick up':'🚚 Delivery'}${p.etime?' · '+time12h(p.etime):''}</span><button class="go sm" data-rcopen="${p.id}">📥 Receive</button></div>
       <div class="unit">${p.carcass?ccLine(p):p.items.map(i=>`${esc(i.name)} <b>${qf(i.qty)} ${esc(i.ounit||i.unit)}</b>`).join(' · ')}${p.note?'<br>📝 '+esc(p.note):''}${p.rejected?`<br><b style="color:var(--rose)">↩ Sent back by ${esc(p.rejected[p.rejected.length-1].by)}${p.rejected[p.rejected.length-1].note?': '+esc(p.rejected[p.rejected.length-1].note):''} — please receive again</b>`:''}</div></div>`).join('')||'<div class="empty">No P.O. waiting for delivery.</div>'}</div>
     ${wait.length?`<div class="panel"><h3>⏳ Waiting for manager approval</h3>${wait.map(p=>`<div class="pocard"><div class="poh"><b>${esc(p.no)}</b> · ${esc(p.supplier)}${p.direct?` <span class="pill" style="background:#E0F2FE;color:#075985">🧾 Invoice ${esc(p.direct.inv)}</span>`:''}<span style="flex:1"></span><span class="unit">received by ${esc(p.recv.by)} ${stamp(p.recv.at)}</span></div>${p.carcass?ccRecvDiff(p):recvTable(p.recv.lines,p.recv)}${p.recv.photo?`<button class="btn sm" data-rphoto="${esc(p.recv.photo)}">📷 Delivery receipt photo</button>`:''}</div>`).join('')}</div>`:''}
-    ${done.length?`<div class="panel"><h3>✅ Recently received</h3>${done.map(p=>`<div class="unit" style="padding:4px 0"><b>${esc(p.no)}</b> · ${esc(p.supplier)}${p.direct?` <span class="pill" style="background:#E0F2FE;color:#075985">🧾 Invoice ${esc(p.direct.inv)}</span>`:''} · ${stamp(p.recv.at)} by ${esc(p.recv.by)}</div>`).join('')}</div>`:''}`}
+    ${done.length?`<div class="panel"><h3>✅ Recently received</h3>${done.map(p=>`<div class="unit" style="padding:4px 0"><b>${esc(p.no)}</b> · ${esc(p.supplier)}${p.direct?` <span class="pill" style="background:#E0F2FE;color:#075985">🧾 Invoice ${esc(p.direct.inv)}</span>`:''} · ${stamp(p.recv.at)} by ${esc(p.recv.by)}${me.role==='manager'&&p.carcass&&p.recv.carcass?` <button class="btn sm" data-ccfix="${p.id}">✏ Correct</button>`:''}</div>`).join('')}</div>`:''}`}
 
 /* ---------- PRODUCTION (operations) ---------- */
 function prodLines(kind,C){return prodF[kind].map((l,k)=>{const p=pBy(l.code),pk=kind==='made'&&p&&!/^kg$/i.test(p.unit);return `<tr${l.auto?' class="prauto"':''}><td>${uSel(l.code,'','data-prl="'+kind+':'+k+'"')}${l.auto?`<label class="prchk${l.ok?' on':''}"><input type="checkbox" data-prok="${k}"${l.ok?' checked':''}> ${l.ok?'✓ checked':'check the actual qty, then tick'}</label><small class="unit">📋 recipe · ${esc(pBy(l.auto)?pBy(l.auto).name:'')}</small>`:''}${kind==='made'&&p&&me.role==='manager'?`<div class="prsetw"><button type="button" class="btn sm prsetb" data-prset="${esc((prodF.kind==='conv'?'cv:':'')+p.code)}">⚙ Recipe & yield</button></div>`:''}</td><td><input class="edit-in nq" type="number" step="0.001" inputmode="decimal" data-prq="${kind}:${k}" data-k="prq${kind}${k}" value="${l.qty}" placeholder="Qty">${pk?`<input class="edit-in nq prkg" type="number" step="0.001" inputmode="decimal" data-prkg="${k}" value="${esc(l.kg||'')}" placeholder="total kg" title="kg weighed (all)">`:''}</td><td class="unit">${p?esc(p.unit)+'<br>stock '+qf(p.avail):''}${p&&kind==='used'&&+l.qty>p.avail?'<br><b style="color:var(--rose)">not enough</b>':''}${pk?`<br><span id="prpg${k}">${prPackTxt(l,p)}</span>`:''}</td>${kind==='made'&&me.role==='manager'?`<td class="r" id="prcu${k}">${C&&C.unit[k]!=null?peso(C.unit[k]):'—'}</td>`:''}${kind==='used'&&me.role==='manager'?`<td class="r">${p?peso(p.cost||0)+'<small class="unit">/'+esc(String(p.unit).toLowerCase())+'</small>':'—'}<br><b id="prua${k}">${p&&+l.qty>0?peso(r2(+l.qty*(p.cost||0))):''}</b></td>`:''}<td><button class="del" data-prdel="${kind}:${k}">✕</button></td></tr>`}).join('')}
@@ -6187,6 +6229,27 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
   // receiving
   if(d.rcopen){recvId=d.rcopen;recvPhoto='';drawStock();return}
   if('rcback' in d){recvId=null;rcC=null;drawStock();return}
+  if(d.ccfix){const p=(ST.pos||[]).find(x=>x.id===d.ccfix);if(!p||!p.recv||!p.recv.carcass)return;fxOpen(p);drawStock();window.scrollTo({top:0,behavior:'smooth'});return}
+  if('ccfxx' in d){rcC=null;drawStock();return}
+  if(d.ccfxsave&&rcC&&rcC.fx){const po=(ST.pos||[]).find(p=>p.id===rcC.id);if(!po)return;const cc=rcC.cc,fo=s=>{const x=document.querySelector(s);if(x)x.focus()};
+    if(!String(cc.supplier||'').trim()){alert('Type the supplier.');return fo('[data-cf="supplier"]')}
+    if(!(+cc.lw>0)){alert('Type the P.O. liveweight (kg).');return fo('[data-cft="fx"][data-cf="lw"]')}
+    if(!(+cc.price>0)){alert('Type the price per kg liveweight.');return fo('[data-cf="price"]')}
+    if(cc.pay==='charge'&&!cc.due)return alert('Charge: choose the due date of the payment.');
+    if(!(+rcC.lw>0)){alert('Type the actual liveweight (kg).');return fo('[data-cft="rc"][data-cf="lw"]')}
+    const cuts=rcC.cuts.filter(k=>+k.kg>0);if(!cuts.length)return alert('Type the kg of the cuts.');
+    if(cuts.some(k=>!k.code))return alert('Choose the product in inventory for every cut with kg.');
+    if((rcC.exp.others||[]).some(x=>+x.amt&&!String(x.desc).trim()))return alert('Other fees: type what each fee is for.');
+    {const Y=ccSplit(cc,rcC);if(yRate(Y.lossPct).k==='bad'&&!String(rcC.lossWhy||'').trim()){alert('Lost weight is '+Y.lossPct+'% (standard 17%). Type the reason for the bad yield.');return fo('#rc-why')}}
+    const S=ckRows(cc);if(Math.abs(S.diff)>1)return alert('The cost of the cuts ('+peso(S.tot)+') must equal the total cost ('+peso(S.total)+').\nAdjust the prices, tap ⚖ Balance the difference, or ↺ Suggested prices.');
+    const why=String(rcC.why||'').trim();if(!why){alert('Type the reason for the correction.');return fo('#fx-why')}
+    const X={supplier:cc.supplier,expected:cc.expected,rtype:cc.rtype,note:cc.note,payBy:cc.payBy,rnote:rcC.note||'',cc:{heads:cc.heads,lw:cc.lw,price:cc.price,pay:cc.pay,due:cc.due,orNo:cc.orNo},
+      rc:{lw:rcC.lw,exp:rcC.exp,lossWhy:rcC.lossWhy||'',cuts:cuts.map(k=>({code:k.code,kg:k.kg,u:k.u||'Kg',costKg:(S.rows.find(r=>r.i===rcC.cuts.indexOf(k))||{}).ck}))}};
+    await busy(async()=>{const P=await api('api_ccFix',session.token,po.id,X,why,false);
+      const chT=(P.ch||[]).map(x=>'• '+x.name+': '+fxCh(x)).join('\n');
+      const msg='Save this correction of '+po.no+'?\n\n'+chT+'\n\nTotal cost '+peso(P.before.total)+' → '+peso(P.after.total)+(P.paid?' · paid so far '+peso(P.paid):'')+'\nStock of the cuts moves by the difference.'+(P.warn&&P.warn.length?'\n\n⚠ CHECK FIRST:\n'+P.warn.map(w=>'• '+w).join('\n\n')+'\n\nSave anyway?':'');
+      if(!confirm(msg))return;
+      const r=await api('api_ccFix',session.token,po.id,X,why,true);ST=r.st;ST.offline=false;ST.rt=Date.now();stCache();rcC=null;toast('✅ Live-pig receiving corrected — stock & cost adjusted',true);drawStock()});return}
   if(d.rcsave&&rcC&&rcC.id===d.rcsave){
     if(!(+rcC.lw>0)){alert('Type the actual liveweight (kg).');const x=document.querySelector('[data-cf="lw"]');if(x)x.focus();return}
     const cuts=rcC.cuts.filter(k=>+k.kg>0);if(!cuts.length)return alert('Type the kg of the cuts.');
@@ -6270,8 +6333,9 @@ function stockInput(e){if(!STOCKV.includes(view))return;const t=e.target,d=t.dat
   if(prodF&&t.id==='pr-note'){prodF.note=t.value;return}
   if(prodF&&t.id==='pr-extra'){prodF.extra=t.value;prodRefresh();return}
   if(t.id==='rc-why'&&rcC){rcC.lossWhy=t.value;return}
+  if(t.id==='fx-why'&&rcC){rcC.why=t.value;return}
   if(d.ck!==undefined&&rcC){const c=rcC.cuts[+d.ck];c.ck=t.value;c.ckSet=true;t.classList.add('ckm');ckLive();return}
-  if(d.cf){const o=d.cft==='po'?poEdit&&poEdit.carcass:rcC;if(!o)return;setPath(o,d.cf,t.value);if(t.tagName!=='SELECT'&&t.type!=='date')ccLive(d.cft);return}
+  if(d.cf){const o=d.cft==='po'?poEdit&&poEdit.carcass:d.cft==='fx'?rcC&&rcC.cc:rcC;if(!o)return;setPath(o,d.cf,t.value);if(t.tagName!=='SELECT'&&t.type!=='date')ccLive(d.cft);return}
   if(d.poq!==undefined){poEdit.items[+d.poq].qty=t.value;poLive();return}
   if(d.poc!==undefined){poEdit.items[+d.poc].cost=t.value;poLive();return}
   if(d.pou!==undefined){poEdit.items[+d.pou].ounit=t.value;return}
@@ -6290,7 +6354,7 @@ function stockInput(e){if(!STOCKV.includes(view))return;const t=e.target,d=t.dat
   if(d.k==='pref'){posRef=t.value;return}
 }
 function stockChange(e){if(!STOCKV.includes(view))return;const t=e.target,d=t.dataset;
-  if(d.cf&&(t.tagName==='SELECT'||t.type==='date')){const o=d.cft==='po'?poEdit&&poEdit.carcass:rcC;if(o){setPath(o,d.cf,t.value);drawStock()}return}
+  if(d.cf&&(t.tagName==='SELECT'||t.type==='date')){const o=d.cft==='po'?poEdit&&poEdit.carcass:d.cft==='fx'?rcC&&rcC.cc:rcC;if(o){setPath(o,d.cf,t.value);drawStock()}return}
   if(d.cutu!==undefined){rcC.cuts[+d.cutu].u=t.value;drawStock();return}
   if(d.cutp!==undefined){rcC.cuts[+d.cutp].code=t.value;const p=pBy(t.value);if(p&&p.unit==='Pc')rcC.cuts[+d.cutp].u='Pc';if(!rcC.cuts[+d.cutp].name&&p)rcC.cuts[+d.cutp].name=p.name;ccLive('rc');return}
   if(d.owym!==undefined){OWym=t.value;OW=null;drawStock();return}
