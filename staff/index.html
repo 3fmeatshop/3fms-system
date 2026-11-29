@@ -1382,7 +1382,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 9:10 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 2:30 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -1764,8 +1764,8 @@ const can=a=>me&&CAN[a].includes(me.role);
 // DR number = made by the server when the order is READY (prepared + tallied + shorts approved). Weights are then locked.
 function drBar(o,st){if(!o.dr)return (o.drOld&&o.drOld.length&&st==='prep')?`<div class="drbar old">🔓 Reopened by ${esc(o.drOld[o.drOld.length-1].by)}${o.drOld[o.drOld.length-1].why?' — '+esc(o.drOld[o.drOld.length-1].why):''} · old ${esc(o.drOld[o.drOld.length-1].no)} cancelled · check again to get a new DR</div>`:'';
   const ps=o.posSale;return `<div class="drbar"><span class="drno">🧾 ${esc(o.dr.no)}</span><span class="unit">issued ${stamp(o.dr.at)}${o.dr.by?' · '+esc(o.dr.by):''}</span>
-    ${ps?`<span class="sb ${ps.terms?'sb-amber':'sb-green'}">Billed · receipt ${esc(ps.no)}${ps.terms?' · TERMS':''}</span>`:'<span class="sb sb-violet">For the cashier to bill</span>'}
-    <span style="flex:1"></span>${st==='prep'?'<span class="unit">🔒 weights locked</span>':''}${can('edit')&&!ps&&!o.delivered?`<button class="btn sm" data-reopen="${o.id}">🔓 Reopen to change weights</button>`:''}</div>`}
+    ${ps?`<span class="sb ${ps.terms?'sb-amber':'sb-green'}">${ps.auto?'🤖 Auto-billed':'Billed'} · SI ${esc(ps.no)} · ${peso(ps.total)}${ps.terms?' · CHARGE':''}</span>`:`<span class="sb sb-violet">For the cashier to bill</span>${o.autoBill&&o.autoBill.dr===o.dr.no?`<span class="unit" style="color:var(--rose)">🤖 not auto-billed: ${esc(o.autoBill.err)}</span>`:''}`}
+    <span style="flex:1"></span>${st==='prep'?'<span class="unit">🔒 weights locked</span>':''}${can('edit')&&(!ps||ps.auto&&!o.dispatched)&&!o.delivered?`<button class="btn sm" data-reopen="${o.id}">🔓 Reopen to change weights</button>`:''}</div>`}
 const RSTAT={'to check':['Back at the shop? Operations checks it','amber'],'for approval':['Checked — waiting for manager approval','violet'],approved:['Approved — cashier makes the return receipt','violet'],done:['Done','green'],rejected:['Not approved','gray']};
 function retBox(o){if(!(o.returns||[]).length)return '';
   return `<div class="retbox">${o.returns.map(r=>`<div><b>↩ Return</b> <span class="sb sb-${RSTAT[r.status][1]}">${RSTAT[r.status][0]}</span> <span class="unit">${esc(r.reason)} · ${esc(r.by)} ${stamp(r.at)}${r.rt?' · return receipt '+esc(r.rt.no)+' '+peso(r.rt.amount):''}</span><br>
@@ -2667,7 +2667,7 @@ function swItemDialog(iid){const[o,i]=findItem(iid);if(!o||!i)return;const box=s
     it.switchFrom={product:it.product,qty:it.qty,unit:it.unit,by:me.name,at:Date.now(),agreed:ag,fromItem:it.fromItem||(db.orders.flatMap(x=>x.items).find(y=>y.short&&y.short.made&&y.short.made.i===iid)||{}).id||''};
     it.product=prod;it.qty=q;it.unit=u;it.actual='';it.checked=null;it.corr=[];it.code='';it.remarks='🔁 Switched from '+it.switchFrom.product+' '+fmt(it.switchFrom.qty)+' '+it.switchFrom.unit+' · customer agreed: '+ag;
     oo.approved=null;oo.prepDone=null;save();clearTimeout(flushTimer);flush();box.classList.remove('on');render();toast('🔁 Switched to '+prod+' '+fmt(q)+' '+u+' — the team prepares it',true)}}
-const canClose=o=>o&&!o.online&&!o.closed&&!o.dispatched&&!o.delivered&&!o.posSale;
+const canClose=o=>o&&!o.online&&!o.closed&&!o.dispatched&&!o.delivered&&(!o.posSale||o.posSale.auto);
 function lapseDialog(id){const o=find(id);if(!o)return;const box=stBox(),P=o.items.filter(i=>!isCR(i)&&actualVal(i)!=null&&actualVal(i)>0);const ON=!!o.online;let cause=!ON&&o.delivery>today()?'customer':'';
   const sib=ON?[]:db.orders.filter(x=>x.id!==o.id&&canClose(x)&&x.delivery===o.delivery&&String(x.customer).trim().toUpperCase()===String(o.customer).trim().toUpperCase());
   const its=x=>x.items.filter(i=>!isCR(i)).map(i=>esc(i.product)+' '+fmt(i.qty)+' '+esc(i.unit)).join(' · ');
@@ -2847,9 +2847,9 @@ function card(o){
     else if(c.unchecked.length) action=can('check')?`<button class="tallall" data-tallyall="${o.id}">✓ All ${c.unchecked.length} tally</button>`:'';
     else if(c.excess.length) action='';
     else if(c.pend.length) action=can('dispatch')?`<button class="go violet" data-appr="${o.id}">⚠ Manager approval (${c.pend.length} short)</button>`:'';
-    else if(needBill(o)) action=`<span class="note" style="font-weight:800;color:var(--violet)">🧾 Waiting for the cashier to bill ${o.dr?esc(o.dr.no):''}</span>`;
+    else if(needBill(o)) action=`<span class="note" style="font-weight:800;color:var(--violet)">🧾 Waiting for the cashier to bill ${o.dr?esc(o.dr.no):''}${(o.autoBill&&o.dr&&o.autoBill.dr===o.dr.no?' · 🤖 not auto-billed: '+esc(o.autoBill.err):'')}</span>`;
     else action=can('dispatch')?`<button class="go" data-disp="${o.id}">🚚 DISPATCH · take photo</button>`:'';
-    foot=`<button class="btn" data-print="${o.id}">Print</button>${can('edit')&&!o.dr?`<button class="btn" data-edit="${o.id}">Edit</button>`:''}${o.approved&&can('check')?`<button class="btn" data-appr="${o.id}">Change approval</button>`:''}${o.prepDone&&!o.dr&&!o.approved&&!o.items.some(i=>i.checked)&&can('weigh')?`<button class="btn" data-prepback="${o.id}">↩ Back to Prepare</button>`:''}${me.role==='manager'&&!o.posSale&&!o.online&&!o.closed&&!o.dispatched&&!o.delivered?`<button class="btn lapseb" data-lapse="${o.id}">✕ Cancelled / lapsed – close order</button>`:''}${action}`;
+    foot=`<button class="btn" data-print="${o.id}">Print</button>${can('edit')&&!o.dr?`<button class="btn" data-edit="${o.id}">Edit</button>`:''}${o.approved&&can('check')?`<button class="btn" data-appr="${o.id}">Change approval</button>`:''}${o.prepDone&&!o.dr&&!o.approved&&!o.items.some(i=>i.checked)&&can('weigh')?`<button class="btn" data-prepback="${o.id}">↩ Back to Prepare</button>`:''}${me.role==='manager'&&canClose(o)?`<button class="btn lapseb" data-lapse="${o.id}">✕ Cancelled / lapsed – close order</button>`:''}${action}`;
   }
   else if(st==='way') foot=`<button class="btn" data-print="${o.id}">Print</button>${can('undo')?`<button class="btn" data-undisp="${o.id}">Undo dispatch</button>`:''}
       ${can('deliver')?`<button class="go blue" data-deliv="${o.id}">✅ DELIVERED · take photo</button>`:''}`;
@@ -2896,7 +2896,7 @@ function nextHTML(o,c,st){ // one clear line: what happens next, and who does it
   if(!prepOK(o))return L('pdone','✅',can('weigh')?'All items prepared — tap <b>Done preparing → Send to Dispatch</b>':'Prepared — waiting for Operations to send it to Dispatch');
   if(c.unchecked.length)return can('check')?L('','⚖️',`Check <b>${c.unchecked.length}</b> item(s) on the scale`):L('wait','⏳','Waiting for Dispatch team to check');
   if(c.pend.length)return can('dispatch')?L('','⚠️',`<b>${c.pend.length}</b> short item(s) — manager decides`):L('wait','⏳','Short items — waiting for manager');
-  if(needBill(o))return L('wait','🧾',`<b>${o.dr?esc(o.dr.no):'DR'}</b> is ready — waiting for the <b>cashier to bill it</b>. DISPATCH opens after the receipt is made.`);
+  if(needBill(o))return L('wait','🧾',`<b>${o.dr?esc(o.dr.no):'DR'}</b> is ready — waiting for the <b>cashier to bill it</b>. DISPATCH opens after the receipt is made.${(o.autoBill&&o.dr&&o.autoBill.dr===o.dr.no?' · 🤖 not auto-billed: '+esc(o.autoBill.err):'')}`);
   return can('dispatch')?L('ok','🚚',`Billed${o.posSale?' · receipt <b>'+esc(o.posSale.no)+'</b>':''} — tap <b>DISPATCH</b> and take a photo`):L('ok','✓','Ready — Dispatch team will dispatch');
 }
 // RULE: delivery orders are BILLED by the cashier (receipt made, any payment incl. terms) BEFORE dispatch. Online orders are paid on the shop site.
@@ -3184,7 +3184,7 @@ $('#ap').addEventListener('click',async e=>{
     catch(err){const m=errMsg(err);$('#ap-err').textContent=/PIN/.test(m)?'Wrong manager PIN':isNet(m)?'No internet — approval needs internet':'Server error: '+m;return}}
   if(o.dr){ // DR already issued: its items are locked → reopen it first (manager only)
     if(me.role!=='manager'){alert(o.dr.no+' was already issued. Only the manager (logged in) can change this approval — it reopens the DR.');return}
-    if(o.posSale){alert('The cashier already billed '+o.dr.no+'. Void that receipt first.');return}
+    if(o.posSale&&!(o.posSale.auto&&!o.dispatched)){alert('The cashier already billed '+o.dr.no+'. Void that receipt first.');return}
     if(!confirm('Change the approval?\n\n'+o.dr.no+' will be reopened (cancelled). The team checks the order again and a new DR is made.'))return;
     const r=await retCall('api_reopenDR',o.id,'Short-item approval changed by '+mgr.name);if(!r)return;o=find(APO);if(!o)return}
   keepUndo(); const at=Date.now(); removeFollowUps(o);
@@ -3361,7 +3361,7 @@ document.addEventListener('click',async e=>{
     if(d.oncancel){onCancelDlg(o);return}
     b.disabled=true;try{await saveThenAsync();await api('api_onlineAction',session.token,id,d.onconfirm?'confirm':'cancel',why);onSel.delete(id);toast(d.onconfirm?'✓ Confirmed — set the queue in 🔢 Queue, then Proceed':'Order cancelled');poll()}catch(e){alert(errMsg(e));b.disabled=false}return}
   if(d.invlink){linkDialog(d.invlink);return}
-  if(d.reopen){const o=find(d.reopen);if(!o||!o.dr)return;const why=prompt('Reopen '+o.dr.no+' to change weights? The DR is cancelled and a new one is made after checking again. Reason:');if(why==null)return;
+  if(d.reopen){const o=find(d.reopen);if(!o||!o.dr)return;const why=prompt('Reopen '+o.dr.no+' to change weights? The DR is cancelled and a new one is made after checking again.'+(o.posSale&&o.posSale.auto?'\nThe auto receipt '+o.posSale.no+' is voided — a new one is made with the new DR.':'')+'\n\nReason:');if(why==null)return;
     saveThen(async()=>{const r=await retCall('api_reopenDR',o.id,why);if(r){toast('🔓 '+(r.drOld||[]).slice(-1)[0].no+' reopened — weigh, tally, then a new DR is made');render()}});return}
   if(d.retwrong){returnDialog(find(d.retwrong),true);return}
   if(d.retn){returnDialog(find(d.retn),false);return}
@@ -3489,12 +3489,12 @@ async function sbCall(fn,...a){const p=await sbPass();if(!p)throw new Error('off
 const opId=()=>'op'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 let posOpWhy='';
 async function posOp(o){posOpWhy='';if(!window.SB_URL||!ST){posOpWhy='no Supabase';return null}let r=null;try{r=await sbCall('st_pos_op',o)}catch(e){posOpWhy=errMsg(e);return null}if(!r||!r.snapAt){posOpWhy='no POS copy yet';return null}
-  ['shift','toCash','toReturn','toPay','payoutMax','rcpt','mem','bulk','cashOutCats','sales','unpaid'].forEach(k=>{if(r[k]!==undefined)ST[k]=r[k]});
+  ['shift','toCash','toReturn','toPay','payoutMax','rcpt','mem','bulk','cashOutCats','sales','unpaid','autoBill'].forEach(k=>{if(r[k]!==undefined)ST[k]=r[k]});
   ST.sbPosAt=r.snapAt;ST.opsT=Date.now();stCache();api('api_posOps',session.token).catch(()=>{});return r}
 /* POS (Stage A): the POS screen comes from Supabase in < 1 s; Google still refreshes it a moment later */
 async function sbPosFast(){if(!me||!/^(manager|cashier)$/.test(me.role))return false;
   try{const r=await sbCall('st_pos_state');if(!ST||!r||!r.snapAt||r.snapAt<(ST.gAt||0))return false;   /* never replace newer data from Google (gAt = when Google made it) */
-    ['shift','toCash','toReturn','toPay','payoutMax','rcpt','mem','bulk','cashOutCats','sales','unpaid'].forEach(k=>{if(r[k]!==undefined)ST[k]=r[k]});
+    ['shift','toCash','toReturn','toPay','payoutMax','rcpt','mem','bulk','cashOutCats','sales','unpaid','autoBill'].forEach(k=>{if(r[k]!==undefined)ST[k]=r[k]});
     ST.sbPosAt=r.snapAt;ST.stale=false;stCache();return true}catch(e){return false}}
 async function sbStockFast(){if(!me||me.role==='rider')return false;try{const t0=Date.now(),r=await sbCall('st_stock');if(!ST||!r||!r.products)return false;
   const by={};r.products.forEach(p=>by[p.code]=p);ST.products=ST.products.map(p=>by[p.code]?Object.assign({},p,by[p.code]):p);
@@ -5677,10 +5677,11 @@ function pselHTML(){const l=cart[posSel];if(!l)return '<h4 class="c">No item sel
 function toCashHTML(){const L=(ST.toCash||[]).filter(o=>o.id!==posOrder),U=ST.unpaid||[],R=ST.toReturn||[];
   return `${R.length?`<div class="panel apprp"><h3>↩ Return receipts to make <small>approved by the manager</small></h3>${R.map(x=>`<div class="pocard"><div class="poh"><b>${esc(x.dr)} · ${esc(x.customer)}</b><span class="unit">· receipt ${esc(x.sale)} · ${esc(x.reason)}</span><span style="flex:1"></span><button class="go sm" data-pret="${x.order}:${x.rid}">Make return receipt</button></div>
       <div class="unit">${x.lines.map(l=>`${esc(l.product)} <b>${qf(l.got)} ${esc(l.unit)}</b> (${l.cond==='spoiled'?'spoiled':'back to stock'})`).join(' · ')}</div></div>`).join('')}</div>`:''}
-    <div class="panel tocash"><div class="poh"><b>🧾 Dispatch refs to bill (${L.length})</b><span class="unit">ready orders · tap one, or type the DR number</span><span style="flex:1"></span>
+    <div class="panel tocash"><div class="snote" style="margin:0 0 8px">${ST.autoBill?'🤖 <b>Auto-billing is ON</b> — a DR is billed by itself (Charge) the moment it is made. Only the ones the bot could not bill wait here, with the reason.':'🤖 Auto-billing is OFF — bill every DR here.'}${me&&me.role==='manager'?` <button class="btn sm" data-abtog="${ST.autoBill?0:1}">${ST.autoBill?'Turn off':'Turn on'}</button>`:''}</div>
+      <div class="poh"><b>🧾 Dispatch refs to bill (${L.length})</b><span class="unit">ready orders · tap one, or type the DR number</span><span style="flex:1"></span>
       <input class="edit-in" id="drq" data-k="drq" placeholder="DR number e.g. 007" style="max-width:190px"><button class="go sm" data-drgo>Load</button></div>
       ${L.map(o=>`<div class="pocard"><div class="poh"><b class="drno">${esc(o.dr)}</b> <b>${esc(o.customer)}</b> <span class="unit">· deliver ${day(o.delivery)}</span>${o.delivered?' '+badge('Delivered','green'):o.dispatched?' '+badge('On the way','violet'):' '+badge('Ready','amber')}${o.returnPending?' '+badge('↩ return waiting for approval','red'):''}<span style="flex:1"></span><button class="go sm" data-pload="${o.id}" ${o.returnPending?'disabled title="Wait for the manager to approve the return"':''}>Bill</button></div>
-        <div class="unit">${o.items.map(i=>`${esc(i.product)} <b>${qf(i.qty)} ${esc(i.unit)}</b>`).join(' · ')}</div></div>`).join('')||'<div class="unit">No DR waiting. A DR appears here when Operations finishes checking an order.</div>'}</div>
+        <div class="unit">${o.items.map(i=>`${esc(i.product)} <b>${qf(i.qty)} ${esc(i.unit)}</b>`).join(' · ')}</div>${o.autoErr?`<div class="unit" style="color:var(--rose)">🤖 Not auto-billed: ${esc(o.autoErr)}</div>`:''}</div>`).join('')||`<div class="unit">No DR waiting.${ST.autoBill?' DRs are billed automatically.':' A DR appears here when Operations finishes checking an order.'}</div>`}</div>
     ${U.length?`<details class="panel" open><summary><b>💳 Unpaid — charge (${U.length})</b> <span class="unit">total ${peso(U.reduce((a,x)=>a+x.balance,0))}</span></summary>${U.map(x=>`<div class="pocard"><div class="poh"><b>${esc(x.no)}</b>${x.dr?' · '+esc(x.dr):''} · <b>${esc(x.customer)}</b><span class="unit">· ${stamp(x.at)} · total ${peso(x.total)}</span><span style="flex:1"></span><b style="color:var(--rose)">${peso(x.balance)}</b> <button class="btn sm" data-ppay="${esc(x.no)}">Record payment</button></div></div>`).join('')}</details>`:''}`}
 let MACC=null;async function moneyAccs(){if(!MACC)MACC=await api('api_moneyAccs',session.token);return MACC}
 const accOpts=(L,sel)=>L.filter(a=>a.link!=='pos-cash').map(a=>`<option value="${esc(a.id)}"${a.id===sel?' selected':''}>👔 Manager → ${esc(a.name)}</option>`).join('');
@@ -6247,9 +6248,9 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
       rc:{lw:rcC.lw,exp:rcC.exp,lossWhy:rcC.lossWhy||'',cuts:cuts.map(k=>({code:k.code,kg:k.kg,u:k.u||'Kg',costKg:(S.rows.find(r=>r.i===rcC.cuts.indexOf(k))||{}).ck}))}};
     await busy(async()=>{const P=await api('api_ccFix',session.token,po.id,X,why,false);
       const chT=(P.ch||[]).map(x=>'• '+x.name+': '+fxCh(x)).join('\n');
-      const msg='Save this correction of '+po.no+'?\n\n'+chT+'\n\nTotal cost '+peso(P.before.total)+' → '+peso(P.after.total)+(P.paid?' · paid so far '+peso(P.paid):'')+'\nStock of the cuts moves by the difference.'+(P.warn&&P.warn.length?'\n\n⚠ CHECK FIRST:\n'+P.warn.map(w=>'• '+w).join('\n\n')+'\n\nSave anyway?':'');
+      const msg='Save this correction of '+po.no+'?\n\n'+chT+'\n\nTotal cost '+peso(P.before.total)+' → '+peso(P.after.total)+(P.paid?' · paid so far '+peso(P.paid):'')+'\nStock of the cuts moves by the difference.'+(P.recost&&P.recost.length?'\n\n🔁 PAST SALES RE-COSTED AUTOMATICALLY (gross profit corrected):\n'+P.recost.map(w=>'• '+w).join('\n'):'')+(P.warn&&P.warn.length?'\n\n⚠ CHECK FIRST:\n'+P.warn.map(w=>'• '+w).join('\n\n')+'\n\nSave anyway?':'');
       if(!confirm(msg))return;
-      const r=await api('api_ccFix',session.token,po.id,X,why,true);ST=r.st;ST.offline=false;ST.rt=Date.now();stCache();rcC=null;toast('✅ Live-pig receiving corrected — stock & cost adjusted',true);drawStock()});return}
+      const r=await api('api_ccFix',session.token,po.id,X,why,true);ST=r.st;ST.offline=false;ST.rt=Date.now();stCache();rcC=null;toast('✅ Live-pig receiving corrected — stock & cost adjusted'+(r.recost?' · past sales re-costed':''),true);drawStock()});return}
   if(d.rcsave&&rcC&&rcC.id===d.rcsave){
     if(!(+rcC.lw>0)){alert('Type the actual liveweight (kg).');const x=document.querySelector('[data-cf="lw"]');if(x)x.focus();return}
     const cuts=rcC.cuts.filter(k=>+k.kg>0);if(!cuts.length)return alert('Type the kg of the cuts.');
@@ -6306,6 +6307,8 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
   if(d.pret){const[oid,rid]=d.pret.split(':');await busy(async()=>{const r=await api('api_posReturn',session.token,oid,rid);await renderStock('pos',true);const box=stBox();
     $('#stb').innerHTML=`<h2>↩ Return receipt ${esc(r.no)}</h2>${r.refund?`<div class="snote" style="font-size:18px">Refund to customer: <b>${peso(r.refund)}</b></div>`:''}${r.fromBalance?`<div class="snote">Less from the unpaid balance: <b>${peso(r.fromBalance)}</b></div>`:''}${receiptHTML({...r,items:r.items,total:r.total,customer:r.customer})}
       <div class="row-end"><button class="btn" id="rc-pr">🖨 Print</button><button class="go" data-x>Done</button></div>`;box.classList.add('on');$('#rc-pr').onclick=()=>printReceipt(r)});return}
+  if(d.abtog!==undefined){const on=d.abtog==='1';if(!confirm(on?'Turn auto-billing ON?\n\nEvery new DR is billed by itself as Charge (wholesale price for bulk / wholesale buyers, retail + barangay delivery fee for others). DRs waiting now are billed within a minute.':'Turn auto-billing OFF?\n\nThe cashier bills every DR by hand again.'))return;
+    await busy(async()=>{const r=await api('api_autoBill',session.token,on);Object.assign(ST,r);toast(on?'🤖 Auto-billing ON':'Auto-billing OFF');drawStock()});return}
   if(d.pload){const o=(ST.toCash||[]).find(x=>x.id===d.pload);if(!o)return;posPanel=false;if(cart.length&&!confirm('Replace the current sale with this order?'))return;
     const bk=(ST.bulk||[]).find(b=>b.bulkName===String(o.customer).toUpperCase());posCust=bk?bk.id:'';posPrice=bk?'wholesale':'retail';posOrder=o.id;posDisc='';posDiscO=null;posVoids=[];posCash='';posRef='';
     const miss=[];cart=[];o.items.forEach(i=>{const p=pBy(i.code);if(!p){miss.push(i.product);return}cart.push({code:p.code,name:p.name,unit:p.unit,price:priceOf(p),qty:i.qty})});posSel=cart.length?0:-1;
@@ -6491,6 +6494,12 @@ function printSlip(o){
    <p>Customer: <b>${esc(o.customer)}</b> · Date of use: <b>${esc(o.use||'-')}</b>${o.note?'<br>📝 Note: <b>'+esc(o.note)+'</b>':''}${o.approved?'<br>Short items approved by <b>'+esc(o.approved.by)+'</b> '+fullStamp(o.approved.at):''}<br>${ev(o.dispatched,'Dispatched')}${rating(o)?' · <b>'+RT[rating(o)][0].replace(/^\S+ /,'')+'</b>':''}${o.dispatched&&o.dispatched.riderName?'<br>Rider: <b>'+esc(o.dispatched.riderName)+'</b>'+(o.dispatched.riderPlate?' · Plate '+esc(o.dispatched.riderPlate):'')+(o.dispatched.riderPhone?' · '+esc(o.dispatched.riderPhone):''):''}<br>${ev(o.delivered,'Delivered')}</p>
    <table style="width:100%;border-collapse:collapse"><tr><th>#</th><th>Product</th><th>Order</th><th>Unit</th><th>Actual</th><th>Remarks</th></tr>${rows}</table>
    ${voids.length?`<p><b>Void (not included in receipt):</b> ${voids.map(i=>esc(i.product)+' '+fmt(i.qty)+' '+i.unit+(i.remarks?' — '+esc(i.remarks):'')).join('; ')}</p>`:''}
+   ${o.posSale&&o.posSale.lines?`<div style="margin-top:14px;border-top:2px dashed #000;padding-top:8px"><h3 style="margin:0">SALES INVOICE ${esc(o.posSale.no)} <small style="font-weight:400">· ${fullStamp(o.posSale.at)}${o.posSale.auto?' · auto-billed':''}${o.posSale.price==='wholesale'?' · wholesale price':''}</small></h3>
+     <table style="width:100%;border-collapse:collapse"><tr><th>Product</th><th style="text-align:right">Qty</th><th>Unit</th><th style="text-align:right">Price</th><th style="text-align:right">Amount</th></tr>
+     ${o.posSale.lines.map(l=>`<tr><td>${esc(l.name)}</td><td style="text-align:right">${fmt(l.qty)}</td><td>${esc(l.unit)}</td><td style="text-align:right">${peso(l.price)}</td><td style="text-align:right">${peso(l.qty*l.price)}</td></tr>`).join('')}
+     ${(o.posSale.charges||[]).map(c=>`<tr><td colspan="4">${esc(c.label)}</td><td style="text-align:right">${peso(c.amt)}</td></tr>`).join('')}
+     <tr><td colspan="4" style="text-align:right"><b>TOTAL</b></td><td style="text-align:right;font-size:18px"><b>${peso(o.posSale.total)}</b></td></tr></table>
+     <p style="margin:4px 0">${o.posSale.terms?'<b>CHARGE — to be paid</b> (pay the rider or the shop)':'PAID'}</p></div>`:''}
    <p style="margin-top:30px">Prepared by: ______________ &nbsp; Checked by: ______________ &nbsp; Received by: ______________</p>`;
   window.print();
 }
