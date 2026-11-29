@@ -1382,7 +1382,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 4:40 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 5:10 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -1734,7 +1734,7 @@ async function poll(){
   if(flushing||dirtyOrders().length){pollTimer=setTimeout(poll,2000);return}
   poll.k=(poll.k||0)+1;
   if(poll.k%4!==1&&await pollSb()){uploadPending();if(session)pollTimer=setTimeout(poll,document.hidden?30000:4000);return}
-  try{const r=await api('api_load',session.token,ver);
+  try{const r=await api('api_load',session.token,ver);if(r&&r.tgPend)setTimeout(()=>tgShots(r.tgPend),50);
     if(r.settings)settings=r.settings;if(r.bulk)bulkNames=r.bulk;if(r.stock)setInv(r.stock);
     if(r.me)r.me.role=normRole(r.me.role);if(r.me&&me&&(r.me.role!==me.role||r.me.name!==me.name)){me=r.me;session.user=r.me;localStorage.setItem(SESS,J(session))}
     if(!r.same){applyServer(r.orders);ver=r.ver;renderSafe();if(STOCKV.includes(view)&&!cart.length&&!poEdit&&!recvId&&!document.querySelector('.modal.on')&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#list')))renderStock(view,true)}
@@ -5727,14 +5727,15 @@ const RCPT=()=>Object.assign({paper:'80',copies:'2',auto:'1',mode:'window'},(()=
 /* 📣 Telegram: receipts waiting for their picture → drawn here exactly like the printed receipt and sent to the team group (quietly) */
 const tgDone=new Set();let tgBusy=false;
 async function tgShots(P){if(!P||!P.list||!P.list.length||tgBusy)return;tgBusy=true;
-  try{if(!window.html2canvas)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';sc.onload=ok;sc.onerror=()=>{toast('📣 Could not load the picture maker — text receipt follows in 3 min');no(new Error('h2c'))};document.head.appendChild(sc)});
+  const ld=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('could not load '+src));document.head.appendChild(sc)});
+  try{if(!window.html2canvas){try{await ld('h2c.js?v=141')}catch(e){await ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')}}   /* the picture maker is part of the app (staff/h2c.js); the internet copy only as a spare */
     const keep=ST&&ST.rcpt;if(ST&&!ST.rcpt&&P.rcpt)ST.rcpt=P.rcpt;
     for(const s of P.list){if(!s||!s.no||tgDone.has(s.no))continue;tgDone.add(s.no);
       const d=document.createElement('div');d.className='pvw-paper rcp';d.style.cssText='position:fixed;left:0;top:0;width:320px;box-shadow:none;z-index:-1;pointer-events:none';   /* on the page but BEHIND it — html2canvas draws blank for off-screen elements */
       try{d.innerHTML=receiptHTML(s);document.body.appendChild(d);const cv=await html2canvas(d,{backgroundColor:'#ffffff',scale:2});
         const r=await api('api_tgPhoto',session.token,s.no,cv.toDataURL('image/jpeg',.88));if(r&&r.ok)toast('📣 Receipt '+s.no+' posted to the Telegram group');else if(r&&!r.done)toast('📣 Telegram did not take the picture of '+s.no+' — text sent instead')}
-      catch(e){tgDone.delete(s.no);toast('📣 Receipt picture '+s.no+' not sent: '+errMsg(e)+' — text follows in 3 min')}finally{d.remove()}}
-    if(ST&&!keep&&P.rcpt)ST.rcpt=keep}catch(e){}finally{tgBusy=false}}
+      catch(e){toast('📣 Receipt picture '+s.no+' not sent: '+errMsg(e)+' — text follows in 3 min');api('api_tgFail',session.token,s.no,errMsg(e)).catch(()=>{})}finally{d.remove()}}
+    if(ST&&!keep&&P.rcpt)ST.rcpt=keep}catch(e){toast('📣 Receipt picture not made: '+errMsg(e));api('api_tgFail',session.token,'',errMsg(e)).catch(()=>{})}finally{tgBusy=false}}
 function receiptHTML(s,copy,reprint){const I=Object.assign({name:'3F MEATSHOP',line2:'Fresh · Frozen · Fine Cuts',footer:'Thank you for buying! Please come again.',legal:'THIS IS NOT AN OFFICIAL RECEIPT',vat:'NON-VAT',vatCats:'',min:'',serial:'',buyer:'YES',sys:''},(ST&&ST.rcpt)||{});
   const ret=s.status==='return',chg=/^(terms|charge)/i.test(s.pay||''),sub=(s.items||[]).reduce((a,i)=>a+i.qty*i.price,0),n=(s.items||[]).length,P=v=>peso(v).replace('₱',''),U=x=>String(x||'').toUpperCase();
   const row=(l,r,b)=>`<div class="rr${b?' b':''}"><span>${l}</span><span>${r}</span></div>`,dash='<div class="rd"></div>',d=new Date(s.at);
