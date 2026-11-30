@@ -2059,6 +2059,25 @@ html body .hello.bot .bot-bub li::before{background:#1F2937!important;color:#fff
 html body .hello.bot .bot-tag,html body .hello.bot .bot-tag.kpi{background:#F3F4F6!important;color:#374151!important;box-shadow:none!important}
 html body .hello.bot .bot-art .bot-glow{fill:rgba(15,23,42,.05)}
 html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))}
+/* quotations */
+.qt-srch{max-width:420px;margin:0 0 12px}
+.qt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.qt-main{flex:1;min-width:200px;display:flex;flex-direction:column}.qt-main b{font-size:16px;color:#1F2430}.qt-main small{color:#6B7280;font-size:13px}
+.qt-st{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}.qt-st.ok{background:#ECFDF3;color:#067647}.qt-st.exp{background:#F4F5F7;color:#6B7280}
+.qt-act{display:flex;gap:6px;flex-wrap:wrap}.qt-del{color:#B42318!important}
+.qt-card{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:14px}
+.qt-ed label{font-weight:600;font-size:14px;color:#4B5563}
+.qt-pr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.qt-pr small{color:#8A8F98}
+.qt-pct{display:inline-flex;align-items:center;gap:6px;margin-left:6px}.qt-pct input{width:80px;text-align:right;font-weight:800;font-size:17px}
+.qt-ck{display:flex;align-items:center;gap:8px}
+.qt-addbar{display:grid;grid-template-columns:1fr 240px;gap:10px;margin-bottom:12px}
+.qt-lh,.qt-ln{display:grid;grid-template-columns:minmax(0,1.6fr) 100px 150px 130px 44px;gap:10px;align-items:center}
+.qt-lh{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6B7280;padding:0 0 6px}
+.qt-ln{padding:8px 0;border-top:1px solid #F1F2F4}.qt-ln>span:first-child{display:flex;flex-direction:column}.qt-ln small{font-size:12px;color:#8A8F98}
+.qt-rt{color:#6B7280;font-variant-numeric:tabular-nums}.qt-in{display:flex;flex-direction:column}.qt-in input{font-weight:800}.qt-man{color:#B54708!important}
+.qt-sum{margin-right:auto;align-self:center;color:#6B7280;font-weight:600}
+@media(max-width:700px){.qt-addbar{grid-template-columns:1fr}.qt-lh{display:none}.qt-ln{grid-template-columns:1fr 1fr 44px;grid-template-areas:"n n x" "r p p" "m m m"}.qt-ln>span:first-child{grid-area:n}.qt-rt{grid-area:r}.qt-in{grid-area:p}.qt-ln>input{grid-area:m}.qt-ln>button{grid-area:x}}
+.qt-bad{color:#B42318!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -2087,7 +2106,7 @@ html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 11:45 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 12:00 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -2997,7 +3016,7 @@ function start(fresh){
 /* ---------- screen ---------- */
 let view='prep', openId=null, editId=null, dateF=null, notes=new Set(); const fixing=new Set();
 /* ---------- MANAGER: 4 departments ---------- */
-const DEPT_OF={ohome:'home',pos:'pos',owner:'fin',hr:'hr',kpi:'hr',staff:'hr',srep:'sales',crep:'sales',points:'sales',memb:'sales'};
+const DEPT_OF={ohome:'home',pos:'pos',owner:'fin',hr:'hr',kpi:'hr',staff:'hr',srep:'sales',quote:'sales',crep:'sales',points:'sales',memb:'sales'};
 const deptOf=v=>DEPT_OF[v]||'ops';
 let DLAST={};try{DLAST=JSON.parse(localStorage.getItem('fms_dlast')||'{}')}catch(e){}
 /* ---------- 🔔 PENDING APPROVAL — manager inbox in the header (all departments) ---------- */
@@ -3115,7 +3134,7 @@ function deptDefs(c){return {
   hr:{ic:'🧑‍💼',t:'HR',d:'Staff · schedule · OT · payroll',c:'#0F766E',n:c.otP,tabs:[{v:'staff',t:'👥 Staff'},{v:'hr',sub:'sched',t:'📅 Schedule'},{v:'hr',sub:'ot',t:'⏱ OT requests',n:c.otP},{v:'hr',sub:'pay',t:'💵 Payroll & attendance'},{v:'hr',sub:'set',t:'⚙ Shifts & rules'},{v:'kpi',t:'🎯 Staff KPI'},{act:'users',t:'🔑 Users & PINs'}]},
   fin:{ic:'💰',t:'Accounting & Finance',d:'Money · expenses · P&L',c:'#B45309',n:c.zP,tabs:[{v:'owner',sub:'dash',t:'📊 Dashboard'},{v:'owner',sub:'acc',t:'💰 Accounts'},{v:'owner',sub:'hist',t:'📜 Money history'},{v:'owner',sub:'exp',t:'🧾 Expenses'},{v:'owner',sub:'col',t:'📥 Collectibles',n:c.zP},{v:'owner',sub:'pay',t:'📤 Payables'},
     {v:'owner',sub:'avg',t:'⏱ Profit averages'},{v:'owner',sub:'fa',t:'🏢 Fixed assets'},{v:'owner',sub:'rep',t:'📑 P&L · Balance sheet'}]},
-  sales:{ic:'📈',t:'Sales & Marketing',d:'Sales · customers · loyalty',c:'#7C3AED',n:0,tabs:[{v:'memb',t:'💳 Membership'},{v:'srep',t:'📈 Sales & profit'},{v:'crep',t:'👥 Customer sales'},{v:'points',t:'⭐ Points (old)'},{act:'bulk',t:'🏢 Bulk buyer accounts'},{act:'cdisc',t:'🏷 Customer discounts'}]}}}
+  sales:{ic:'📈',t:'Sales & Marketing',d:'Quotations · sales · customers',c:'#7C3AED',n:0,tabs:[{v:'quote',t:'🧾 Quotations'},{v:'memb',t:'💳 Membership'},{v:'srep',t:'📈 Sales & profit'},{v:'crep',t:'👥 Customer sales'},{v:'points',t:'⭐ Points (old)'},{act:'bulk',t:'🏢 Bulk buyer accounts'},{act:'cdisc',t:'🏷 Customer discounts'}]}}}
 function deptGo(v,sub){if(!me)return;if(v==='owner'&&sub)OWtab=sub;if(v==='hr'&&sub)HRsub=sub;view=v;openId=null;editId=null;dateF=null;
   DLAST[deptOf(v)]={v,sub:sub||''};try{localStorage.setItem('fms_dlast',JSON.stringify(DLAST))}catch(e){}render();if(STOCKV.includes(v)&&ST)drawStock()}
 async function deptAct(a){if(!me)return;if(a==='neworder')return $('#newbtn').click();if(a==='users')return $('#l-users').click();if(a==='bulk')return bulkDialog();
@@ -3147,12 +3166,13 @@ function render(){setTimeout(()=>{annBar();if(me&&session&&!ANNat&&!ANNload)annL
   const tabs=me.role==='rider'?[['way','🚚 To Deliver',way],['delivered',delLbl,delOK]]:[['prep','To Prepare',prep],['way','Dispatched',way],['delivered',delLbl,delOK],['undel','Undelivered · '+MONN,und]];
   if(can('online'))tabs.splice(me.role==='sales'?0:1,0,['online','🛒 Online',onl.filter(o=>o.online.status==='pending'&&!placedToday(o))]);
   if(can('online'))tabs.push(['points','⭐ Points',null]);
+  if(me.role==='sales'||me.role==='manager')tabs.push(['quote','🧾 Quotations',null]);
   if(can('report'))tabs.push(['month','📦 Monthly',null]);if(can('dash'))tabs.push(['mgr','📊 Dashboard',null]);
   if(can('pos'))tabs.push(['pos','🧾 POS',null]);if(can('inv'))tabs.push(['inv','🗃️ Inventory',null]);if(can('inv')&&(me.role==='ops'||me.role==='manager'))tabs.push(['count','🧮 Stock count',null]);if(can('po'))tabs.push(['po','📝 P.O.',null]);
   if(can('recv'))tabs.push(['recv','📥 Receiving',null]);if(can('prod'))tabs.push(['prod','🏭 Production',null]);
   // keep only the tabs this role needs (simpler screen)
   if(me.role!=='manager')tabs.push(['att','⏱ Attendance',null]);
-  const KEEP={ops:['prep','way','delivered','undel','recv','prod','inv','count','month','att'],cashier:['pos','inv','att'],sales:['online','prep','way','delivered','points','month','inv','att'],rider:['way','delivered','att']}[me.role];
+  const KEEP={ops:['prep','way','delivered','undel','recv','prod','inv','count','month','att'],cashier:['pos','inv','att'],sales:['online','quote','prep','way','delivered','points','month','inv','att'],rider:['way','delivered','att']}[me.role];
   if(KEEP)for(let k=tabs.length-1;k>=0;k--)if(!KEEP.includes(tabs[k][0]))tabs.splice(k,1);
   const LBL={ops:{prep:'⚖️ Prepare · ✅ Check & Dispatch',way:'🚚 Out for delivery'},sales:{prep:'⚖️ Preparing',way:'🚚 Out for delivery'},manager:{prep:'⚖️ To Prepare',way:'🚚 Out for delivery'}}[me.role]||{};
   tabs.forEach(t=>{if(LBL[t[0]])t[1]=LBL[t[0]]});
@@ -4345,7 +4365,7 @@ $('#save').onclick=()=>{const res=preview();if(!cust)return alert('Pick a custom
    INVENTORY · P.O. · RECEIVING · PRODUCTION · POS
    One stock count for the shop (Products tab › Available qty).
    ================================================================ */
-var STOCKV=['inv','mvt','count','po','recv','prod','rcp','pos','srep','crep','memb','owner','hr','att','act','kpi','staff'];
+var STOCKV=['quote','inv','mvt','count','po','recv','prod','rcp','pos','srep','crep','memb','owner','hr','att','act','kpi','staff'];
 var STKEY='dp_stock_'+MODE, POSQ='dp_posq';
 let posMem=null, posMemUse=0, posCharges=[], posNote='';
 const chgTotal=()=>r2(posCharges.reduce((a,c)=>a+(+c.amt||0),0));
@@ -4418,7 +4438,7 @@ async function renderStock(v,force){
   if(view!==v||!me)return;drawStock()}
 function drawStock(){const v=view;if(!me||!session||!STOCKV.includes(v))return;                 // logged out while something was loading
   const a=document.activeElement,keep=a&&a.closest&&a.closest('#list')&&a.dataset&&a.dataset.k?{k:a.dataset.k,s:a.selectionStart}:null;
-  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,rcp:rcpHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML,staff:()=>{setTimeout(sfPhotos,0);return staffHTML()}}[v]()}</div>`;
+  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,rcp:rcpHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML,staff:()=>{setTimeout(sfPhotos,0);return staffHTML()},quote:quoteHTML}[v]()}</div>`;
   $('#list').onclick=stockClick;$('#list').oninput=stockInput;$('#list').onchange=e=>{const kp=e.target.closest&&e.target.closest('[data-kpprof]');if(kp&&view==='kpi'){api('api_kpiProfile',session.token,kp.dataset.kpprof,kp.value).then(r=>{if(!KPF||r.ym===KPF)KP=r;else KP=null;toast('Scorecard changed');drawStock()}).catch(er=>alert(errMsg(er)));return}stockChange(e)};
   $('#list').onkeydown=e=>{if(view!=='pos'||e.key!=='Enter')return;const t=e.target;
     if(t.id==='posq'){e.preventDefault();const f=posSug()[0];if(f)addToCart(f.code);return}
@@ -4839,6 +4859,90 @@ function sdOnline(){const L=db.orders.filter(o=>o.online&&o.online.status==='pen
   return sdW('cart','Online orders to confirm',body,L.length?'Confirm or call the customer so they know it is coming':'','online',L.length)}
 function sideHTML(c){if(!me)return'';
   return '<div class="sd-ttl">Today at a glance</div>'+(me.role==='manager'?sdSales()+sdOnline()+sdSlow():sdShift()+sdPrep(c))}
+
+/* ===== QUOTATIONS for resellers (Sales & Marketing → Quotations) =====
+   Reseller price = retail − one reseller % (rounded to the peso if ticked); any line can be typed over. Print / PDF with the shop logo. */
+var QT=null,QTload=false,QTerr='',QTq='';
+function qtLoad(){if(QTload)return;QTload=true;QTerr='';api('api_quoteList',session.token).then(r=>{QT=r}).catch(e=>QTerr=errMsg(e)).finally(()=>{QTload=false;if(view==='quote')drawStock()})}
+const qtPeso=v=>'₱'+Number(v||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const qtCalc=(retail,pct,round)=>{const v=(+retail||0)*(1-(+pct||0)/100);return round?Math.round(v):Math.round(v*100)/100};
+const qtD=d=>{const x=pISO(d);return MON[x.getMonth()]+' '+x.getDate()+', '+x.getFullYear()};
+const qtAdd=(d,n)=>{const x=pISO(d);x.setDate(x.getDate()+n);return iso(x)};
+function quoteHTML(){if(!QT&&!QTerr)qtLoad();if(typeof ST==='undefined'||!ST||!ST.products){if(typeof loadStock==='function')loadStock().then(()=>{if(view==='quote')drawStock()}).catch(()=>{})}
+  if(!QT)return `<div class="sf-wrap"><div class="sf-top"><div><h2 class="sf-h">Quotations</h2></div></div><div class="sf-empty">${QTerr?esc(QTerr)+' <button class="btn sm" data-qtre>Try again</button>':'Loading…'}</div></div>`;
+  const q=QTq.trim().toLowerCase(),L=QT.list.filter(x=>!q||(x.cust+' '+x.no).toLowerCase().includes(q)),td=QT.today;
+  return `<div class="sf-wrap qt"><div class="sf-top"><div><h2 class="sf-h">Quotations</h2><div class="sf-sub">Price quotations for resellers · reseller price = retail less ${QT.pct}% (change it per quotation)</div></div><button class="sf-add" data-qtnew>+ New quotation</button></div>
+    <input class="edit-in qt-srch" id="qt-q" placeholder="Search reseller or quotation no." value="${esc(QTq)}" autocomplete="off">
+    <div class="qt-list">${L.length?L.map(x=>{const exp=x.until&&x.until<td;return `<div class="qt-row"><span class="qt-main"><b>${esc(x.cust)}</b><small>${esc(x.no)} · ${day(x.date)} · ${x.items.length} product${x.items.length>1?'s':''} · less ${x.pct}%</small></span>
+      <span class="qt-st ${exp?'exp':'ok'}">${x.until?(exp?'Expired ':'Valid until ')+day(x.until):'No expiry'}</span>
+      <span class="qt-act"><button class="btn sm" data-qtprint="${esc(x.no)}">Print / PDF</button><button class="btn sm" data-qtcopy="${esc(x.no)}">Copy</button><button class="btn sm" data-qtedit="${esc(x.no)}">Edit</button>${me.role==='manager'?`<button class="btn sm qt-del" data-qtdel="${esc(x.no)}">Delete</button>`:''}</span></div>`}).join('')
+      :`<div class="sf-empty">${q?'No quotation matches.':'No quotations yet. Tap <b>+ New quotation</b>.'}</div>`}</div></div>`}
+let QE=null;   // quotation being edited
+function qtEdit(src,copy){const P=((typeof ST!=='undefined'&&ST&&ST.products)||[]).filter(p=>p.on!==false&&+p.retail>0);
+  if(!P.length){toast('Loading products…');loadStock(true).then(()=>qtEdit(src,copy)).catch(()=>alert('Could not load the product list'));return}
+  const td=QT.today;QE=src?JSON.parse(JSON.stringify(src)):{cust:'',person:'',phone:'',addr:'',pct:QT.pct,round:QT.round,items:[],terms:QT.terms||'• Prices are per unit (per kg or per pack as shown).\n• Free delivery for wholesale orders within Santa Ana, Cagayan. Orders are delivered the day after ordering.\n• Payment: cash on delivery, bank transfer or e-wallet.\n• Prices may change after the validity date.',note:''};
+  if(copy||!src){delete QE.no;QE.date=td;QE.until=qtAdd(td,7)}
+  const box=stBox();$('#stb').classList.add('sf-fs');box.classList.add('sf-fsm');
+  const cats=[...new Set(P.map(p=>p.cat||'Others'))].sort();
+  $('#stb').innerHTML=`<div class="sf-fbar"><h2>${QE.no?'Edit '+esc(QE.no):'New quotation'}</h2><button type="button" class="sf-x" data-x aria-label="Close">✕</button></div>
+   <div class="sf-fbody qt-ed">
+    <div class="sf-g2 qt-card"><label>Reseller (store / business name)<input class="edit-in" id="qe-c" value="${esc(QE.cust)}" maxlength="80"></label><label>Contact person<input class="edit-in" id="qe-p" value="${esc(QE.person)}" maxlength="60"></label>
+     <label>Mobile no.<input class="edit-in" id="qe-m" inputmode="tel" value="${esc(QE.phone)}" maxlength="30"></label><label>Address<input class="edit-in" id="qe-a" value="${esc(QE.addr)}" maxlength="160"></label>
+     <label>Quotation date<input type="date" class="edit-in" id="qe-d" value="${QE.date}"></label><label>Valid until<input type="date" class="edit-in" id="qe-u" value="${QE.until||''}"></label></div>
+    <div class="qt-card qt-pr"><label>Reseller price = retail less <span class="qt-pct"><input class="edit-in" id="qe-pct" inputmode="decimal" value="${QE.pct}"> %</span></label>
+     <label class="qt-ck"><input type="checkbox" id="qe-r" ${QE.round!==false?'checked':''}> Round to the whole peso</label><small>Typed-over prices stay as you typed them.</small></div>
+    <div class="qt-card"><div class="qt-addbar"><input class="edit-in" id="qe-s" list="qe-pl" placeholder="Add a product: type its name" autocomplete="off"><datalist id="qe-pl">${P.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
+      <select class="edit-in" id="qe-cat"><option value="">Add a whole category…</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="*">All products</option></select></div>
+     <div id="qe-lines"></div></div>
+    <div class="qt-card"><label>Terms (printed on the quotation)<textarea class="edit-in" id="qe-t" rows="5" maxlength="1500">${esc(QE.terms)}</textarea></label>
+     <label>Note to the reseller (optional)<input class="edit-in" id="qe-n" value="${esc(QE.note||'')}" maxlength="400"></label></div></div>
+   <div class="sf-fbot"><span class="qt-sum" id="qe-sum"></span><button class="btn" data-x>Cancel</button><button class="btn" id="qe-pr">Save &amp; print</button><button class="go" id="qe-ok">Save</button></div>`;box.classList.add('on');
+  const prodOf=n=>P.find(p=>p.name.toLowerCase()===String(n).trim().toLowerCase());
+  const addP=p=>{if(!p||QE.items.some(i=>i.code===p.code&&i.name===p.name))return;QE.items.push({code:p.code,name:p.name,unit:p.unit,retail:+p.retail,price:qtCalc(p.retail,QE.pct,QE.round!==false),min:'',edited:false})};
+  const draw=()=>{const L=QE.items;$('#qe-lines').innerHTML=L.length?`<div class="qt-lh"><span>Product</span><span>Retail</span><span>Reseller price</span><span>Min. order</span><span></span></div>${L.map((i,n)=>{const off=i.retail>0?Math.round((1-i.price/i.retail)*1000)/10:0;
+      return `<div class="qt-ln"><span><b>${esc(i.name)}</b><small>per ${esc(String(i.unit||'').toLowerCase())}</small></span><span class="qt-rt">${qtPeso(i.retail)}</span>
+       <span class="qt-in"><input class="edit-in" data-qep="${n}" inputmode="decimal" value="${i.price}"><small class="${i.price>i.retail?'qt-bad':i.edited?'qt-man':''}">${i.price>i.retail?'above retail!':(i.edited?'typed · ':'')+off+'% off'}</small></span>
+       <input class="edit-in" data-qem="${n}" value="${esc(i.min||'')}" placeholder="e.g. 5 kg" maxlength="20"><button type="button" class="sf-ib sf-del" data-qex="${n}" aria-label="Remove ${esc(i.name)}">${ico('trash')}</button></div>`}).join('')}`
+      :'<div class="sf-empty">No products yet. Type a product name above, or add a whole category.</div>';
+    $('#qe-sum').textContent=L.length?L.length+' product'+(L.length>1?'s':''):''};
+  const reprice=()=>{QE.items.forEach(i=>{if(!i.edited)i.price=qtCalc(i.retail,QE.pct,QE.round!==false)});draw()};
+  draw();
+  $('#qe-s').onchange=e=>{const p=prodOf(e.target.value);if(p){addP(p);e.target.value='';draw()}};
+  $('#qe-cat').onchange=e=>{const v=e.target.value;if(!v)return;P.filter(p=>v==='*'||(p.cat||'Others')===v).sort((a,b)=>a.name.localeCompare(b.name)).forEach(addP);e.target.value='';draw()};
+  $('#qe-pct').oninput=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<=90){QE.pct=v;reprice()}};
+  $('#qe-r').onchange=e=>{QE.round=e.target.checked;reprice()};
+  $('#qe-lines').oninput=e=>{const t=e.target;if(t.dataset.qep!=null){const i=QE.items[+t.dataset.qep],v=parseFloat(t.value.replace(/[₱,\s]/g,''));if(v>0){i.price=v;i.edited=Math.abs(v-qtCalc(i.retail,QE.pct,QE.round!==false))>0.004}}
+    else if(t.dataset.qem!=null)QE.items[+t.dataset.qem].min=t.value};
+  $('#qe-lines').onchange=e=>{if(e.target.dataset.qep!=null)draw()};
+  $('#qe-lines').onclick=e=>{const b=e.target.closest('[data-qex]');if(b){QE.items.splice(+b.dataset.qex,1);draw()}};
+  const save=async pr=>{Object.assign(QE,{cust:$('#qe-c').value.trim(),person:$('#qe-p').value.trim(),phone:$('#qe-m').value.trim(),addr:$('#qe-a').value.trim(),date:$('#qe-d').value,until:$('#qe-u').value,terms:$('#qe-t').value,note:$('#qe-n').value.trim()});
+    if(!QE.cust){alert('Type the reseller name');$('#qe-c').focus();return}{const hi=QE.items.filter(i=>i.price>i.retail);if(hi.length&&!confirm(hi.map(i=>i.name).join(', ')+': reseller price is ABOVE retail. Save anyway?'))return}if(!QE.items.length){alert('Add at least one product');return}
+    const b=pr?$('#qe-pr'):$('#qe-ok');b.disabled=true;
+    try{const r=await api('api_quoteSave',session.token,QE);QT=r;box.classList.remove('on');drawStock();toast('Quotation '+r.saved+' saved');if(pr)qtPrint(r.list.find(x=>x.no===r.saved))}catch(er){b.disabled=false;alert(errMsg(er))}};
+  $('#qe-ok').onclick=()=>save(false);$('#qe-pr').onclick=()=>save(true)}
+function qtLogo(){const t=document.createElement('span');t.className='logo3f';t.style.display='none';document.body.appendChild(t);const m=/url\("?(data:[^")]+)"?\)/.exec(getComputedStyle(t).backgroundImage||'');t.remove();return m?m[1]:''}
+function qtPrint(x){if(!x)return;const lg=qtLogo();
+  $('#print').className='';$('#print').innerHTML=`<style>@page{size:A4;margin:12mm}
+   .qp{font:12px/1.45 Inter,Arial,sans-serif;color:#1F2430;-webkit-print-color-adjust:exact;print-color-adjust:exact}.qp table,.qp th,.qp td{border:0!important}.qp td{border-bottom:1px solid #E5E7EB!important}.qp th{background:#8C0F1A!important;color:#fff!important}.qp-h{display:flex;align-items:center;gap:14px;border-bottom:3px solid #8C0F1A;padding-bottom:10px}
+   .qp-h img{width:78px;height:78px;object-fit:contain}.qp-h .t{flex:1}.qp-h b{font-size:20px;letter-spacing:.02em}.qp-h small{display:block;color:#6B7280}
+   .qp-h .k{text-align:right}.qp-h .k b{display:block;font-size:22px;color:#8C0F1A;letter-spacing:.06em}
+   .qp-m{display:flex;justify-content:space-between;gap:20px;margin:14px 0}.qp-m div{flex:1}.qp-m span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}.qp-m b{font-size:13px}
+   table{width:100%;border-collapse:collapse;margin-top:6px}th{background:#8C0F1A;color:#fff;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:7px 8px}
+   td{padding:6px 8px;border-bottom:1px solid #E5E7EB}tr:nth-child(even) td{background:#FAFAFB}td.n,th.n{text-align:right;white-space:nowrap}td.p{font-weight:700}
+   .qp-t{margin-top:14px;white-space:pre-wrap;border:1px solid #E5E7EB;border-radius:6px;padding:10px 12px}.qp-t span{display:block;font-weight:700;margin-bottom:4px}
+   .qp-s{display:flex;gap:40px;margin-top:40px}.qp-s div{flex:1;border-top:1px solid #1F2430;padding-top:4px;font-size:11px;color:#4B5563}</style>
+  <div class="qp"><div class="qp-h">${lg?`<img src="${lg}" alt="">`:''}<div class="t"><b>3F MEATSHOP</b><small>Fresh Frozen Fine Cuts · Santa Ana, Cagayan</small></div><div class="k"><b>QUOTATION</b><small>${esc(x.no)}</small></div></div>
+   <div class="qp-m"><div><span>Prepared for</span><b>${esc(x.cust)}</b>${x.person?'<br>Attn: '+esc(x.person):''}${x.phone?'<br>'+esc(x.phone):''}${x.addr?'<br>'+esc(x.addr):''}</div>
+    <div><span>Quotation date</span><b>${qtD(x.date)}</b><br><span style="margin-top:6px">Valid until</span><b>${x.until?qtD(x.until):'—'}</b></div></div>
+   <table><thead><tr><th>#</th><th>Product</th><th>Unit</th><th class="n">Retail price</th><th class="n">Reseller price</th><th class="n">You save</th><th>Min. order</th></tr></thead><tbody>
+   ${x.items.map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.name)}</td><td>${esc(i.unit)}</td><td class="n">${qtPeso(i.retail)}</td><td class="n p">${qtPeso(i.price)}</td><td class="n">${i.retail>0&&i.price<i.retail?Math.round((1-i.price/i.retail)*1000)/10+'%':''}</td><td>${esc(i.min||'')}</td></tr>`).join('')}</tbody></table>
+   ${x.note?`<div class="qp-t"><span>Note</span>${esc(x.note)}</div>`:''}${x.terms?`<div class="qp-t"><span>Terms</span>${esc(x.terms)}</div>`:''}
+   <div class="qp-s"><div>Prepared by: ${esc(x.by||'')}</div><div>Conforme (reseller signature over printed name / date)</div></div></div>`;
+  setTimeout(()=>window.print(),300)}
+document.addEventListener('click',async e=>{if(view!=='quote')return;const t=e.target.closest('[data-qtnew],[data-qtedit],[data-qtcopy],[data-qtprint],[data-qtdel],[data-qtre]');if(!t)return;const d=t.dataset,f=n=>QT.list.find(x=>x.no===n);
+  if('qtre' in d){QT=null;QTerr='';return drawStock()}if('qtnew' in d)return qtEdit(null);if(d.qtedit)return qtEdit(f(d.qtedit));if(d.qtcopy)return qtEdit(f(d.qtcopy),true);if(d.qtprint)return qtPrint(f(d.qtprint));
+  if(d.qtdel){if(!confirm('Delete quotation '+d.qtdel+'?'))return;try{QT=await api('api_quoteDel',session.token,d.qtdel);drawStock();toast('Quotation deleted')}catch(er){alert(errMsg(er))}}});
+document.addEventListener('input',e=>{if(view==='quote'&&e.target.id==='qt-q'){QTq=e.target.value;const p=e.target.selectionStart;drawStock();const n=$('#qt-q');if(n){n.focus();n.setSelectionRange(p,p)}}});
 
 let OHOPEN=new Set();
 function ohClose(){OHOPEN.clear();document.querySelectorAll('.oh-pop.on').forEach(p=>p.classList.remove('on'))}
