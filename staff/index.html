@@ -2115,6 +2115,51 @@ html body .hello.bot.bn3 [data-ohgo]:focus-visible{outline:3px solid #F5C518;out
  html body .hello.bot.bn3 .b3-pri{grid-template-columns:1fr;gap:8px}
  html body .hello.bot.bn3 .b3-big p{font-size:15px}html body .hello.bot.bn3 .b3-it{font-size:13px}
 }
+/* prices */
+.prc .sf-top{align-items:flex-start}
+.qt-pr .qt-base{width:auto;display:inline-block;margin:0 4px}
+.prc .pz-rule{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FFF8E6;border:1px solid #F1D48A;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:#5B4100}.prc .pz-rule span{flex:1}
+.prc .pz-bar1{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px}.prc .pz-srch{flex:1;min-width:200px}.prc .pz-catsel{width:auto;min-width:180px}
+.prc .pz-tool{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0 0 12px}.prc .pz-tool summary{cursor:pointer;padding:10px 14px;font-weight:700;color:#8C0F1A}
+.prc .pz-tool-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0 14px 12px}.prc .pz-tool-in select{width:auto}.prc .pz-tool-in #pz-amt{width:130px}.prc .pz-tool-in small{flex-basis:100%}
+.prc .pz-rnd{display:flex;align-items:center;gap:6px;font-size:14px;color:#374151}
+.prc .pz-tw{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;margin-bottom:110px}
+.prc .pz-t th{position:sticky;top:0;background:#fff;z-index:1;vertical-align:bottom}.prc .pz-t th small{display:block;font-size:11px;font-weight:600;text-transform:none;color:#8C5A00;letter-spacing:0}
+.prc .pz-t td{vertical-align:top}.prc .pz-cat td{background:#FBF6EC;font-weight:800;font-size:13px;color:#7E0C16;padding:7px 10px;letter-spacing:.02em}
+.prc .pz-n b{display:block;font-size:14.5px}.prc .pz-n small{color:var(--muted);font-size:12px}
+.prc .pz-c{color:#4B5563;white-space:nowrap;padding-top:16px}
+.prc .pz-in{min-width:130px}.prc .pz-in input{width:118px;min-width:0;text-align:right;font-weight:700;padding:8px 10px}
+.prc .pz-in input::placeholder{color:#C0B8B0;font-weight:500}
+.prc .pz-sub{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:3px;font-size:11.5px;color:#6B7280;min-height:14px}
+.prc .pz-sub.pz-bad{color:#B42318;font-weight:700}.prc .pz-sub.pz-warn{color:#8C5A00;font-weight:700}
+.prc .pz-tg{color:#6B7280;font-weight:600}.prc .pz-tg.fx{color:#7E0C16}
+.prc .pz-lnk{border:0;background:none;padding:0;color:#8C0F1A;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.prc tr.pz-ch td{background:#FFFCF3}.prc td.pz-cc input{border-color:#E9A800;background:#FFF8E6}
+.prc .pz-save{position:fixed;left:50%;bottom:76px;transform:translate(-50%,160%);z-index:40;display:flex;align-items:center;gap:10px;background:#1F2937;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s;max-width:calc(100vw - 24px)}
+.prc .pz-save.on{transform:translate(-50%,0)}.prc .pz-save span{font-weight:700;font-size:14px}.prc .pz-save .pz-ns{color:#F3D9A0;font-size:12.5px;margin-right:6px}
+.prc .pz-save .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+@media(max-width:700px){.prc .pz-t thead{display:none}.prc .pz-t tr:not(.pz-cat){display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px;border-bottom:1px solid var(--line)}
+  .prc .pz-t td{border:0;padding:0;min-width:0}.prc .pz-n{grid-column:1/-1}.prc .pz-c{padding-top:0;font-size:13px}.prc .pz-c::before,.prc .pz-in::before{content:attr(data-lbl);display:block;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .prc .pz-in input{width:100%}.prc .pz-cat{display:block}.prc .pz-cat td{display:block}
+  .prc .pz-save{left:12px;right:12px;transform:translateY(160%);bottom:70px;padding:8px 8px 8px 14px}.prc .pz-save.on{transform:none}.prc .pz-save span{font-size:13px;flex:1}.prc .pz-save .pz-ns{display:none}}
+/* settings */
+.pse .pse-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.pse .pse-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.pse .pse-name{font-size:17px;font-weight:800;max-width:300px}
+.pse .pse-use{font-size:12.5px;color:#6B7280;background:#F3F4F6;border-radius:999px;padding:3px 10px}.pse .pse-del{margin-left:auto;color:#B42318}
+.pse .pse-g{display:flex;flex-wrap:wrap;gap:10px 14px}.pse .pse-g label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#4B5563;min-width:150px}
+.pse .pse-g select{width:auto;min-width:220px}.pse .pse-g input{width:130px}
+.pse .pse-ex{margin-top:8px;font-size:13px;color:#7E0C16;font-weight:600}
+.pse .pse-cat{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.pse .pse-cat summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#374151}.pse .pse-cat summary small{font-weight:500;color:#6B7280}
+.pse .pse-cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.pse .pse-cg label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:700;color:#4B5563}.pse .pse-cg input{width:100%}
+.pse .pse-add{margin:0 0 16px}.pse .pse-gen{border-top:3px solid #8C0F1A}
+.pse .pse-bot,.setg .pse-bot{display:flex;justify-content:flex-end;gap:10px;margin:6px 0 40px}.setg .pse-bot.in{margin:12px 0 0}
+.setg .pse-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}.setg .pse-h{margin-bottom:10px}
+.setg .pse-g{display:flex;flex-wrap:wrap;gap:10px 14px}.setg .pse-g label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#4B5563}.setg .pse-g input{width:auto}
+.setg .setg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:0 0 16px}
+.setg .setg-c{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.setg .setg-c:hover{border-color:rgba(140,15,26,.35)}.setg .setg-c[data-setnone]{cursor:default}.setg .setg-c[data-setnone] i{display:none}
+.setg .setg-ic{flex:0 0 40px;height:40px;border-radius:12px;background:#FBF1F1;display:grid;place-items:center;font-size:20px}
+.setg .setg-c b{display:block;font-size:15px}.setg .setg-c small{display:block;font-size:12.5px;color:#6B7280;margin-top:2px}.setg .setg-c>span:nth-child(2){flex:1}.setg .setg-c i{font-style:normal;font-size:20px;color:#B9A9A0}
 /* quotations */
 .qt-srch{max-width:420px;margin:0 0 12px}
 .qt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -2168,7 +2213,7 @@ html body .hello.bot.bn3 [data-ohgo]:focus-visible{outline:3px solid #F5C518;out
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 1:30 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 3:00 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -3078,7 +3123,7 @@ function start(fresh){
 /* ---------- screen ---------- */
 let view='prep', openId=null, editId=null, dateF=null, notes=new Set(); const fixing=new Set();
 /* ---------- MANAGER: 4 departments ---------- */
-const DEPT_OF={ohome:'home',pos:'pos',owner:'fin',hr:'hr',kpi:'hr',staff:'hr',srep:'sales',quote:'sales',crep:'sales',points:'sales',memb:'sales'};
+const DEPT_OF={ohome:'home',pos:'pos',owner:'fin',hr:'hr',kpi:'hr',staff:'hr',srep:'sales',quote:'sales',price:'sales',setp:'set',setg:'set',crep:'sales',points:'sales',memb:'sales'};
 const deptOf=v=>DEPT_OF[v]||'ops';
 let DLAST={};try{DLAST=JSON.parse(localStorage.getItem('fms_dlast')||'{}')}catch(e){}
 /* ---------- 🔔 PENDING APPROVAL — manager inbox in the header (all departments) ---------- */
@@ -3196,7 +3241,8 @@ function deptDefs(c){return {
   hr:{ic:'🧑‍💼',t:'HR',d:'Staff · schedule · OT · payroll',c:'#0F766E',n:c.otP,tabs:[{v:'staff',t:'👥 Staff'},{v:'hr',sub:'sched',t:'📅 Schedule'},{v:'hr',sub:'ot',t:'⏱ OT requests',n:c.otP},{v:'hr',sub:'pay',t:'💵 Payroll & attendance'},{v:'hr',sub:'set',t:'⚙ Shifts & rules'},{v:'kpi',t:'🎯 Staff KPI'},{act:'users',t:'🔑 Users & PINs'}]},
   fin:{ic:'💰',t:'Accounting & Finance',d:'Money · expenses · P&L',c:'#B45309',n:c.zP,tabs:[{v:'owner',sub:'dash',t:'📊 Dashboard'},{v:'owner',sub:'acc',t:'💰 Accounts'},{v:'owner',sub:'hist',t:'📜 Money history'},{v:'owner',sub:'exp',t:'🧾 Expenses'},{v:'owner',sub:'col',t:'📥 Collectibles',n:c.zP},{v:'owner',sub:'pay',t:'📤 Payables'},
     {v:'owner',sub:'avg',t:'⏱ Profit averages'},{v:'owner',sub:'fa',t:'🏢 Fixed assets'},{v:'owner',sub:'rep',t:'📑 P&L · Balance sheet'}]},
-  sales:{ic:'📈',t:'Sales & Marketing',d:'Quotations · sales · customers',c:'#7C3AED',n:0,tabs:[{v:'quote',t:'🧾 Quotations'},{v:'memb',t:'💳 Membership'},{v:'srep',t:'📈 Sales & profit'},{v:'crep',t:'👥 Customer sales'},{v:'points',t:'⭐ Points (old)'},{act:'bulk',t:'🏢 Bulk buyer accounts'},{act:'cdisc',t:'🏷 Customer discounts'}]}}}
+  sales:{ic:'📈',t:'Sales & Marketing',d:'Quotations · sales · customers',c:'#7C3AED',n:0,tabs:[{v:'quote',t:'🧾 Quotations'},{v:'price',t:'💲 Prices'},{v:'memb',t:'💳 Membership'},{v:'srep',t:'📈 Sales & profit'},{v:'crep',t:'👥 Customer sales'},{v:'points',t:'⭐ Points (old)'},{act:'bulk',t:'🏢 Bulk buyer accounts'},{act:'cdisc',t:'🏷 Customer discounts'}]},
+  set:{ic:'⚙️',t:'Settings',d:'Prices · times · rules',c:'#374151',n:0,tabs:[{v:'setg',t:'⚙ General'},{v:'setp',t:'💲 Price settings'}]}}}
 function deptGo(v,sub){if(!me)return;if(v==='owner'&&sub)OWtab=sub;if(v==='hr'&&sub)HRsub=sub;view=v;openId=null;editId=null;dateF=null;
   DLAST[deptOf(v)]={v,sub:sub||''};try{localStorage.setItem('fms_dlast',JSON.stringify(DLAST))}catch(e){}render();if(STOCKV.includes(v)&&ST)drawStock()}
 async function deptAct(a){if(!me)return;if(a==='neworder')return $('#newbtn').click();if(a==='users')return $('#l-users').click();if(a==='bulk')return bulkDialog();
@@ -4427,7 +4473,7 @@ $('#save').onclick=()=>{const res=preview();if(!cust)return alert('Pick a custom
    INVENTORY · P.O. · RECEIVING · PRODUCTION · POS
    One stock count for the shop (Products tab › Available qty).
    ================================================================ */
-var STOCKV=['quote','inv','mvt','count','po','recv','prod','rcp','pos','srep','crep','memb','owner','hr','att','act','kpi','staff'];
+var STOCKV=['quote','price','setp','setg','inv','mvt','count','po','recv','prod','rcp','pos','srep','crep','memb','owner','hr','att','act','kpi','staff'];
 var STKEY='dp_stock_'+MODE, POSQ='dp_posq';
 let posMem=null, posMemUse=0, posCharges=[], posNote='';
 const chgTotal=()=>r2(posCharges.reduce((a,c)=>a+(+c.amt||0),0));
@@ -4500,7 +4546,7 @@ async function renderStock(v,force){
   if(view!==v||!me)return;drawStock()}
 function drawStock(){const v=view;if(!me||!session||!STOCKV.includes(v))return;                 // logged out while something was loading
   const a=document.activeElement,keep=a&&a.closest&&a.closest('#list')&&a.dataset&&a.dataset.k?{k:a.dataset.k,s:a.selectionStart}:null;
-  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,rcp:rcpHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML,staff:()=>{setTimeout(sfPhotos,0);return staffHTML()},quote:quoteHTML}[v]()}</div>`;
+  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,rcp:rcpHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML,staff:()=>{setTimeout(sfPhotos,0);return staffHTML()},quote:quoteHTML,price:priceHTML,setp:pseHTML,setg:setgHTML}[v]()}</div>`;
   $('#list').onclick=stockClick;$('#list').oninput=stockInput;$('#list').onchange=e=>{const kp=e.target.closest&&e.target.closest('[data-kpprof]');if(kp&&view==='kpi'){api('api_kpiProfile',session.token,kp.dataset.kpprof,kp.value).then(r=>{if(!KPF||r.ym===KPF)KP=r;else KP=null;toast('Scorecard changed');drawStock()}).catch(er=>alert(errMsg(er)));return}stockChange(e)};
   $('#list').onkeydown=e=>{if(view!=='pos'||e.key!=='Enter')return;const t=e.target;
     if(t.id==='posq'){e.preventDefault();const f=posSug()[0];if(f)addToCart(f.code);return}
@@ -4943,11 +4989,157 @@ function quoteHTML(){if(!QT&&!QTerr)qtLoad();if(typeof ST==='undefined'||!ST||!S
       <span class="qt-st ${exp?'exp':'ok'}">${x.until?(exp?'Expired ':'Valid until ')+day(x.until):'No expiry'}</span>
       <span class="qt-act"><button class="btn sm" data-qtprint="${esc(x.no)}">Print / PDF</button><button class="btn sm" data-qtcopy="${esc(x.no)}">Copy</button><button class="btn sm" data-qtedit="${esc(x.no)}">Edit</button>${me.role==='manager'?`<button class="btn sm qt-del" data-qtdel="${esc(x.no)}">Delete</button>`:''}</span></div>`}).join('')
       :`<div class="sf-empty">${q?'No quotation matches.':'No quotations yet. Tap <b>+ New quotation</b>.'}</div>`}</div></div>`}
+/* ===== 💲 PRICES — price types (Retail, Wholesale + any the manager adds), one Save for many products ===== */
+var PRC={},PRCq='',PRCcat='',PRCsaving=false;
+const prNum=v=>{v=String(v==null?'':v).replace(/[₱,\s]/g,'');return v===''?NaN:+v};
+const PSdef={lists:[{id:'retail',name:'Retail',builtin:1,method:'manual',pct:0,cat:{},round:'none'},{id:'wholesale',name:'Wholesale',builtin:1,method:'manual',pct:0,base:'retail',cat:{},round:'none'}],quoteList:'retail',minGp:20};
+const PZS=()=>(typeof ST!=='undefined'&&ST&&ST.priceSet)||PSdef;
+const pzL=id=>PZS().lists.find(l=>l.id===id);
+const pzRnd=(v,r)=>v==null||isNaN(v)?null:r==='0.25'?Math.round(v*4)/4:r==='1'?Math.round(v):r==='5'?Math.round(v/5)*5:r==='up1'?Math.ceil(v-1e-9):Math.round(v*100)/100;
+function pzStored(p,id){if(id==='retail')return +p.retail||0;if(id==='wholesale')return +p.wholesale||+p.retail||0;const m=(ST.listPrices||{})[p.code];return m&&m[id]!=null?+m[id]:null}
+const pzStoredFx=(p,id)=>!!((ST.listFixed||{})[p.code]||{})[id];
+function pzCur(p,id){const e=PRC[p.code];if(e&&e.v&&e.v[id]!==undefined){const n=prNum(e.v[id]);return isNaN(n)?null:n}return pzStored(p,id)}
+function pzFx(p,id){const l=pzL(id);if(!l||l.method==='manual')return false;const e=PRC[p.code];return e&&e.fx&&e.fx[id]!==undefined?e.fx[id]:pzStoredFx(p,id)}
+function pzPct(l,p){return l.cat&&l.cat[p.cat||'Others']!=null&&l.cat[p.cat||'Others']!==''?+l.cat[p.cat||'Others']:+l.pct||0}
+function pzRule(p,id,d){const l=pzL(id);if(!l||l.method==='manual'||(d||0)>6)return null;const k=pzPct(l,p),c=+p.cost||0;let v=null;
+  if(l.method==='margin')v=c>0&&k<100?c/(1-k/100):null;else if(l.method==='markup')v=c>0?c*(1+k/100):null;
+  else if(l.method==='less'){const b=pzFx(p,l.base)||pzL(l.base)&&pzL(l.base).method==='manual'?pzCur(p,l.base):(pzCur(p,l.base)!=null?pzCur(p,l.base):pzRule(p,l.base,(d||0)+1));v=b>0?b*(1-k/100):null}
+  return pzRnd(v,l.round)}
+function pzMethodTxt(l){const base=l.base&&pzL(l.base)?pzL(l.base).name:'';return l.method==='margin'?`${l.pct}% margin on cost`:l.method==='markup'?`${l.pct}% markup on cost`:l.method==='less'?`${base} less ${l.pct}%`:'typed per product'}
+function pzSet(p,id,val,fx){const e=PRC[p.code]=PRC[p.code]||{v:{},fx:{}};e.v[id]=String(val);if(fx!==undefined)e.fx[id]=fx;
+  PZS().lists.filter(l=>l.method==='less'&&l.base===id).forEach(l=>{if(!pzFx(p,l.id)){const r=pzRule(p,l.id);if(r!=null)pzSet(p,l.id,r)}})}   // types based on this one follow it
+function prChanged(p){const e=PRC[p.code];if(!e)return false;return PZS().lists.some(l=>{const v=e.v&&e.v[l.id]!==undefined?prNum(e.v[l.id]):undefined;
+  if(v!==undefined&&!(isNaN(v)&&pzStored(p,l.id)==null)&&v!==pzStored(p,l.id))return true;return e.fx&&e.fx[l.id]!==undefined&&!!e.fx[l.id]!==pzStoredFx(p,l.id)})}
+function pzStale(){const out=[];(ST.products||[]).forEach(p=>PZS().lists.forEach(l=>{if(l.method==='manual'||pzFx(p,l.id))return;const r=pzRule(p,l.id);if(r!=null&&r!==pzCur(p,l.id))out.push([p,l.id,r])}));return out}
+function prList(){const P=((typeof ST!=='undefined'&&ST&&ST.products)||[]).slice().sort((a,b)=>String(a.cat).localeCompare(String(b.cat))||String(a.name).localeCompare(String(b.name)));
+  const q=PRCq.trim().toLowerCase();return P.filter(p=>(!PRCcat||p.cat===PRCcat)&&(!q||(p.name+' '+p.code+' '+(p.alias||'')).toLowerCase().includes(q)))}
+function prDirty(){return ((ST&&ST.products)||[]).filter(prChanged)}
+function pzCell(p,l){const v=pzCur(p,l.id),c=+p.cost||0,mn=PZS().minGp!=null?+PZS().minGp:20,r=pzRule(p,l.id),fx=pzFx(p,l.id);
+  const mg=v>0&&c>0?Math.round((v-c)/v*1000)/10:null,cls=v!=null&&c>0&&v<c?'pz-bad':mg!=null&&mg<mn?'pz-warn':'';
+  let st='';if(l.method!=='manual'){if(r==null)st=l.method==='less'?'':'<span class="pz-tg">no cost yet</span>';
+    else if(fx)st=`<span class="pz-tg fx">typed</span><button type="button" class="pz-lnk" data-pzauto="${esc(p.code)}|${l.id}">use rule ₱${r}</button>`;
+    else if(r!==v)st=`<button type="button" class="pz-lnk" data-pzauto="${esc(p.code)}|${l.id}">rule says ₱${r} ↻</button>`;else st='<span class="pz-tg">auto</span>'}
+  const ch=(()=>{const e=PRC[p.code];return e&&e.v&&e.v[l.id]!==undefined&&prNum(e.v[l.id])!==pzStored(p,l.id)})();
+  return `<td class="pz-in${ch?' pz-cc':''}" data-lbl="${esc(l.name)} ₱"><input class="edit-in" inputmode="decimal" data-pzv="${esc(p.code)}|${l.id}" value="${v==null?'':v}" placeholder="${r!=null?r:''}" aria-label="${esc(l.name)} price of ${esc(p.name)}">
+    <small class="pz-sub ${cls}">${v!=null&&c>0?(v<c?'below cost':mg+'% margin'):''}${st}</small></td>`}
+function prRow(p){return `<tr class="${prChanged(p)?'pz-ch':''}" data-pzc="${esc(p.code)}"><td class="pz-n"><b>${esc(p.name)}</b><small>${esc(p.code)} · per ${esc(String(p.unit||'').toLowerCase())}${p.on===false?' · not for sale':''}</small></td>
+    <td class="r pz-c" data-lbl="Cost">${p.cost?peso(+p.cost):'—'}</td>${PZS().lists.map(l=>pzCell(p,l)).join('')}</tr>`}
+function priceHTML(){if(me.role!=='manager')return `<div class="sf-wrap"><div class="sf-empty">Only the manager can change prices.</div></div>`;
+  if(!ST||!ST.products){if(typeof loadStock==='function')loadStock().then(()=>{if(view==='price')drawStock()}).catch(()=>{});return `<div class="sf-wrap"><div class="sf-empty">Loading products…</div></div>`}
+  const LS=PZS().lists,L=prList(),cats=[...new Set(ST.products.map(p=>p.cat||'Others'))].sort(),D=prDirty(),SL=pzStale();let lastCat=null;
+  const body=L.map(p=>{let h='';if(p.cat!==lastCat){lastCat=p.cat;h=`<tr class="pz-cat"><td colspan="${LS.length+2}">${esc(p.cat||'Others')}</td></tr>`}return h+prRow(p)}).join('');
+  return `<div class="sf-wrap prc"><div class="sf-top"><div><h2 class="sf-h">Prices</h2><div class="sf-sub">Type new prices for as many products as you need, then tap <b>Save all</b> once. Price types and their rules are in <b>Price settings</b>.</div></div>
+      <button class="btn" data-pzset>⚙ Price settings</button></div>
+    ${SL.length?`<div class="pz-rule"><span><b>${SL.length} price${SL.length===1?'':'s'}</b> don't match their rule yet (new price type, or the cost changed).</span><button class="go" data-pzrules>Apply rules</button></div>`:''}
+    <div class="pz-bar1"><input class="edit-in pz-srch" id="pz-q" data-k="pzq" placeholder="Search product or code" value="${esc(PRCq)}" autocomplete="off">
+      <select class="edit-in pz-catsel" id="pz-cat"><option value="">All categories (${ST.products.length})</option>${cats.map(c=>`<option${c===PRCcat?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
+    <details class="pz-tool"><summary>Change many at once</summary><div class="pz-tool-in">
+      <select class="edit-in" id="pz-tl" aria-label="Price type to change">${LS.map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select>
+      <select class="edit-in" id="pz-op"><option value="less">= another price type less %</option><option value="pct">raise or lower by %</option><option value="peso">add or subtract ₱</option></select>
+      <select class="edit-in" id="pz-fr" aria-label="Based on">${LS.map(l=>`<option value="${l.id}">from ${esc(l.name)}</option>`).join('')}</select>
+      <input class="edit-in" id="pz-amt" inputmode="decimal" placeholder="e.g. 10 or -5">
+      <label class="pz-rnd"><input type="checkbox" id="pz-rnd" checked> Round to whole peso</label>
+      <button class="btn sm" data-pzapply>Apply to the ${L.length} product${L.length===1?'':'s'} shown</button>
+      <small class="unit">Prices typed this way are kept as typed (not from a rule). Nothing is saved until you tap Save all.</small></div></details>
+    <div class="pz-tw"><table class="stbl pz-t"><thead><tr><th>Product</th><th class="r">Cost</th>${LS.map(l=>`<th>${esc(l.name)} ₱<small>${esc(pzMethodTxt(l))}</small></th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${LS.length+2}" class="sf-empty">No product matches.</td></tr>`}</tbody></table></div>
+    <div class="pz-save ${D.length?'on':''}" id="pz-save"><span id="pz-cnt">${D.length} product${D.length===1?'':'s'} changed</span><small class="pz-ns">not saved yet</small><button class="btn sm" data-pzdisc>Discard</button><button class="go" data-pzsave ${PRCsaving?'disabled':''}>${PRCsaving?'Saving…':'Save all'}</button></div></div>`}
+function prRefreshRow(code){const p=(ST.products||[]).find(x=>x.code===code),tr=document.querySelector(`tr[data-pzc="${CSS.escape(code)}"]`);if(!p||!tr)return;
+  const a=document.activeElement,k=a&&a.dataset&&a.dataset.pzv,s=k?a.selectionStart:0;
+  tr.classList.toggle('pz-ch',prChanged(p));PZS().lists.forEach((l,i)=>{const td=tr.children[i+2];if(!td)return;const inp=td.querySelector('input');
+    if(!(k&&inp&&inp.dataset.pzv===k)){const v=pzCur(p,l.id);inp.value=v==null?'':v}
+    const tmp=document.createElement('tbody');tmp.innerHTML='<tr>'+pzCell(p,l)+'</tr>';td.className=tmp.querySelector('td').className;td.querySelector('.pz-sub').outerHTML=tmp.querySelector('.pz-sub').outerHTML});
+  const D=prDirty(),bar=$('#pz-save');if(bar){bar.classList.toggle('on',D.length>0);$('#pz-cnt').textContent=`${D.length} product${D.length===1?'':'s'} changed`}}
+document.addEventListener('input',e=>{if(view!=='price')return;const t=e.target;
+  if(t.dataset.pzv!==undefined){const [code,id]=t.dataset.pzv.split('|'),p=(ST.products||[]).find(x=>x.code===code),l=pzL(id);if(!p||!l)return;
+    const v=prNum(t.value),r=pzRule(p,id);pzSet(p,id,t.value,l.method==='manual'?undefined:!(r!=null&&v===r));prRefreshRow(code);return}
+  if(t.id==='pz-q'){PRCq=t.value;drawStock()}});
+document.addEventListener('change',e=>{if(view!=='price')return;if(e.target.id==='pz-cat'){PRCcat=e.target.value;drawStock()}});
+document.addEventListener('click',async e=>{if(view!=='price')return;
+  const au=e.target.closest('[data-pzauto]');if(au){const [code,id]=au.dataset.pzauto.split('|'),p=(ST.products||[]).find(x=>x.code===code),r=p&&pzRule(p,id);if(r!=null){pzSet(p,id,r,false);prRefreshRow(code)}return}
+  if(e.target.closest('[data-pzset]')){deptGo('setp');return}
+  if(e.target.closest('[data-pzrules]')){let n=0;for(let k=0;k<6;k++){const S=pzStale();if(!S.length)break;S.forEach(([p,id])=>{const r=pzRule(p,id);if(r!=null&&r!==pzCur(p,id)){pzSet(p,id,r,false);n++}})}drawStock();toast(`Prices set from their rules — check them, then tap Save all`);return}
+  if(e.target.closest('[data-pzdisc]')){if(!prDirty().length||confirm('Discard all price changes that are not saved?')){PRC={};drawStock()}return}
+  if(e.target.closest('[data-pzapply]')){const tl=$('#pz-tl').value,op=$('#pz-op').value,fr=$('#pz-fr').value,a=prNum($('#pz-amt').value),rnd=$('#pz-rnd').checked;if(isNaN(a)){alert('Type the amount, e.g. 10 or -5');return}
+    if(op==='less'&&(a<0||a>=100)){alert('Type a % from 0 to 99');return}if(op==='less'&&fr===tl){alert('Choose a different price type to start from');return}
+    const R=v=>rnd?Math.round(v):Math.round(v*100)/100,man=pzL(tl).method==='manual';let n=0;
+    prList().forEach(p=>{const cur=pzCur(p,tl),b=pzCur(p,fr);let v=null;
+      if(op==='less'&&b>0)v=R(b*(1-a/100));else if(op==='pct'&&cur>0)v=Math.max(0,R(cur*(1+a/100)));else if(op==='peso'&&cur>0)v=Math.max(0,R(cur+a));
+      if(v!=null){pzSet(p,tl,v,man?undefined:true);n++}});
+    drawStock();toast(`${n} product${n===1?'':'s'} updated on screen — check them, then tap Save all`);return}
+  if(e.target.closest('[data-pzsave]')){const D=prDirty();if(!D.length)return;const LS=PZS().lists;
+    const bad=D.filter(p=>LS.some(l=>{const e2=PRC[p.code];return e2&&e2.v&&e2.v[l.id]!==undefined&&String(e2.v[l.id]).trim()!==''&&(isNaN(prNum(e2.v[l.id]))||prNum(e2.v[l.id])<0)}));
+    if(bad.length){alert('Check the price of: '+bad.slice(0,5).map(p=>p.name).join(', '));return}
+    const low=D.filter(p=>p.cost&&LS.some(l=>{const v=pzCur(p,l.id);return v!=null&&v<+p.cost}));
+    if(low.length&&!confirm(`${low.length} product${low.length===1?' is':'s are'} priced below cost (${low.slice(0,3).map(p=>p.name).join(', ')}${low.length>3?'…':''}). Save anyway?`))return;
+    const rows=D.map(p=>{const e2=PRC[p.code],o={code:p.code,lists:{},fx:{}};LS.forEach(l=>{if(e2.v&&e2.v[l.id]!==undefined){const v=pzCur(p,l.id);if(l.id==='retail')o.retail=v==null?'':v;else if(l.id==='wholesale')o.wholesale=v==null?'':v;else o.lists[l.id]=v==null?'':v}
+      if(e2.fx&&e2.fx[l.id]!==undefined)o.fx[l.id]=!!e2.fx[l.id]});return o});
+    PRCsaving=true;drawStock();
+    try{const R=await api('api_savePrices',session.token,rows);ST=R;if(typeof stCache==='function')stCache();PRC={};
+      toast(`💲 Prices saved — ${R.pricesChanged} product${R.pricesChanged===1?'':'s'} updated`)}catch(er){alert(errMsg(er))}
+    PRCsaving=false;drawStock()}});
+
+/* ===== ⚙ SETTINGS — Price settings (price types & rules) · General ===== */
+var PSE=null,PSEsaving=false;
+function pseHTML(){if(me.role!=='manager')return `<div class="sf-wrap"><div class="sf-empty">Only the manager can change settings.</div></div>`;
+  if(!ST||!ST.products){if(typeof loadStock==='function')loadStock().then(()=>{if(view==='setp')drawStock()}).catch(()=>{});return `<div class="sf-wrap"><div class="sf-empty">Loading…</div></div>`}
+  if(!PSE)PSE=JSON.parse(JSON.stringify(PZS()));const cats=[...new Set(ST.products.map(p=>p.cat||'Others'))].sort();
+  const ex=l=>{const k=+l.pct||0;if(l.method==='margin')return k<100?`Example: cost ₱100 → price ₱${pzRnd(100/(1-k/100),l.round)} (₱${pzRnd(100/(1-k/100),l.round)-100>0?Math.round((pzRnd(100/(1-k/100),l.round)-100)*100)/100:0} profit = ${k}% of the price)`:'';
+    if(l.method==='markup')return `Example: cost ₱100 → price ₱${pzRnd(100*(1+k/100),l.round)} (cost plus ${k}%)`;if(l.method==='less'){const b=PSE.lists.find(z=>z.id===l.base);return `Example: ${b?esc(b.name):'base'} ₱100 → ₱${pzRnd(100*(1-k/100),l.round)}`}
+    return 'You type the price of each product on the Prices page.'};
+  const card=(l,i)=>`<div class="pse-c" data-psei="${i}"><div class="pse-h"><input class="edit-in pse-name" data-pse="${i}|name" value="${esc(l.name)}" maxlength="30" aria-label="Price type name">${l.builtin?`<span class="pse-use">${l.id==='retail'?'Used by the POS and walk-in buyers':'Used by wholesale buyers (online shop)'}</span>`:`<button type="button" class="btn sm pse-del" data-psedel="${i}">Remove</button>`}</div>
+    <div class="pse-g"><label>How is the price set?<select class="edit-in" data-pse="${i}|method">${[['manual','I type the price per product'],['margin','Margin % on cost (profit is % of the price)'],['markup','Markup % on cost (cost plus %)'],['less','Less % from another price type']].map(([v,t])=>`<option value="${v}"${l.method===v?' selected':''}>${t}</option>`).join('')}</select></label>
+      ${l.method!=='manual'?`<label>${l.method==='less'?'Less':l.method==='margin'?'Margin':'Markup'} %<input class="edit-in" inputmode="decimal" data-pse="${i}|pct" value="${l.pct}"></label>`:''}
+      ${l.method==='less'?`<label>From<select class="edit-in" data-pse="${i}|base">${PSE.lists.filter(z=>z.id!==l.id).map(z=>`<option value="${z.id}"${l.base===z.id?' selected':''}>${esc(z.name)}</option>`).join('')}</select></label>`:''}
+      ${l.method!=='manual'?`<label>Rounding<select class="edit-in" data-pse="${i}|round">${[['none','No rounding'],['0.25','Nearest ₱0.25'],['1','Nearest ₱1'],['5','Nearest ₱5'],['up1','Round up to the next ₱1']].map(([v,t])=>`<option value="${v}"${l.round===v?' selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>
+    <div class="pse-ex">${ex(l)}</div>
+    ${l.method!=='manual'?`<details class="pse-cat"${Object.keys(l.cat||{}).length?' open':''}><summary>Different % per category <small>(blank = ${l.pct}%)</small></summary><div class="pse-cg">${cats.map(c=>`<label>${esc(c)}<input class="edit-in" inputmode="decimal" data-psecat="${i}|${esc(c)}" value="${l.cat&&l.cat[c]!=null?l.cat[c]:''}" placeholder="${l.pct}"></label>`).join('')}</div></details>`:''}</div>`;
+  return `<div class="sf-wrap pse"><div class="sf-top"><div><h2 class="sf-h">Price settings</h2><div class="sf-sub">Name your price types (Retail, Wholesale, Bulk charge, Resellers …) and choose how each price is set. Rule-based prices are computed from each product's cost, and you can still type a specific price for any product on the Prices page.</div></div></div>
+    ${PSE.lists.map(card).join('')}
+    <button type="button" class="btn pse-add" data-pseadd>+ Add a price type</button>
+    <div class="pse-c pse-gen"><div class="pse-h"><b>General</b></div><div class="pse-g">
+      <label>Warn me when a margin is below (%)<input class="edit-in" inputmode="decimal" data-psegen="minGp" value="${PSE.minGp!=null?PSE.minGp:20}"><small class="unit">Also used for production batches.</small></label>
+      <label>Quotations start from<select class="edit-in" data-psegen="quoteList">${PSE.lists.map(z=>`<option value="${z.id}"${PSE.quoteList===z.id?' selected':''}>${esc(z.name)}</option>`).join('')}</select></label></div></div>
+    <div class="pse-bot"><button class="btn" data-psereset>Undo changes</button><button class="go" data-psesave ${PSEsaving?'disabled':''}>${PSEsaving?'Saving…':'Save price settings'}</button></div></div>`}
+document.addEventListener('input',e=>{if(view!=='setp'||!PSE)return;const t=e.target;
+  if(t.dataset.pse){const [i,f]=t.dataset.pse.split('|'),l=PSE.lists[+i];if(!l)return;l[f]=f==='pct'?t.value.replace(/[%\s]/g,''):t.value;if(f==='pct'){const ex=t.closest('.pse-c').querySelector('.pse-ex');const tmp=JSON.parse(JSON.stringify(l));tmp.pct=+tmp.pct||0;
+      const k=tmp.pct;ex.textContent=tmp.method==='margin'?(k<100?`Example: cost ₱100 → price ₱${pzRnd(100/(1-k/100),tmp.round)}`:''):tmp.method==='markup'?`Example: cost ₱100 → price ₱${pzRnd(100*(1+k/100),tmp.round)}`:tmp.method==='less'?`Example: ₱100 → ₱${pzRnd(100*(1-k/100),tmp.round)}`:''}return}
+  if(t.dataset.psecat){const [i,c]=t.dataset.psecat.split('|'),l=PSE.lists[+i];l.cat=l.cat||{};if(t.value.trim()==='')delete l.cat[c];else l.cat[c]=t.value.trim();return}
+  if(t.dataset.psegen){PSE[t.dataset.psegen]=t.value}});
+document.addEventListener('change',e=>{if(view!=='setp'||!PSE)return;const t=e.target;
+  if(t.dataset.pse){const [i,f]=t.dataset.pse.split('|'),l=PSE.lists[+i];l[f]=t.value;if(f==='method'&&t.value==='less'&&!l.base)l.base=PSE.lists.find(z=>z.id!==l.id).id;if(f==='method'||f==='round'||f==='base')drawStock()}
+  if(t.dataset.psegen)PSE[t.dataset.psegen]=t.value});
+document.addEventListener('click',async e=>{if(view!=='setp')return;
+  if(e.target.closest('[data-pseadd]')){if(PSE.lists.length>=12){alert('Up to 12 price types');return}PSE.lists.push({id:'',name:'New price type',method:'margin',pct:20,base:'',cat:{},round:'1'});drawStock();setTimeout(()=>{const n=document.querySelectorAll('.pse-name');const x=n[n.length-1];if(x){x.focus();x.select()}},50);return}
+  const d=e.target.closest('[data-psedel]');if(d){const l=PSE.lists[+d.dataset.psedel];if(PSE.lists.some(z=>z.method==='less'&&z.base===l.id&&z!==l)){alert('Another price type is based on '+l.name+'. Change that one first.');return}
+    if(confirm('Remove the price type "'+l.name+'"? Its prices will no longer be shown.')){PSE.lists.splice(+d.dataset.psedel,1);if(PSE.quoteList===l.id)PSE.quoteList='retail';drawStock()}return}
+  if(e.target.closest('[data-psereset]')){PSE=null;drawStock();return}
+  if(e.target.closest('[data-psesave]')){PSEsaving=true;drawStock();
+    try{const R=await api('api_priceSet',session.token,{lists:PSE.lists.map(l=>Object.assign({},l,{pct:+l.pct||0})),quoteList:PSE.quoteList,minGp:PSE.minGp});ST.priceSet=R;ST.minGp=R.minGp;PSE=null;if(typeof stCache==='function')stCache();
+      PSEsaving=false;toast('⚙ Price settings saved');const n=pzStale().length;if(n&&confirm(`${n} price${n===1?'':'s'} can now be set from the new rules. Open Prices to check and save them?`)){deptGo('price');return}}
+    catch(er){alert(errMsg(er))}PSEsaving=false;drawStock()}});
+function setgHTML(){if(me.role!=='manager')return `<div class="sf-wrap"><div class="sf-empty">Only the manager can change settings.</div></div>`;
+  const S=typeof settings!=='undefined'&&settings?settings:{};const go=(ic,t,d,a)=>`<button type="button" class="setg-c" ${a}><span class="setg-ic">${ic}</span><span><b>${t}</b><small>${d}</small></span><i>›</i></button>`;
+  return `<div class="sf-wrap setg"><div class="sf-top"><div><h2 class="sf-h">Settings</h2><div class="sf-sub">The main settings of the system in one place.</div></div></div>
+    <div class="setg-grid">${go('💲','Price settings','Price types (Retail, Wholesale, Bulk …), margin rules, rounding','data-setgo="setp"')}
+      ${go('🕒','Shifts, breaks & payroll','Shift times, breaks, day offs, cut-offs','data-setgo="hr:set"')}
+      ${go('🎯','Staff KPI','Targets and what counts','data-setgo="kpi"')}
+      ${go('👥','Users, links & devices','Logins, PINs, approved devices, app links','data-setusers')}
+      ${go('🧾','Shop name & receipt','Edit in the Google Sheet › Shop Settings (rows starting with "Receipt:")','data-setnone')}</div>
+    <div class="pse-c"><div class="pse-h"><b>Dispatch times</b></div><div class="pse-g">
+      <label>On time before<input type="time" class="edit-in" id="gs-std" value="${esc(S.stdBefore||'')}"></label><label>Late until<input type="time" class="edit-in" id="gs-ok" value="${esc(S.okUntil||'')}"></label>
+      <label>Prepare orders by (day before)<input type="time" class="edit-in" id="gs-prep" value="${esc(typeof prepBy==='function'?prepBy():'')}"></label></div>
+      <div class="pse-bot in"><button class="go" data-gssave>Save dispatch times</button></div></div></div>`}
+document.addEventListener('click',async e=>{if(view!=='setg')return;const g=e.target.closest('[data-setgo]');
+  if(g){const v=g.dataset.setgo;if(v.startsWith('hr:'))deptGo('hr',v.slice(3));else deptGo(v);return}
+  if(e.target.closest('[data-setusers]')){const b=document.getElementById('l-users');if(b)b.click();return}
+  if(e.target.closest('[data-gssave]')){try{settings=await api('api_saveSettings',session.token,{stdBefore:$('#gs-std').value,okUntil:$('#gs-ok').value,prepBy:$('#gs-prep').value});toast('Dispatch times saved')}catch(er){alert(errMsg(er)==='Check the times'?'"Late until" must be the same or later than "On time before"':errMsg(er))}}});
 let QE=null;   // quotation being edited
 function qtEdit(src,copy){const P=((typeof ST!=='undefined'&&ST&&ST.products)||[]).filter(p=>p.on!==false&&+p.retail>0);
   if(!P.length){toast('Loading products…');loadStock(true).then(()=>qtEdit(src,copy)).catch(()=>alert('Could not load the product list'));return}
   const td=QT.today;QE=src?JSON.parse(JSON.stringify(src)):{cust:'',person:'',phone:'',addr:'',pct:QT.pct,round:QT.round,items:[],terms:QT.terms||'• Prices are per unit (per kg or per pack as shown).\n• Free delivery for wholesale orders within Santa Ana, Cagayan. Orders are delivered the day after ordering.\n• Payment: cash on delivery, bank transfer or e-wallet.\n• Prices may change after the validity date.',note:''};
   if(copy||!src){delete QE.no;QE.date=td;QE.until=qtAdd(td,7)}
+  if(!QE.base||!pzL(QE.base))QE.base=src&&src.base&&pzL(src.base)?src.base:(pzL(PZS().quoteList)?PZS().quoteList:'retail');
+  const qtBP=p=>{if(QE.base==='retail')return +p.retail;const v=pzStored(p,QE.base);return v>0?v:+p.retail};
   const box=stBox();$('#stb').classList.add('sf-fs');box.classList.add('sf-fsm');
   const cats=[...new Set(P.map(p=>p.cat||'Others'))].sort();
   $('#stb').innerHTML=`<div class="sf-fbar"><h2>${QE.no?'Edit '+esc(QE.no):'New quotation'}</h2><button type="button" class="sf-x" data-x aria-label="Close">✕</button></div>
@@ -4955,7 +5147,7 @@ function qtEdit(src,copy){const P=((typeof ST!=='undefined'&&ST&&ST.products)||[
     <div class="sf-g2 qt-card"><label>Reseller (store / business name)<input class="edit-in" id="qe-c" value="${esc(QE.cust)}" maxlength="80"></label><label>Contact person<input class="edit-in" id="qe-p" value="${esc(QE.person)}" maxlength="60"></label>
      <label>Mobile no.<input class="edit-in" id="qe-m" inputmode="tel" value="${esc(QE.phone)}" maxlength="30"></label><label>Address<input class="edit-in" id="qe-a" value="${esc(QE.addr)}" maxlength="160"></label>
      <label>Quotation date<input type="date" class="edit-in" id="qe-d" value="${QE.date}"></label><label>Valid until<input type="date" class="edit-in" id="qe-u" value="${QE.until||''}"></label></div>
-    <div class="qt-card qt-pr"><label>Reseller price = retail less <span class="qt-pct"><input class="edit-in" id="qe-pct" inputmode="decimal" value="${QE.pct}"> %</span></label>
+    <div class="qt-card qt-pr"><label>Reseller price = <select class="edit-in qt-base" id="qe-b">${PZS().lists.map(l=>`<option value="${l.id}"${QE.base===l.id?' selected':''}>${esc(l.name)}</option>`).join('')}</select> price less <span class="qt-pct"><input class="edit-in" id="qe-pct" inputmode="decimal" value="${QE.pct}"> %</span></label>
      <label class="qt-ck"><input type="checkbox" id="qe-r" ${QE.round!==false?'checked':''}> Round to the whole peso</label><small>Typed-over prices stay as you typed them.</small></div>
     <div class="qt-card"><div class="qt-addbar"><input class="edit-in" id="qe-s" list="qe-pl" placeholder="Add a product: type its name" autocomplete="off"><datalist id="qe-pl">${P.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
       <select class="edit-in" id="qe-cat"><option value="">Add a whole category…</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}<option value="*">All products</option></select></div>
@@ -4964,24 +5156,25 @@ function qtEdit(src,copy){const P=((typeof ST!=='undefined'&&ST&&ST.products)||[
      <label>Note to the reseller (optional)<input class="edit-in" id="qe-n" value="${esc(QE.note||'')}" maxlength="400"></label></div></div>
    <div class="sf-fbot"><span class="qt-sum" id="qe-sum"></span><button class="btn" data-x>Cancel</button><button class="btn" id="qe-pr">Save &amp; print</button><button class="go" id="qe-ok">Save</button></div>`;box.classList.add('on');
   const prodOf=n=>P.find(p=>p.name.toLowerCase()===String(n).trim().toLowerCase());
-  const addP=p=>{if(!p||QE.items.some(i=>i.code===p.code&&i.name===p.name))return;QE.items.push({code:p.code,name:p.name,unit:p.unit,retail:+p.retail,price:qtCalc(p.retail,QE.pct,QE.round!==false),min:'',edited:false})};
+  const addP=p=>{if(!p||QE.items.some(i=>i.code===p.code&&i.name===p.name))return;QE.items.push({code:p.code,name:p.name,unit:p.unit,retail:+p.retail,bp:qtBP(p),price:qtCalc(qtBP(p),QE.pct,QE.round!==false),min:'',edited:false})};
   const draw=()=>{const L=QE.items;$('#qe-lines').innerHTML=L.length?`<div class="qt-lh"><span>Product</span><span>Retail</span><span>Reseller price</span><span>Min. order</span><span></span></div>${L.map((i,n)=>{const off=i.retail>0?Math.round((1-i.price/i.retail)*1000)/10:0;
       return `<div class="qt-ln"><span><b>${esc(i.name)}</b><small>per ${esc(String(i.unit||'').toLowerCase())}</small></span><span class="qt-rt">${qtPeso(i.retail)}</span>
        <span class="qt-in"><input class="edit-in" data-qep="${n}" inputmode="decimal" value="${i.price}"><small class="${i.price>i.retail?'qt-bad':i.edited?'qt-man':''}">${i.price>i.retail?'above retail!':(i.edited?'typed · ':'')+off+'% off'}</small></span>
        <input class="edit-in" data-qem="${n}" value="${esc(i.min||'')}" placeholder="e.g. 5 kg" maxlength="20"><button type="button" class="sf-ib sf-del" data-qex="${n}" aria-label="Remove ${esc(i.name)}">${ico('trash')}</button></div>`}).join('')}`
       :'<div class="sf-empty">No products yet. Type a product name above, or add a whole category.</div>';
     $('#qe-sum').textContent=L.length?L.length+' product'+(L.length>1?'s':''):''};
-  const reprice=()=>{QE.items.forEach(i=>{if(!i.edited)i.price=qtCalc(i.retail,QE.pct,QE.round!==false)});draw()};
+  const reprice=()=>{QE.items.forEach(i=>{if(!i.edited)i.price=qtCalc(i.bp||i.retail,QE.pct,QE.round!==false)});draw()};
+  $('#qe-b').onchange=e=>{QE.base=e.target.value;QE.items.forEach(i=>{const p=P.find(x=>x.code===i.code);if(p){i.retail=+p.retail;i.bp=qtBP(p)}});QE.pct=QE.base==='retail'?QT.pct:0;$('#qe-pct').value=QE.pct;reprice()};
   draw();
   $('#qe-s').onchange=e=>{const p=prodOf(e.target.value);if(p){addP(p);e.target.value='';draw()}};
   $('#qe-cat').onchange=e=>{const v=e.target.value;if(!v)return;P.filter(p=>v==='*'||(p.cat||'Others')===v).sort((a,b)=>a.name.localeCompare(b.name)).forEach(addP);e.target.value='';draw()};
   $('#qe-pct').oninput=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<=90){QE.pct=v;reprice()}};
   $('#qe-r').onchange=e=>{QE.round=e.target.checked;reprice()};
-  $('#qe-lines').oninput=e=>{const t=e.target;if(t.dataset.qep!=null){const i=QE.items[+t.dataset.qep],v=parseFloat(t.value.replace(/[₱,\s]/g,''));if(v>0){i.price=v;i.edited=Math.abs(v-qtCalc(i.retail,QE.pct,QE.round!==false))>0.004}}
+  $('#qe-lines').oninput=e=>{const t=e.target;if(t.dataset.qep!=null){const i=QE.items[+t.dataset.qep],v=parseFloat(t.value.replace(/[₱,\s]/g,''));if(v>0){i.price=v;i.edited=Math.abs(v-qtCalc(i.bp||i.retail,QE.pct,QE.round!==false))>0.004}}
     else if(t.dataset.qem!=null)QE.items[+t.dataset.qem].min=t.value};
   $('#qe-lines').onchange=e=>{if(e.target.dataset.qep!=null)draw()};
   $('#qe-lines').onclick=e=>{const b=e.target.closest('[data-qex]');if(b){QE.items.splice(+b.dataset.qex,1);draw()}};
-  const save=async pr=>{Object.assign(QE,{cust:$('#qe-c').value.trim(),person:$('#qe-p').value.trim(),phone:$('#qe-m').value.trim(),addr:$('#qe-a').value.trim(),date:$('#qe-d').value,until:$('#qe-u').value,terms:$('#qe-t').value,note:$('#qe-n').value.trim()});
+  const save=async pr=>{QE.baseName=(pzL(QE.base)||{}).name||'';Object.assign(QE,{cust:$('#qe-c').value.trim(),person:$('#qe-p').value.trim(),phone:$('#qe-m').value.trim(),addr:$('#qe-a').value.trim(),date:$('#qe-d').value,until:$('#qe-u').value,terms:$('#qe-t').value,note:$('#qe-n').value.trim()});
     if(!QE.cust){alert('Type the reseller name');$('#qe-c').focus();return}{const hi=QE.items.filter(i=>i.price>i.retail);if(hi.length&&!confirm(hi.map(i=>i.name).join(', ')+': reseller price is ABOVE retail. Save anyway?'))return}if(!QE.items.length){alert('Add at least one product');return}
     const b=pr?$('#qe-pr'):$('#qe-ok');b.disabled=true;
     try{const r=await api('api_quoteSave',session.token,QE);QT=r;box.classList.remove('on');drawStock();toast('Quotation '+r.saved+' saved');if(pr)qtPrint(r.list.find(x=>x.no===r.saved))}catch(er){b.disabled=false;alert(errMsg(er))}};
