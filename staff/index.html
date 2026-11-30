@@ -2059,6 +2059,62 @@ html body .hello.bot .bot-bub li::before{background:#1F2937!important;color:#fff
 html body .hello.bot .bot-tag,html body .hello.bot .bot-tag.kpi{background:#F3F4F6!important;color:#374151!important;box-shadow:none!important}
 html body .hello.bot .bot-art .bot-glow{fill:rgba(15,23,42,.05)}
 html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))}
+/* ===== assistant banner — SMALLER (same look) ===== */
+@media(min-width:761px){
+ html body .oh2>.oh2-main>.hello.bot,html body .hello.bot{min-height:0!important;padding:16px 28px 16px 220px!important}
+ html body .oh2>.oh2-main>.hello.bot .bot-art,html body .hello.bot .bot-art{width:180px!important;left:18px!important}
+ html body .hello.bot h2{font-size:23px!important;margin:0 0 8px!important}
+ html body .hello.bot .bot-bub{padding:6px 14px 4px!important}
+ html body .hello.bot .bot-hd b{font-size:14px!important}html body .hello.bot .bot-hd span{font-size:12.5px!important}
+ html body .hello.bot .bot-bub li{font-size:14.5px!important;padding:5px 0!important}
+ html body .hello.bot .bot-bub li::before{width:22px!important;height:22px!important;font-size:12px!important}
+ html body .hello.bot .bot-tag{font-size:11.5px!important}
+}
+@media(min-width:761px) and (max-width:1180px){html body .oh2>.oh2-main>.hello.bot,html body .hello.bot{padding-left:190px!important}html body .oh2>.oh2-main>.hello.bot .bot-art,html body .hello.bot .bot-art{width:155px!important;left:14px!important}html body .hello.bot h2{font-size:21px!important}html body .hello.bot .bot-bub li{font-size:14px!important}}
+@media(max-width:760px){
+ html body .oh2>.oh2-main>.hello.bot,html body .hello.bot{margin-top:0!important;padding:12px 12px 10px!important}
+ html body .hello.bot .bot-art{left:4px!important;top:6px!important;bottom:auto!important;height:92px!important;width:auto!important}
+ html body .hello.bot h2{margin-left:100px!important;min-height:84px!important;font-size:18px!important;margin-bottom:6px!important}
+ html body .hello.bot .bot-bub{padding:4px 10px 2px!important}
+ html body .hello.bot .bot-bub li{font-size:13px!important;padding:5px 0!important}
+ html body .hello.bot .bot-bub li::before{width:20px!important;height:20px!important;font-size:11px!important}
+}
+/* ===== assistant banner — "DO THIS FIRST" (chosen design #3) ===== */
+html body .oh2>.oh2-main>.hello.bot.bn3,html body .hello.bot.bn3{display:flex!important;align-items:center!important;min-height:0!important;padding:16px 26px 16px 210px!important;overflow:hidden!important;
+  background:linear-gradient(120deg,#FFFFFF,#F7F7F9)!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 1px 2px rgba(15,23,42,.06),0 18px 30px -24px rgba(15,23,42,.45)!important}
+html body .hello.bot.bn3::before,html body .hello.bot.bn3::after{display:none!important}
+html body .oh2>.oh2-main>.hello.bot.bn3 .bot-art,html body .hello.bot.bn3 .bot-art{position:absolute!important;left:18px!important;right:auto!important;top:auto!important;bottom:-6px!important;width:172px!important;height:auto!important;max-height:none!important;filter:none!important}
+html body .hello.bot.bn3 .bot-art .bot-glow{fill:rgba(140,15,26,.06)}
+html body .hello.bot.bn3 .b3{position:relative;flex:1;min-width:0}
+html body .hello.bot.bn3 h2{color:#111827!important;font-size:23px!important;line-height:1.2!important;margin:0!important;padding:0!important;min-height:0!important;max-width:none!important;display:block!important;letter-spacing:-.015em}
+html body .hello.bot.bn3 .b3-by{font-size:13px;color:#6B7280;margin:2px 0 10px}html body .hello.bot.bn3 .b3-by b{color:#8C0F1A;font-weight:800}
+html body .hello.bot.bn3 .b3-pri{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:stretch}
+html body .hello.bot.bn3 .b3-pri.solo{grid-template-columns:minmax(0,640px)}
+html body .hello.bot.bn3 .b3-big{position:relative;background:linear-gradient(135deg,#6E0A14,#9E1220);color:#FBEFE8;border-radius:14px;padding:12px 16px;box-shadow:0 10px 18px -10px rgba(110,10,20,.6)}
+html body .hello.bot.bn3 .b3-big small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#F8C537}
+html body .hello.bot.bn3 .b3-big p{margin:4px 0 10px;font-size:17px;line-height:1.35;color:#FBEFE8;font-style:normal!important;max-width:none!important}html body .hello.bot.bn3 .b3-big p b{color:#fff!important}
+html body .hello.bot.bn3 .b3-big:not([data-ohgo]) p{margin-bottom:2px}
+html body .hello.bot.bn3 .b3-btn{display:inline-block;background:#F8C537;color:#4A060D;font-weight:800;font-size:13px;border-radius:8px;padding:5px 12px;transition:transform .15s}
+html body .hello.bot.bn3 .b3-big[data-ohgo]{cursor:pointer}html body .hello.bot.bn3 .b3-big[data-ohgo]:hover .b3-btn{transform:translateX(3px)}
+html body .hello.bot.bn3 .b3-rest{display:grid;gap:8px;align-content:center}
+html body .hello.bot.bn3 .b3-it{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.35;color:#374151}
+html body .hello.bot.bn3 .b3-it i{font-style:normal;flex:0 0 20px;height:20px;border-radius:50%;background:#E5E7EB;color:#374151;font-size:11px;font-weight:800;display:grid;place-items:center}
+html body .hello.bot.bn3 .b3-it span{flex:1;min-width:0}html body .hello.bot.bn3 .b3-it b{color:#111827!important}
+html body .hello.bot.bn3 .b3-it small{display:block;font-size:11.5px;color:#8C5A00;font-weight:700;margin-top:1px}
+html body .hello.bot.bn3 .b3-it em{font-style:normal;font-size:18px;color:#B9A9A0;transition:transform .15s,color .15s}
+html body .hello.bot.bn3 .b3-it[data-ohgo]{cursor:pointer}html body .hello.bot.bn3 .b3-it[data-ohgo]:hover{border-color:rgba(140,15,26,.35)}html body .hello.bot.bn3 .b3-it[data-ohgo]:hover em{color:#8C0F1A;transform:translateX(3px)}
+html body .hello.bot.bn3 [data-ohgo]:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+@media(min-width:761px) and (max-width:1180px){html body .oh2>.oh2-main>.hello.bot.bn3,html body .hello.bot.bn3{padding-left:176px!important}
+  html body .oh2>.oh2-main>.hello.bot.bn3 .bot-art,html body .hello.bot.bn3 .bot-art{width:150px!important;left:12px!important}html body .hello.bot.bn3 h2{font-size:21px!important}html body .hello.bot.bn3 .b3-big p{font-size:16px}}
+@media(max-width:760px){
+ html body .oh2>.oh2-main>.hello.bot.bn3,html body .hello.bot.bn3{display:block!important;padding:12px 12px 14px!important;margin-top:0!important;border-radius:16px!important}
+ html body .oh2>.oh2-main>.hello.bot.bn3 .bot-art,html body .hello.bot.bn3 .bot-art{left:4px!important;top:4px!important;bottom:auto!important;width:auto!important;height:90px!important}
+ html body .hello.bot.bn3 h2{font-size:19px!important;padding-left:98px!important;min-height:62px!important;display:flex!important;align-items:flex-end!important}
+ html body .hello.bot.bn3 .b3-by{padding-left:98px;margin:2px 0 14px;font-size:12px}
+ html body .hello.bot.bn3 .b3-pri{grid-template-columns:1fr;gap:8px}
+ html body .hello.bot.bn3 .b3-big p{font-size:15px}html body .hello.bot.bn3 .b3-it{font-size:13px}
+}
 /* quotations */
 .qt-srch{max-width:420px;margin:0 0 12px}
 .qt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -2112,7 +2168,7 @@ html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 1:00 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 1:30 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -4819,14 +4875,18 @@ function botTips(c){const T=[],K=MYK&&MYK.kpi?MYK.kpi:[],kOf=k=>K.find(x=>x.key=
     if(wk)add(90,BOT_KPI[wk.key](),wk.key,'');
   }
   T.sort((a,b)=>b.p-a.p);return T.slice(0,3)}
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bot-bub li[data-ohgo]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.bot-bub li[data-ohgo],.bn3 [data-ohgo]')){e.preventDefault();e.target.click()}});
 function helloHTML(c){if(!me)return'';const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const first=String(me.name||'').trim().split(/\s+/)[0]||'there';if(me.role!=='manager')mykLoad();
   const tips=botTips(c);
   const L=tips.length?tips.map(t=>`<li${t.v?` data-ohgo="${t.v}" tabindex="0" role="button"`:''}><span class="bot-t">${t.html}</span>${me.role==='manager'?'':`<em class="bot-tag${t.tag==='Today'?'':' kpi'}">${t.tag==='Today'?'':'◎ '}${t.tag}</em>`}</li>`).join('')
     :`<li><span class="bot-t">All caught up. Clean and arrange the chiller, then check tomorrow's list.</span><em class="bot-tag">Today</em></li>`;
-  return `<section class="hello bot" aria-label="3F Assistant"><div class="hello-tx"><h2>${g}, ${esc(first)}!</h2>
-    <div class="bot-bub"><div class="bot-hd"><b>3F Assistant</b><span>${me.role==='manager'?'what needs you today':'what matters most today'}</span></div><ol>${L}</ol></div></div>${BOT_SVG}</section>`}
+  const go=t=>t.v?` data-ohgo="${t.v}" tabindex="0" role="button"`:'',tg=t=>me.role==='manager'||!t.tag||t.tag==='Today'?'':' · '+t.tag;
+  const t0=tips[0]||{html:'<b>All caught up.</b> Clean and arrange the chiller, then check tomorrow\'s list.'},rest=tips.slice(1);
+  return `<section class="hello bot bn3" aria-label="3F Assistant">${BOT_SVG}<div class="b3">
+    <h2>${g}, ${esc(first)}!</h2><div class="b3-by"><b>3F Assistant</b> · ${tips.length?'start with this':'nothing urgent right now'}</div>
+    <div class="b3-pri${rest.length?'':' solo'}"><div class="b3-big"${go(t0)}><small>${tips.length?'NEXT UP':'ALL CLEAR'}${tg(t0)}</small><p>${t0.html}</p>${t0.v?'<span class="b3-btn">Open ›</span>':''}</div>
+    ${rest.length?`<div class="b3-rest">${rest.map((t,i)=>`<div class="b3-it"${go(t)}><i>${i+2}</i><span>${t.html}${tg(t)?`<small>${tg(t).slice(3)}</small>`:''}</span>${t.v?'<em>›</em>':''}</div>`).join('')}</div>`:''}</div></div></section>`}
 
 /* ===== Staff Dashboard — RIGHT COLUMN (vertical) =====
    staff: my shift today · tomorrow's prep list by product     manager: sales today vs last week · slow-moving stock · online orders waiting */
