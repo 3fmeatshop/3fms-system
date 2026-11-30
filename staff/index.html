@@ -1396,6 +1396,8 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
 .selbar{position:sticky;bottom:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:14px;background:#7F1D1D;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .selbar .btn{background:#fff}
 .prxb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.prxh{margin-bottom:6px}.prxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}.prxg label{display:grid;gap:3px;font-size:13px}@media(max-width:760px){.prxg{grid-template-columns:1fr 1fr}}
+.prpfrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.prpf{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}.prpf select{min-width:220px}.prpfh{font-size:12px;margin-top:4px}.prmg{margin-top:6px}.prmg input{width:70px;display:inline-block}.prm-bad{color:#B91C1C;font-weight:800}
+.rc-new{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;margin:10px 0}.rc-new select{flex:1;min-width:220px}.rc-new .btn.rc-go{background:#8E1B22;color:#fff;border-color:#8E1B22;font-weight:700}.rc-t td{vertical-align:top}.rc-it{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px dashed var(--line)}.rc-it:last-child{border-bottom:0}.rc-b{display:flex;gap:6px;flex-wrap:wrap}.rc-del{color:#B91C1C}.rc-cv{font-size:11px;font-weight:800;color:#1D4ED8;background:#DBEAFE;border-radius:999px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -1422,7 +1424,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 10:15 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 1:00 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -2374,7 +2376,7 @@ setInterval(()=>{if(me&&me.role==='manager'&&!document.hidden)aprLoad()},60000);
 function deptDefs(c){return {
   ops:{ic:'🔪',t:'Operations',d:'Orders · stock · deliveries',c:'#B91C1C',n:c.onP+c.prep+c.disp+c.poA,tabs:[
     {v:'ohome',t:'🏠 Today'},{act:'neworder',t:'📋 Customer Orders'},{v:'online',t:'🛒 Online',n:c.onP},{v:'po',t:'📝 P.O.',n:c.poA},{v:'recv',t:'📥 Receiving'},{v:'prep',t:'⚖️ Preparation',n:c.prep},{v:'disp',t:'✅ Dispatch',n:c.disp},
-    {v:'inv',t:'📦 Inventory',n:c.out?c.out+' out':0,g:[['inv','📦 Stock'],['mvt','📊 Product movement'],['count','🧮 Stock count'],['prod','🏭 Production']]},{v:'way',t:'🛵 Deliveries',n:c.way,g:[['way','🛵 Out for delivery',c.way],['delivered','✅ '+c.delLbl,c.delOK],['undel','↩ Undelivered / ⛔ Closed',c.und]]},
+    {v:'inv',t:'📦 Inventory',n:c.out?c.out+' out':0,g:[['inv','📦 Stock'],['mvt','📊 Product movement'],['count','🧮 Stock count'],['prod','🏭 Production'],['rcp','📋 Recipes']]},{v:'way',t:'🛵 Deliveries',n:c.way,g:[['way','🛵 Out for delivery',c.way],['delivered','✅ '+c.delLbl,c.delOK],['undel','↩ Undelivered / ⛔ Closed',c.und]]},
     {v:'mgr',t:'📊 Reports',g:[['mgr','📊 Operations dashboard'],['month','📦 Monthly report']]},{v:'act',t:'📜 Activity history'}]},
   pos:{ic:'🧾',t:'POS',d:'Cashier · sales · drawer',c:'#BE185D',n:0,tabs:[{v:'pos',t:'🧾 Cashier (POS)'}]},
   hr:{ic:'🧑‍💼',t:'HR',d:'Schedule · OT · payroll',c:'#0F766E',n:c.otP,tabs:[{v:'hr',sub:'sched',t:'📅 Schedule'},{v:'hr',sub:'ot',t:'⏱ OT requests',n:c.otP},{v:'hr',sub:'pay',t:'💵 Payroll & attendance'},{v:'hr',sub:'set',t:'⚙ Shifts & rules'},{v:'kpi',t:'🎯 Staff KPI'},{act:'users',t:'🔑 Users & PINs'}]},
@@ -3609,7 +3611,7 @@ $('#save').onclick=()=>{const res=preview();if(!cust)return alert('Pick a custom
    INVENTORY · P.O. · RECEIVING · PRODUCTION · POS
    One stock count for the shop (Products tab › Available qty).
    ================================================================ */
-var STOCKV=['inv','mvt','count','po','recv','prod','pos','srep','crep','memb','owner','hr','att','act','kpi'];
+var STOCKV=['inv','mvt','count','po','recv','prod','rcp','pos','srep','crep','memb','owner','hr','att','act','kpi'];
 var STKEY='dp_stock_'+MODE, POSQ='dp_posq';
 let posMem=null, posMemUse=0, posCharges=[], posNote='';
 const chgTotal=()=>r2(posCharges.reduce((a,c)=>a+(+c.amt||0),0));
@@ -3682,7 +3684,7 @@ async function renderStock(v,force){
   if(view!==v||!me)return;drawStock()}
 function drawStock(){const v=view;if(!me||!session||!STOCKV.includes(v))return;                 // logged out while something was loading
   const a=document.activeElement,keep=a&&a.closest&&a.closest('#list')&&a.dataset&&a.dataset.k?{k:a.dataset.k,s:a.selectionStart}:null;
-  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML}[v]()}</div>`;
+  $('#list').innerHTML=`<div class="rep stk" data-v="${v}">${(ST.offline?'<div class="stoff">📴 Offline — showing the last saved data.</div>':ST.stale?'<div class="stupd">↻ Updating…</div>':'')+{inv:invHTML,mvt:mvtHTML,count:countHTML,po:poHTML,recv:recvHTML,prod:prodHTML,rcp:rcpHTML,pos:posHTML,srep:srepHTML,crep:crepHTML,memb:membHTML,owner:ownerHTML,hr:hrHTML,att:attHTML,act:actHTML,kpi:kpiHTML}[v]()}</div>`;
   $('#list').onclick=stockClick;$('#list').oninput=stockInput;$('#list').onchange=e=>{const kp=e.target.closest&&e.target.closest('[data-kpprof]');if(kp&&view==='kpi'){api('api_kpiProfile',session.token,kp.dataset.kpprof,kp.value).then(r=>{if(!KPF||r.ym===KPF)KP=r;else KP=null;toast('Scorecard changed');drawStock()}).catch(er=>alert(errMsg(er)));return}stockChange(e)};
   $('#list').onkeydown=e=>{if(view!=='pos'||e.key!=='Enter')return;const t=e.target;
     if(t.id==='posq'){e.preventDefault();const f=posSug()[0];if(f)addToCart(f.code);return}
@@ -5576,8 +5578,46 @@ function prodAuto(){if(!prodF)return;const S=ST.pset||{},want=[],pre=prodF.kind=
   want.forEach(w=>{const ex=prodF.used.find(l=>l.auto===w.auto&&l.code===w.code);if(ex){if(ex.qty!==w.qty&&!ex.man){ex.qty=w.qty;ex.ok=false}}else prodF.used.push(w)});
   const man=prodF.used.filter(l=>!l.auto),au=prodF.used.filter(l=>l.auto);prodF.used=(man.length?man:[{code:'',qty:''}]).concat(au)}
 function prchkSync(){prodF.used.forEach((l,k)=>{const c=document.querySelector(`[data-prok="${k}"]`);if(!c)return;c.checked=!!l.ok;const lb=c.closest('.prchk');lb.classList.toggle('on',!!l.ok);lb.lastChild.textContent=l.ok?' ✓ checked':' check the actual qty, then tick'})}
+/* ---------- 📋 RECIPES (manager) — every one-click recipe in one place ---------- */
+const rcName=k=>{const p=pBy(k.replace(/^cv:/,''));return p?p.name:k.replace(/^cv:/,'')};
+function rcpHTML(){const S=ST.pset||{},Y=ST.ystd||{},H=ST.prod||[],mgr=me.role==='manager',un=u=>String(u||'').toLowerCase();
+  const keys=Object.keys(S).filter(k=>(S[k].pack||[]).length||S[k].std).sort((a,b)=>rcName(a).localeCompare(rcName(b)));
+  const last=k=>{const c=k.replace(/^cv:/,''),cv=/^cv:/.test(k),b=H.find(b=>(cv?b.kind==='conv':b.kind!=='conv')&&b.made.some(l=>l.code===c));return b?stamp(b.at)+' · '+esc(b.no):'—'};
+  const yl=k=>{const s=S[k]||{},y=Y[k]||{};return s.std?s.std+'% <small class="unit">(set)</small>':y.std?y.std+'% <small class="unit">(learned · '+y.n+' batches)</small>':'<span class="unit">learning</span>'};
+  const items=k=>{const p=pBy(k.replace(/^cv:/,''));return (S[k].pack||[]).map(x=>{const q=pBy(x.code);return `<div class="rc-it"><span>${esc(q?q.name:x.code)}</span><span class="unit">${+x.per>0?qf(x.per)+' '+esc(un(q&&q.unit))+' per '+esc(un(p&&p.unit)):'qty typed at production'}</span></div>`}).join('')||'<span class="unit">no items</span>'};
+  const have=new Set(keys.filter(k=>!/^cv:/.test(k))),opts=(ST.products||[]).filter(p=>p.on!==false&&!have.has(p.code)).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="shead"><div><h2>Recipes</h2><div class="unit">One-click recipes used in Production. Items with no qty are typed at each production. ${keys.length} recipe${keys.length===1?'':'s'}.</div></div></div>
+    ${mgr?`<div class="panel rc-new"><b>New recipe</b><select class="edit-in" id="rc-np"><option value="">— choose the finished product —</option>${opts.map(p=>`<option value="${esc(p.code)}">${esc(p.name)} (${esc(p.unit)})</option>`).join('')}</select><button class="btn sm rc-go" data-rcnew>Create recipe</button></div>`:''}
+    ${keys.length?`<div class="sc"><table class="stbl rc-t"><thead><tr><th>Finished product</th><th>Ingredients &amp; packaging</th><th class="r">Usual batch</th><th>Standard yield</th><th>Last made</th>${mgr?'<th></th>':''}</tr></thead><tbody>${keys.map(k=>{const p=pBy(k.replace(/^cv:/,''));return `<tr>
+      <td><b>${esc(rcName(k))}</b>${/^cv:/.test(k)?' <span class="rc-cv">conversion</span>':''}<br><small class="unit">${esc(p?p.unit:'')}${p&&mgr&&p.cost?' · cost now '+peso(p.cost):''}</small></td><td>${items(k)}</td>
+      <td class="r">${S[k].batch?qf(S[k].batch)+' '+esc(un(p&&p.unit)):'—'}</td><td>${yl(k)}</td><td>${last(k)}</td>
+      ${mgr?`<td><div class="rc-b"><button class="btn sm" data-rcedit="${esc(k)}">Edit</button><button class="btn sm" data-rccopy="${esc(k)}">Copy</button><button class="btn sm rc-del" data-rcdel="${esc(k)}">Delete</button></div></td>`:''}</tr>`}).join('')}</tbody></table></div>`
+      :'<div class="empty">No recipes yet. Choose a finished product above, or tap ⚙ Recipe &amp; yield in Production.</div>'}`}
+async function rcpClick(e){const b=e.target.closest&&e.target.closest('button');if(!b)return false;const d=b.dataset;
+  if('rcnew' in d){const c=$('#rc-np').value;if(!c){alert('Choose the finished product first');return true}prodSetDialog(c);return true}
+  if(d.rcedit){prodSetDialog(d.rcedit);return true}
+  if(d.rcdel){const k=d.rcdel;if(!confirm('Delete the recipe of '+rcName(k)+'?\n\nIts one-click button disappears from Production. Past batches are not changed.'))return true;
+    try{ST=await api('api_prodSet',session.token,k,{pack:[],std:'',batch:''});stCache();drawStock();toast('Recipe deleted — '+rcName(k))}catch(er){alert(errMsg(er))}return true}
+  if(d.rccopy){const k=d.rccopy,cv=/^cv:/.test(k),S=ST.pset||{},src=S[k],box=stBox(),L=(ST.products||[]).filter(p=>p.on!==false&&p.code!==k.replace(/^cv:/,'')).sort((a,b)=>a.name.localeCompare(b.name));
+    $('#stb').innerHTML=`<h2>Copy recipe — ${esc(rcName(k))}</h2><p class="unit">The same items${src.batch?' and usual batch':''} go to another product. Change them there after copying.</p>
+      <label>Copy to<select class="edit-in" id="rc-to"><option value="">— choose the product —</option>${L.map(p=>`<option value="${esc(p.code)}">${esc(p.name)} (${esc(p.unit)})${S[(cv?'cv:':'')+p.code]?' · has a recipe':''}</option>`).join('')}</select></label>
+      <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="rc-cp">Copy</button></div>`;box.classList.add('on');
+    $('#rc-cp').onclick=async()=>{const t=$('#rc-to').value;if(!t){alert('Choose the product to copy to');return}const tk=(cv?'cv:':'')+t;if(S[tk]&&!confirm(rcName(tk)+' already has a recipe. Replace it?'))return;
+      try{ST=await api('api_prodSet',session.token,tk,{pack:(src.pack||[]).map(x=>({code:x.code,per:x.per||0})),std:'',batch:src.batch||''});stCache();box.classList.remove('on');drawStock();toast('Recipe copied to '+rcName(tk))}catch(er){alert(errMsg(er))}};return true}
+  return false}
+/* batches saved before "Paid from" existed → set it now (manager) */
+const prPayLbl=pf=>pf==='drawer'?'cash drawer':pf==='owner'?"owner's own money":pf==='later'?'not paid yet / separately':/^acc:/.test(pf||'')?(((ST.accounts||[]).find(a=>'acc:'+a.id===pf)||{}).name||'money account'):'';
+function prPayDialog(no){const b=(ST.prod||[]).find(x=>x.no===no);if(!b)return;const box=stBox();
+  $('#stb').innerHTML=`<h2>Paid from — ${esc(b.no)}</h2><p class="unit">Saved ${stamp(b.at)} by ${esc(b.by)}, before "Paid from" existed. Other costs <b>${peso(b.extra)}</b>${b.extraBy?' ('+Object.entries(b.extraBy).map(([k,v])=>({labor:'manpower',gas:'gas',power:'electricity',other:'others'}[k])+' '+peso(v)).join(', ')+')':''}.</p>
+    <label>Paid from<select class="edit-in" id="pp-pf">${prPayOpts().map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>
+    <div class="unit" style="margin-top:8px">Cash drawer = a cash out is made now in the open drawer (Z reading) · money account = taken from it on the batch date · owner = your own money put into the business.<br><b>Already recorded the payment somewhere?</b> Choose "Not paid yet / paid separately" so it is not counted twice.</div>
+    <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="pp-ok">Save</button></div>`;box.classList.add('on');
+  $('#pp-ok').onclick=async()=>{const pf=$('#pp-pf').value;if(!pf){alert('Choose where the money was paid from');return}
+    try{ST=await api('api_prodPay',session.token,b.no,pf);stCache();box.classList.remove('on');drawStock();toast(b.no+' — paid from '+prPayLbl(pf))}catch(er){alert(errMsg(er))}}}
+function prPayOpts(){const m=me.role==='manager',o=[['','— choose —'],['drawer','Cash drawer (POS)']];if(m)(ST.accounts||[]).filter(a=>a.link!=='pos-cash').forEach(a=>o.push(['acc:'+a.id,'Money account: '+a.name]));if(m)o.push(['owner',"Owner's own money"]);o.push(['later','Not paid yet / paid separately']);return o}
+const prGp=(u,p)=>p&&+p.retail>0&&u!=null?Math.round((p.retail-u)/p.retail*1000)/10:null;
 function prodRefresh(){prodAuto();if(me.role==='manager'){let t=0;prodF.used.forEach((l,k)=>{const p=pBy(l.code),a=p&&+l.qty>0?r2(+l.qty*(p.cost||0)):0;t+=a;const e=document.getElementById('prua'+k);if(e)e.textContent=a?peso(a):''});const T=document.getElementById('prutot');if(T)T.textContent=peso(r2(t))}prodF.used.forEach((l,k)=>{if(!l.auto)return;const e=document.querySelector(`[data-prq="used:${k}"]`);if(e&&e!==document.activeElement)e.value=l.qty});prchkSync();
-  const C=prodCostJS(),mgr=me.role==='manager';C.unit.forEach((u,k)=>{const e=document.getElementById('prcu'+k);if(e)e.textContent=u!=null?peso(u):'—'});
+  const C=prodCostJS(),mgr=me.role==='manager',mn=ST.minGp!=null?+ST.minGp:20;C.unit.forEach((u,k)=>{const e=document.getElementById('prcu'+k);if(!e)return;const p=pBy((prodF.made[k]||{}).code),g=mgr&&prodF.kind!=='conv'?prGp(u,p):null;e.innerHTML=(u!=null?peso(u):'—')+(g!=null?`<br><small class="${g<mn?'prm-bad':'unit'}">sells ${peso(p.retail)} · margin ${g}%</small>`:'')});
   prodF.made.forEach((l,k)=>{const e=document.getElementById('prpg'+k),p=pBy(l.code);if(e&&p)e.innerHTML=prPackTxt(l,p)});const s=document.getElementById('prsum');if(s)s.innerHTML=prodSum(C,mgr)}
 function prodSetDialog(code){const cvk=/^cv:/.test(code),p=pBy(code.replace(/^cv:/,'')),S=(ST.pset||{})[code]||{pack:[],std:null},ys=(ST.ystd||{})[code]||{n:0},box=stBox();let L=(S.pack||[]).map(x=>({code:x.code,per:x.per}));if(!L.length)L=[{code:'',per:''}];
   const draw=()=>{$('#stb').innerHTML=`<h2>⚙ Recipe — ${esc(p.name)}${cvk?' <small>(conversion)</small>':''}</h2>
@@ -5608,12 +5648,15 @@ function prodHTML(){
       return ks.length?`<div class="panel rcp"><b>📋 One-click recipe</b> <span class="unit">tap a product → its standard ${cv?'"from" items':'ingredients'} fill in; change the qty made and they follow</span><div class="rcp-chips">${ks.map(k=>`<button type="button" class="rcp-b${prodF.made.some(m=>m.code===k.replace(/^cv:/,''))?' on':''}" data-prrec="${esc(k)}">${esc(pBy(k.replace(/^cv:/,'')).name)}${S[k].batch?` <small>${qf(S[k].batch)} ${esc(String(pBy(k.replace(/^cv:/,'')).unit).toLowerCase())}</small>`:''}</button>`).join('')}</div></div>`
         :(mgr?`<div class="unit" style="margin:4px 0 10px">💡 Save a recipe once: add the product under ${cv?'"To"':'"Finished made"'} and tap <b>⚙ Recipe & yield</b>. Next time it is one click.</div>`:'')})()}
     <div class="panel">${tab('used',cv?'⬅ From':'🥩 Raw used','taken out of stock')}<div style="height:14px"></div>${tab('made',cv?'➡ To':'📦 Finished made','added to stock')}
-      ${cv?'':`<div class="prxb"><div class="prxh"><b>Other costs ₱</b> <small>(not the items listed above — goes into the cost of what is made, then COGS when sold)</small></div><div class="prxg">${[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].map(([k,t])=>`<label>${t}<input class="edit-in" type="number" step="0.01" min="0" inputmode="decimal" data-prx="${k}" data-k="prx${k}" value="${esc(prodF.xb[k]||'')}" placeholder="0.00"></label>`).join('')}</div><div class="unit">Total other costs: <b id="pr-xtot">${peso(+prodF.extra||0)}</b></div></div>`}<div class="fgrid">
+      ${cv?'':`<div class="prxb"><div class="prxh"><b>Other costs ₱</b> <small>(not the items listed above — goes into the cost of what is made, then COGS when sold)</small></div><div class="prxg">${[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].map(([k,t])=>`<label>${t}<input class="edit-in" type="number" step="0.01" min="0" inputmode="decimal" data-prx="${k}" data-k="prx${k}" value="${esc(prodF.xb[k]||'')}" placeholder="0.00"></label>`).join('')}</div><div class="prpfrow"><div class="unit">Total other costs: <b id="pr-xtot">${peso(+prodF.extra||0)}</b></div>
+      <label class="prpf">Paid from <select class="edit-in" data-prpf>${prPayOpts().map(([v,t])=>`<option value="${esc(v)}"${(prodF.payFrom||'')===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
+      <div class="unit prpfh">Drawer = a cash out in the Z reading · money account = taken from it · owner = your own money put into the business. Never counted as an expense — it is in the cost of what is made.</div>
+      ${me.role==='manager'?`<div class="unit prmg">Warn me when a product's margin falls below <input class="edit-in" type="number" min="0" max="90" step="1" data-prmin value="${ST.minGp!=null?ST.minGp:20}">%</div>`:''}</div>`}<div class="fgrid">
         <label class="${cv?'full':''}">Note (optional)<input class="edit-in" id="pr-note" data-k="prn" value="${esc(prodF.note)}" placeholder="${cv?'e.g. 10 kg whole chicken cut up':'e.g. Labor: Ana, Joy, Mel · 2 kg trimmings'}"></label></div>
       <div id="prsum">${prodSum(C,mgr)}</div>
       <div class="row-end"><button class="btn" data-prclear>Clear</button><button class="go" data-prsave>✓ Save ${cv?'conversion':'batch'}</button></div></div>
     <div class="panel"><h3>Recent</h3>${(ST.prod||[]).map(b=>`<div class="pocard"><div class="poh"><b>${b.kind==='conv'?'🔁':'🏭'} ${esc(b.no)}</b><span style="flex:1"></span><span class="unit">${stamp(b.at)} · ${esc(b.by)}</span></div>
-      <div class="unit">${b.kind==='conv'?'⬅':'🥩'} ${b.used.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)).join(', ')||'—'}<br>${b.kind==='conv'?'➡':'📦'} <b>${b.made.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)+(mgr&&l.costU?' @ '+peso(l.costU):'')).join(', ')}</b>${b.yieldPct!=null?` · yield <b>${b.yieldPct}%</b>${b.std?' (std '+b.std+'%)':''}`:b.lossPct!=null&&b.outKg?' · loss '+b.lossPct+'%':''}${b.abPct?` <span class="ychip bad">⚠ ${b.abPct}% below standard${mgr&&(b.abVal||b.waste)?' · ≈ '+peso(b.abVal||b.waste)+' extra loss':''}</span>`:''}${b.made.filter(l=>l.perG).map(l=>` · ${esc(l.name)} avg <b>${l.perG} g</b>${l.stdG?' ('+(l.wtPct>0?'+':'')+l.wtPct+'%)':''}`).join('')}${mgr&&+b.extra>0?'<br>💵 Other costs '+peso(b.extra)+(b.extraBy?': '+[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].filter(([k])=>+b.extraBy[k]>0).map(([k,t])=>t.toLowerCase()+' '+peso(b.extraBy[k])).join(' · '):'')+(b.extraBy&&+b.extraBy.labor>0&&b.made.length===1&&+b.made[0].qty>0?' · manpower '+peso(Math.round(b.extraBy.labor/b.made[0].qty*100)/100)+' per '+esc(String(b.made[0].unit).toLowerCase()):''):''}${b.note?'<br>📝 '+esc(b.note):''}</div></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div>`}
+      <div class="unit">${b.kind==='conv'?'⬅':'🥩'} ${b.used.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)).join(', ')||'—'}<br>${b.kind==='conv'?'➡':'📦'} <b>${b.made.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)+(mgr&&l.costU?' @ '+peso(l.costU):'')).join(', ')}</b>${b.yieldPct!=null?` · yield <b>${b.yieldPct}%</b>${b.std?' (std '+b.std+'%)':''}`:b.lossPct!=null&&b.outKg?' · loss '+b.lossPct+'%':''}${b.abPct?` <span class="ychip bad">⚠ ${b.abPct}% below standard${mgr&&(b.abVal||b.waste)?' · ≈ '+peso(b.abVal||b.waste)+' extra loss':''}</span>`:''}${b.made.filter(l=>l.perG).map(l=>` · ${esc(l.name)} avg <b>${l.perG} g</b>${l.stdG?' ('+(l.wtPct>0?'+':'')+l.wtPct+'%)':''}`).join('')}${mgr&&+b.extra>0?'<br>💵 Other costs '+peso(b.extra)+(b.extraBy?': '+[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].filter(([k])=>+b.extraBy[k]>0).map(([k,t])=>t.toLowerCase()+' '+peso(b.extraBy[k])).join(' · '):'')+(b.extraBy&&+b.extraBy.labor>0&&b.made.length===1&&+b.made[0].qty>0?' · manpower '+peso(Math.round(b.extraBy.labor/b.made[0].qty*100)/100)+' per '+esc(String(b.made[0].unit).toLowerCase()):'')+(b.kind!=='conv'?(b.payFrom?' · paid from '+esc(prPayLbl(b.payFrom)):` · <span class="prm-bad">paid from not set</span> <button class="btn sm" data-prpay="${esc(b.no)}">Set paid from</button>`):''):''}${b.note?'<br>📝 '+esc(b.note):''}</div></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div>`}
 
 /* ---------- POS (cashier) — works offline, sends when online ---------- */
 const priceOf=p=>posPrice==='wholesale'?(p.wholesale||p.retail):p.retail;
@@ -6217,7 +6260,7 @@ window.addEventListener('online',()=>{if(session)posFlush()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});   // the app opens even with no signal
 
 /* ---------- clicks & typing on these screens ---------- */
-async function stockClick(e){if(!STOCKV.includes(view))return;
+async function stockClick(e){if(!STOCKV.includes(view))return;if(view==='rcp'&&await rcpClick(e))return;if(view==='prod'){const pb=e.target.closest&&e.target.closest('[data-prpay]');if(pb){prPayDialog(pb.dataset.prpay);return}}
   {const ck=e.target.closest&&e.target.closest('input[data-arsel],input[data-arall],input[data-apsel]');if(ck){const d=ck.dataset;
     if(d.arsel!==undefined)ck.checked?ARSEL.add(d.arsel):ARSEL.delete(d.arsel);
     else if(d.arall!==undefined)(OW.ar||[]).filter(a=>a.customer===d.arall&&a.balance>0).forEach(a=>ck.checked?ARSEL.add(a.no):ARSEL.delete(a.no));
@@ -6449,12 +6492,15 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
   if(d.prkind){prodF=prodF||{};const keep=prodF;prodF={kind:d.prkind,used:keep.used||[{code:'',qty:''}],made:keep.made||[{code:'',qty:''}],note:keep.note||'',extra:'',xb:{}};drawStock();return}
   if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!l.ok)){const n=prodF.used.filter(l=>l.auto&&l.code&&!l.ok).map(l=>'• '+(pBy(l.code)||{}).name).join('\n');
     alert('Checklist not done — tick ✓ each recommended item after checking the actual qty used (change the qty if different, or ✕ remove it):\n\n'+n);const b=document.querySelector('.prchk:not(.on)');if(b)b.scrollIntoView({block:'center'});return}
+  if('prsave' in d&&prodF.kind!=='conv'&&+prodF.extra>0&&!prodF.payFrom){alert('Other costs ₱'+prodF.extra+': choose where the money was paid from (Paid from).');return}
   if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!(+l.qty>0))){alert('Type the qty used for (or ✕ remove it if not used):\n\n'+prodF.used.filter(l=>l.auto&&l.code&&!(+l.qty>0)).map(l=>'• '+(pBy(l.code)||{}).name).join('\n'));return}
   if('prsave' in d){prodF.note=$('#pr-note').value;const ok=l=>l.code&&+l.qty>0,used=prodF.used.filter(ok),made=prodF.made.filter(ok);
     if(!made.length)return alert('Add the finished product made and its qty.');
     const over=used.filter(l=>{const p=pBy(l.code);return p&&+l.qty>p.avail});
     if(over.length&&!confirm('Stock in the system is lower than what you used for: '+over.map(l=>pBy(l.code).name).join(', ')+'. Save anyway?'))return;
-    await busy(async()=>{const bt=await api('api_production',session.token,{kind:prodF.kind,used,made,note:prodF.note,extra:prodF.extra,extraBy:prodF.xb});prodF=null;toast((bt.kind==='conv'?'🔁 Conversion ':'🏭 Batch ')+bt.no+' saved — stock & cost updated');stAfter()});return}
+    await busy(async()=>{const bt=await api('api_production',session.token,{kind:prodF.kind,used,made,note:prodF.note,extra:prodF.extra,extraBy:prodF.xb,payFrom:prodF.payFrom||''});prodF=null;toast((bt.kind==='conv'?'🔁 Conversion ':'🏭 Batch ')+bt.no+' saved — stock & cost updated');stAfter();
+      if(me.role==='manager'&&bt.kind!=='conv'){const mn=ST.minGp!=null?+ST.minGp:20,low=(bt.made||[]).map(l=>({l,p:pBy(l.code),g:prGp(l.costU,pBy(l.code))})).filter(x=>x.g!=null&&x.g<mn);
+        if(low.length)setTimeout(()=>alert('⚠ Margin below '+mn+'%:\n\n'+low.map(x=>'• '+x.l.name+': cost '+peso(x.l.costU)+'/'+String(x.l.unit).toLowerCase()+', sells '+peso(x.p.retail)+' → margin '+x.g+'%').join('\n')+'\n\nCheck the selling price (Inventory › Stock › the product).'),300)}});return}
   // POS
   if(d.pcat!==undefined){posCat=d.pcat;drawStock();return}
   if(d.padd2){addToCart(d.padd2);return}
@@ -6501,6 +6547,8 @@ function stockInput(e){if(!STOCKV.includes(view))return;const t=e.target,d=t.dat
   if(poEdit&&({'po-rt':'rtype','po-et':'etime','po-pay':'pay','po-due':'due','po-by':'payBy','po-inv':'inv','po-d':'d'})[t.id]){poEdit[({'po-rt':'rtype','po-et':'etime','po-pay':'pay','po-due':'due','po-by':'payBy','po-inv':'inv','po-d':'d'})[t.id]]=t.value;return}
   if(poEdit&&t.id==='po-sup'){poEdit.supplier=t.value;return}if(poEdit&&t.id==='po-exp'){poEdit.expected=t.value;return}if(poEdit&&t.id==='po-note'){poEdit.note=t.value;return}
   if(prodF&&t.id==='pr-note'){prodF.note=t.value;return}
+  if(prodF&&t.dataset&&'prpf' in t.dataset){prodF.payFrom=t.value;return}
+  if(t.dataset&&'prmin' in t.dataset){ST.minGp=+t.value||0;if(prodF)prodRefresh();clearTimeout(window.__prmT);window.__prmT=setTimeout(()=>api('api_prodMinGp',session.token,+t.value||0).catch(()=>{}),900);return}
   if(prodF&&t.dataset&&t.dataset.prx){prodF.xb[t.dataset.prx]=t.value;const tot=Object.values(prodF.xb).reduce((a,v)=>a+(+v>0?+v:0),0);prodF.extra=tot?String(Math.round(tot*100)/100):'';const e=document.getElementById('pr-xtot');if(e)e.textContent=peso(tot);prodRefresh();return}
   if(t.id==='rc-why'&&rcC){rcC.lossWhy=t.value;return}
   if(t.id==='fx-why'&&rcC){rcC.why=t.value;return}
