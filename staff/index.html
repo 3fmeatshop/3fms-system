@@ -1897,6 +1897,71 @@ html body .oh-grid .oh-sm .oh-t{font-size:20px!important;font-weight:800!importa
 html body .oh-grid .oh-sm .oh-t{font-size:26px!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1.15!important;margin-bottom:10px!important}
 html body .oh-grid .oh-badge{display:none!important}
 @media(max-width:600px){html body .oh-grid .oh-sm .oh-t{font-size:23px!important}}
+/* medium screens (tablet / narrow PC window): everything full width, the side widgets side by side under the banner */
+@media(max-width:1180px){.oh2{align-items:stretch!important}.oh2>.oh2-main>*{width:auto!important;max-width:none!important;margin-right:0!important}
+ .oh2-side{align-items:start}.oh2-side>.sd-w{height:100%}}
+/* assistant banner: taller, bigger text (not a thin strip) */
+@media(min-width:761px){
+ html body .hello.bot{min-height:250px!important;padding:30px 36px 30px 380px!important;margin-top:80px!important;display:flex;align-items:center}
+ html body .hello.bot .bot-art{width:330px!important;left:26px!important}
+ html body .hello.bot h2{font-size:32px!important;margin:0 0 16px!important}
+ html body .hello.bot .bot-bub{padding:14px 20px 10px!important}
+ html body .hello.bot .bot-hd b{font-size:17px!important}html body .hello.bot .bot-hd span{font-size:14px!important}
+ html body .hello.bot .bot-bub li{font-size:17.5px!important;padding:11px 0!important}
+ html body .hello.bot .bot-bub li::before{width:28px!important;height:28px!important;font-size:14px!important}
+ html body .hello.bot .bot-tag{font-size:13px!important}
+}
+@media(min-width:761px) and (max-width:1180px){html body .hello.bot{padding-left:300px!important}html body .hello.bot .bot-art{width:260px!important;left:18px!important}html body .hello.bot h2{font-size:27px!important}html body .hello.bot .bot-bub li{font-size:16px!important}}
+/* right column: ONE PANEL (chosen) */
+.sd-ttl,.sd-sum{display:none}
+html body .oh2-side{gap:0!important;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px -12px rgba(16,24,40,.2);padding:4px 0!important;align-self:start!important;border-left:0!important;margin-left:18px}
+html body .sd-ttl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A0D17;padding:12px 16px 4px}
+html body .sd-w{box-shadow:none!important;border-top:1px solid #EEF0F3;padding:12px 16px!important}html body .sd-ttl+.sd-w{border-top:0}
+/* cards: design 10 — red card, numbers in a white box */
+html body .oh-grid>details.oh-card.oh-card.oh-card{background:linear-gradient(160deg,#A3101C 0%,#8A0D17 60%,#760A13 100%)!important}html body .oh-grid .oh-sm .oh-t{color:#fff!important}html body .oh-grid .oh-sm .oh-info>span{color:rgba(255,255,255,.75)!important}html body .oh-grid .oh-sm .oh-info b{color:#fff!important}
+html body .oh-grid .oh-sm .oh-foot{background:#fff!important;margin:16px 0 20px!important;padding:14px 16px!important;border-radius:14px!important}html body .oh-grid .oh-sm .oh-foot small{color:#6B7280!important}html body .oh-grid .oh-sm .oh-foot .oh-big{color:#1F2430!important}html body .oh-grid .oh-sm .oh-foot .oh-big small{color:#9CA3AF!important}html body .oh-grid .oh-sm .oh-foot .oh-fr b{color:#1F2430!important}html body .oh-grid .oh-sm .oh-foot .oh-bar{background:#EEF0F3!important}html body .oh-grid .oh-sm .oh-foot .oh-bar i{background:#8A0D17!important}html body .oh-grid .oh-sm .oh-foot .oh-go2{color:#8A0D17!important;box-shadow:inset 0 0 0 1px #E3C3C6!important}
+/* card icons: big faint watermark (layout 3) */
+html body .oh-grid .oh-sm>*:not(.oh-badge){position:relative;z-index:1}
+html body .oh-grid .oh-badge{display:grid!important;place-items:center!important;margin:0!important;box-shadow:none!important;transform:none!important;position:absolute!important;top:-6px!important;right:-18px!important;left:auto!important;width:150px!important;height:150px!important;background:none!important;color:rgba(255,255,255,.12)!important;z-index:0}
+html body .oh-grid .oh-badge .lic{width:140px!important;height:140px!important;stroke-width:1.4}html body .oh-grid>details.oh-card.oh-card.oh-card{overflow:hidden!important}
+/* cards: shadows */
+html body .oh-grid>details.oh-card.oh-card.oh-card{box-shadow:0 2px 4px rgba(60,6,10,.16),0 10px 18px -6px rgba(60,6,10,.32),0 26px 40px -18px rgba(60,6,10,.45)!important}
+html body .oh-grid>details.oh-card.oh-card.oh-card:hover{box-shadow:0 3px 6px rgba(60,6,10,.18),0 14px 24px -6px rgba(60,6,10,.36),0 34px 50px -18px rgba(60,6,10,.5)!important}
+html body .oh-grid .oh-foot{box-shadow:0 6px 14px -6px rgba(40,4,8,.45)!important}
+html body .oh-grid{row-gap:26px!important;column-gap:22px!important}
+/* assistant banner attached to the top bar (full-width banner) */
+@media(min-width:900px){
+ body.sidenav>div.wrap>#list{margin-top:0!important}
+ html body .oh2>.oh2-main>.hello.bot{margin:-6px 0 26px 0!important;border-radius:0 0 26px 26px!important;overflow:hidden!important;min-height:300px!important;
+   box-shadow:0 18px 30px -22px rgba(60,6,10,.55)!important;padding-top:34px!important;padding-bottom:34px!important}
+ html body .oh2>.oh2-main>.hello.bot .bot-art{bottom:-4px!important}
+}
+/* ===== COLORS: maroon & gold ===== */
+:root{--tred:#5A0B12;--tred2:#7E141C;--gold:#F5B301;--gold2:#F8C537}
+html body{--ban-bg:linear-gradient(110deg,#3A060B 0%,#5A0B12 45%,#8E1B22 100%);--ban-sub:#F3D9A0;--bub-bg:rgba(255,255,255,.08);--bub-line:rgba(245,179,1,.22);--num-bg:linear-gradient(135deg,#F8C537,#E9A800);--num-tx:#3A060B;--tag-bg:rgba(245,179,1,.16);--tag-tx:#F8D16A;--bot-glow:rgba(245,179,1,.16)}
+/* banner */
+html body .oh2>.oh2-main>.hello.bot,html body .hello.bot{background:var(--ban-bg)!important}
+html body .hello.bot .bot-hd b{color:#F8C537!important}html body .hello.bot .bot-hd span{color:#F3D9A0!important}
+html body .hello.bot .bot-bub li::before{background:linear-gradient(135deg,#F8C537,#E9A800)!important;color:#3A060B!important}
+html body .hello.bot .bot-tag,html body .hello.bot .bot-tag.kpi{background:rgba(245,179,1,.16)!important;color:#F8D16A!important}
+/* cards */
+html body .oh-grid>details.oh-card.oh-card.oh-card{background:linear-gradient(140deg,#3A060B 0%,#5A0B12 55%,#7E141C 100%)!important;box-shadow:0 2px 4px rgba(40,4,8,.2),0 10px 18px -6px rgba(40,4,8,.36),0 26px 40px -18px rgba(40,4,8,.5)!important}
+html body .oh-grid .oh-sm .oh-info>span{color:#F3D9A0!important;opacity:.9}html body .oh-grid .oh-sm .oh-info b{color:#fff!important}
+html body .oh-grid .oh-badge{color:rgba(245,179,1,.16)!important}
+html body .oh-grid .oh-foot .oh-bar i,html body .oh-grid .oh-sm .oh-foot .oh-bar i{background:linear-gradient(135deg,#F8C537,#E9A800)!important}
+html body .oh-grid .oh-foot .oh-bar,html body .oh-grid .oh-sm .oh-foot .oh-bar{background:#F1EBDD!important}
+html body .oh-grid .oh-foot .oh-big,html body .oh-grid .oh-sm .oh-foot .oh-big{color:#3A060B!important}
+html body .oh-grid .oh-foot .oh-go2,html body .oh-grid .oh-sm .oh-foot .oh-go2{background:linear-gradient(135deg,#F8C537,#E9A800)!important;color:#3A060B!important;box-shadow:none!important;font-weight:800!important}
+/* pop-up header, right panel, buttons, menu */
+.oh-pop .oh-phd{background:linear-gradient(120deg,#3A060B,#5A0B12 55%,#7E141C)!important}
+html body .sd-ic{background:linear-gradient(140deg,#3A060B 0%,#5A0B12 55%,#7E141C 100%)!important;color:#F8C537!important}
+html body .sd-ttl{color:#5A0B12!important}
+html body .sd-bar i{background:linear-gradient(135deg,#F8C537,#E9A800)!important}
+html body .ann-new{background:linear-gradient(140deg,#3A060B 0%,#5A0B12 55%,#7E141C 100%)!important}html body .ann-new::first-letter{color:#F8C537}
+html body.sidenav #seg .snav .sn-row.on>.sn-item,html body.sidenav #seg .snav .sn-row.sn-main.on>.sn-item,html body.sidenav #seg .snav .sn-row.on>.sn-item:hover{background:linear-gradient(140deg,#3A060B 0%,#5A0B12 55%,#7E141C 100%)!important;color:#fff!important;box-shadow:0 10px 20px -10px rgba(58,6,11,.7)!important}
+html body.sidenav #seg .snav .sn-row.on>.sn-item .sn-ic{color:#F8C537!important}
+html body.sidenav #seg .snav .sn-n,html body.sidenav #seg .snav .sn-row.sn-main .sn-n{background:linear-gradient(135deg,#F8C537,#E9A800)!important;color:#3A060B!important}
+html body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item{background:#FBF4E4!important;color:#5A0B12!important}
 </style>
 </head>
 <body>
@@ -1924,7 +1989,7 @@ html body .oh-grid .oh-badge{display:none!important}
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 9:40 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 10:35 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -4582,7 +4647,7 @@ const BOT_SVG=`<svg class="bot-art" viewBox="72 4 214 206" aria-hidden="true" fi
  <path d="M120 210c0-30 12-56 30-64h56c18 8 30 34 30 64" fill="#fff"/>
  <path d="M162 146l16 14 16-14" fill="#E5383B"/><circle cx="178" cy="160" r="3.4" fill="#8E1B22" stroke="none"/>
  <rect x="156" y="172" width="44" height="26" rx="8" fill="#FDECEE"/><text x="178" y="190" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="#C1121F" stroke="none">3F</text>
- <path d="M178 40V24"/><circle cx="178" cy="19" r="6.5" fill="#E5383B"/><path d="M174 16.5a3 3 0 0 1 4-1.5" stroke="#fff" stroke-width="1.6"/>
+ <path d="M178 40V24"/><circle cx="178" cy="19" r="6.5" fill="#F8C537"/><path d="M174 16.5a3 3 0 0 1 4-1.5" stroke="#fff" stroke-width="1.6"/>
  <rect x="126" y="40" width="104" height="92" rx="30" fill="#fff"/>
  <circle cx="124" cy="86" r="9" fill="#E5383B"/><circle cx="232" cy="86" r="9" fill="#E5383B"/>
  <rect x="140" y="58" width="76" height="52" rx="20" fill="#2B1A1C" stroke="#2B1A1C"/>
@@ -4642,7 +4707,7 @@ function helloHTML(c){if(!me)return'';const h=new Date().getHours(),g=h<12?'Good
 var MGD=null,MGDat=0,MGDload=false;
 function mgdLoad(){if(MGDload||!session||!me||me.role!=='manager'||Date.now()-MGDat<120000)return;MGDload=true;
   api('api_dashMgr',session.token).then(r=>{MGD=r;MGDat=Date.now();if(view==='ohome')render()}).catch(()=>{MGDat=Date.now()}).finally(()=>{MGDload=false})}
-const sdW=(ic,title,body,foot,go)=>`<section class="sd-w"${go?` data-ohgo="${go}" role="button" tabindex="0"`:''}><div class="sd-h"><span class="sd-ic">${ico(ic)}</span><h3>${title}</h3>${go?'<i class="sd-go">›</i>':''}</div>${body}${foot?`<div class="sd-f">${foot}</div>`:''}</section>`;
+const sdW=(ic,title,body,foot,go,sum)=>`<section class="sd-w"${go?` data-ohgo="${go}" role="button" tabindex="0"`:''}><div class="sd-h"><span class="sd-ic">${ico(ic)}</span><h3>${title}</h3>${sum!=null?`<b class="sd-sum">${sum}</b>`:''}${go?'<i class="sd-go">›</i>':''}</div>${body}${foot?`<div class="sd-f">${foot}</div>`:''}</section>`;
 const pesoR=v=>'₱'+Number(v||0).toLocaleString('en-PH',{maximumFractionDigits:0});
 function sdShift(){if(!MA){if(!MAload)attLoad();return sdW('clock','My shift today','<div class="sd-empty">Loading…</div>')}
   const S=attState(),t=S.t,sh=MA.shift,now=new Date(),nowM=now.getHours()*60+now.getMinutes(),m=h=>{const[H,M]=h.split(':').map(Number);return H*60+M};
@@ -4657,23 +4722,23 @@ function sdShift(){if(!MA){if(!MAload)attLoad();return sdW('clock','My shift tod
 function sdPrep(c){const L=c.prepList||[];
   const body=L.length?`<ul class="sd-list">${L.slice(0,6).map(r=>`<li><span><b>${esc(r.name)}</b><small>${r.n} order${r.n>1?'s':''}${r.d?' · '+r.d+' done':''}</small></span><em class="${r.d>=r.n?'sd-ok':''}">${fmt(r.q)} ${esc(r.u)}</em></li>`).join('')}</ul>${L.length>6?`<div class="sd-more">and ${L.length-6} more product${L.length-6>1?'s':''}</div>`:''}`
     :'<div class="sd-empty">No advance orders for tomorrow yet.</div>';
-  return sdW('scale',"Tomorrow's prep list",body,L.length?`${c.pN-c.pD} of ${c.pN} item${c.pN>1?'s':''} left · weigh by product, then fill each order`:'','prep')}
+  return sdW('scale',"Tomorrow's prep list",body,L.length?`${c.pN-c.pD} of ${c.pN} item${c.pN>1?'s':''} left · weigh by product, then fill each order`:'','prep',c.pN-c.pD)}
 function sdSales(){mgdLoad();if(!MGD)return sdW('up','Sales today','<div class="sd-empty">Loading…</div>');
   const T=MGD.today,W=MGD.lw,ch=W.sales>0?Math.round((T.sales-W.sales)/W.sales*1000)/10:null,gch=W.gp>0?Math.round((T.gp-W.gp)/W.gp*1000)/10:null;
   const arrow=v=>v==null?'':`<em class="${v>=0?'sd-up':'sd-dn'}">${v>=0?'▲':'▼'} ${Math.abs(v)}%</em>`;
   return sdW('up','Sales today',`<div class="sd-big">${pesoR(T.sales)} ${arrow(ch)}</div><div class="sd-sub">${T.n} receipt${T.n===1?'':'s'} · last ${DOW[pISO(MGD.lwDate).getDay()]} by this time ${pesoR(W.sales)}</div>
     <div class="sd-kv"><div><span>Gross profit</span><b>${pesoR(T.gp)} ${arrow(gch)}</b></div><div><span>Margin</span><b>${T.gpPct!=null?T.gpPct+'%':'—'}</b><small>${W.gpPct!=null?'last week '+W.gpPct+'%':''}</small></div></div>`,
-    `Whole day last ${DOW[pISO(MGD.lwDate).getDay()]}: ${pesoR(MGD.lwDay)}`,'srep')}
+    `Whole day last ${DOW[pISO(MGD.lwDate).getDay()]}: ${pesoR(MGD.lwDay)}`,'srep',pesoR(T.sales))}
 function sdSlow(){mgdLoad();if(!MGD)return sdW('box','Slow-moving stock','<div class="sd-empty">Loading…</div>');const L=MGD.slow||[];
   const body=L.length?`<ul class="sd-list">${L.slice(0,4).map(p=>`<li><span><b>${esc(p.name)}</b><small>${fmt(p.qty)} ${esc(p.unit)} · ${pesoR(p.value)}</small></span><em class="sd-warnx">${p.days==null?'no sale yet':p.days+' days'}</em></li>`).join('')}</ul>`:'<div class="sd-empty">Everything in stock sold in the last 7 days.</div>';
-  return sdW('box','Slow-moving stock',body,L.length?`${MGD.slowN} product${MGD.slowN>1?'s':''} · ${pesoR(MGD.slowValue)} at cost · promo it or use it in production`:'','inv')}
+  return sdW('box','Slow-moving stock',body,L.length?`${MGD.slowN} product${MGD.slowN>1?'s':''} · ${pesoR(MGD.slowValue)} at cost · promo it or use it in production`:'','inv',MGD.slowN)}
 function sdOnline(){const L=db.orders.filter(o=>o.online&&o.online.status==='pending'&&!o.closed).sort((a,b)=>(a.online.placedAt||0)-(b.online.placedAt||0));
   const ago=t=>{if(!t)return'';const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
   const body=L.length?`<div class="sd-big">${L.length} <small>waiting</small></div><ul class="sd-list">${L.slice(0,4).map(o=>`<li><span><b>${esc(o.online.no||'')} ${esc(o.customer)}</b><small>placed ${ago(o.online.placedAt)} · deliver ${day(o.delivery)}</small></span><em>${pesoR(o.online.total)}</em></li>`).join('')}</ul>`
     :'<div class="sd-empty">No online orders waiting. All confirmed.</div>';
-  return sdW('cart','Online orders to confirm',body,L.length?'Confirm or call the customer so they know it is coming':'','online')}
+  return sdW('cart','Online orders to confirm',body,L.length?'Confirm or call the customer so they know it is coming':'','online',L.length)}
 function sideHTML(c){if(!me)return'';
-  return me.role==='manager'?sdSales()+sdOnline()+sdSlow():sdShift()+sdPrep(c)}
+  return '<div class="sd-ttl">Today at a glance</div>'+(me.role==='manager'?sdSales()+sdOnline()+sdSlow():sdShift()+sdPrep(c))}
 
 let OHOPEN=new Set();
 function ohClose(){OHOPEN.clear();document.querySelectorAll('.oh-pop.on').forEach(p=>p.classList.remove('on'))}
