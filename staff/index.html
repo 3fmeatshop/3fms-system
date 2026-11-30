@@ -1421,7 +1421,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 29 · 7:00 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 9:30 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -5419,7 +5419,7 @@ function convCostJS(){const ok=l=>l.code&&+l.qty>0,kgOf=(p,q)=>/^kg$/i.test(p.un
   return {total,inKg,outKg,perKg,allKg,loss:allKg&&inKg>0&&outKg?Math.round((inKg-outKg)/inKg*1000)/10:null,unit:T.map(x=>x&&x.p?r2(allKg?(/^kg$/i.test(x.p.unit)?perKg:perKg*+x.p.kg):perU):null)}}
 // conversion recipe (key cv:CODE): recommended "from" lines follow the qty converted TO; each must be ticked ✓ after checking
 function cvAuto(){if(!convF)return;const S=ST.pset||{},want=[];
-  convF.to.forEach(m=>{const set=m.code&&S['cv:'+m.code];if(set&&set.pack)set.pack.forEach(x=>want.push({code:x.code,qty:+m.qty>0?String(r2(x.per*+m.qty)):'',auto:m.code}))});
+  convF.to.forEach(m=>{const set=m.code&&S['cv:'+m.code];if(set&&set.pack)set.pack.forEach(x=>want.push({code:x.code,qty:+x.per>0&&+m.qty>0?String(r2(x.per*+m.qty)):'',auto:m.code}))});
   convF.from=convF.from.filter(l=>!l.auto||want.some(w=>w.auto===l.auto&&w.code===l.code));
   want.forEach(w=>{const ex=convF.from.find(l=>l.auto===w.auto&&l.code===w.code);if(ex){if(ex.qty!==w.qty&&!ex.man){ex.qty=w.qty;ex.ok=false}}else convF.from.push(w)});
   const man=convF.from.filter(l=>!l.auto&&l.code),au=convF.from.filter(l=>l.auto);convF.from=(man.length||!au.length?(man.length?man:[{code:'',qty:''}]):[]).concat(au)}
@@ -5570,7 +5570,7 @@ function prodSum(C,mgr){if(!(C.yp!=null||mgr&&C.total))return '';const ys=C.ys||
   return `<div class="snote prsum2">${C.yp!=null?`⚖ in <b>${qf(C.inKg)} kg</b> → out <b>${qf(C.outKg)} kg</b> · yield <b>${C.yp}%</b>${ys.std?' · standard '+ys.std+'%':''} ${st}`:''}${mgr&&C.total?`<div>💰 Total cost <b>${peso(C.total)}</b> — all into the product</div>`:''}${C.ab?'<div>📝 Write why the yield is low in the <b>Note</b> below.</div>':''}</div>`}
 // packaging per unit (manager setting) is filled in automatically under "used"
 function prodAuto(){if(!prodF)return;const S=ST.pset||{},want=[],pre=prodF.kind==='conv'?'cv:':'';
-  prodF.made.forEach(m=>{const set=m.code&&S[pre+m.code];if(set&&set.pack)set.pack.forEach(x=>want.push({code:x.code,qty:+m.qty>0?String(r2(x.per*+m.qty)):'',auto:m.code}))});
+  prodF.made.forEach(m=>{const set=m.code&&S[pre+m.code];if(set&&set.pack)set.pack.forEach(x=>want.push({code:x.code,qty:+x.per>0&&+m.qty>0?String(r2(x.per*+m.qty)):'',auto:m.code}))});   // no qty in the recipe = item only, qty typed at production
   prodF.used=prodF.used.filter(l=>!l.auto||want.some(w=>w.auto===l.auto&&w.code===l.code));
   want.forEach(w=>{const ex=prodF.used.find(l=>l.auto===w.auto&&l.code===w.code);if(ex){if(ex.qty!==w.qty&&!ex.man){ex.qty=w.qty;ex.ok=false}}else prodF.used.push(w)});
   const man=prodF.used.filter(l=>!l.auto),au=prodF.used.filter(l=>l.auto);prodF.used=(man.length?man:[{code:'',qty:''}]).concat(au)}
@@ -5581,7 +5581,7 @@ function prodRefresh(){prodAuto();if(me.role==='manager'){let t=0;prodF.used.for
 function prodSetDialog(code){const cvk=/^cv:/.test(code),p=pBy(code.replace(/^cv:/,'')),S=(ST.pset||{})[code]||{pack:[],std:null},ys=(ST.ystd||{})[code]||{n:0},box=stBox();let L=(S.pack||[]).map(x=>({code:x.code,per:x.per}));if(!L.length)L=[{code:'',per:''}];
   const draw=()=>{$('#stb').innerHTML=`<h2>⚙ Recipe — ${esc(p.name)}${cvk?' <small>(conversion)</small>':''}</h2>
     <h3>📋 Standard ${cvk?'"from" items':'ingredients & packaging'} per 1 ${esc(String(p.unit).toLowerCase())} made <small>filled in by one click at ${cvk?'conversion':'production'}</small></h3>
-    <div class="sc"><table class="stbl"><thead><tr><th>Item (meat, spices, wrapper, tray…)</th><th style="width:110px">Qty per ${esc(String(p.unit).toLowerCase())}</th><th></th></tr></thead><tbody>${L.map((l,i)=>`<tr><td>${uSel(l.code,'','data-psc="'+i+'"')}</td><td><input class="edit-in nq" type="number" step="0.001" data-psq="${i}" value="${esc(l.per)}"></td><td><button class="del" data-psd="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="sc"><table class="stbl"><thead><tr><th>Item (meat, spices, wrapper, tray…)</th><th style="width:130px">Qty per ${esc(String(p.unit).toLowerCase())} <small>(optional)</small></th><th></th></tr></thead><tbody>${L.map((l,i)=>`<tr><td>${uSel(l.code,'','data-psc="'+i+'"')}</td><td><input class="edit-in nq" type="number" step="0.001" data-psq="${i}" value="${+l.per>0?esc(l.per):''}" placeholder="type later"></td><td><button class="del" data-psd="${i}">✕</button></td></tr>`).join('')}</tbody></table></div>
     <button class="btn sm" id="ps-add">+ Add item</button>
     <h3 style="margin-top:14px">⚖ Standard yield</h3><div class="unit">Blank = the app learns it (average of the last 10 batches, from 5 batches on). Now: <b>${ys.std?ys.std+'% ('+(ys.src==='set'?'set':'learned from '+ys.n+' batches')+')':'learning · '+(ys.n||0)+' of 5 batches'}</b>. More than ${YTOL}% under it = flagged on the batch (remark only — the cost stays in the product).</div>
     <label>Fixed standard yield % <small>(optional)</small><input class="edit-in nq" type="number" step="0.1" id="ps-std" value="${S.std||''}" placeholder="learn"></label>
@@ -5589,7 +5589,7 @@ function prodSetDialog(code){const cvk=/^cv:/.test(code),p=pBy(code.replace(/^cv
     <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="ps-ok">Save</button></div>`;
     const B=$('#stb');B.querySelectorAll('[data-psc]').forEach(e=>e.onchange=()=>{L[+e.dataset.psc].code=e.value});B.querySelectorAll('[data-psq]').forEach(e=>e.oninput=()=>{L[+e.dataset.psq].per=e.value});
     B.querySelectorAll('[data-psd]').forEach(e=>e.onclick=()=>{L.splice(+e.dataset.psd,1);if(!L.length)L.push({code:'',per:''});draw()});$('#ps-add').onclick=()=>{L.push({code:'',per:''});draw()};
-    $('#ps-ok').onclick=async()=>{try{ST=await api('api_prodSet',session.token,code,{pack:L.filter(l=>l.code&&+l.per>0),std:$('#ps-std').value,batch:$('#ps-bt').value});stCache();box.classList.remove('on');if(cvk&&convF){cvAuto();convDialog()}else{if(prodF)prodRefresh();drawStock()}toast('Recipe saved')}catch(e){alert(errMsg(e))}}};
+    $('#ps-ok').onclick=async()=>{try{ST=await api('api_prodSet',session.token,code,{pack:L.filter(l=>l.code).map(l=>({code:l.code,per:+l.per>0?+l.per:0})),std:$('#ps-std').value,batch:$('#ps-bt').value});stCache();box.classList.remove('on');if(cvk&&convF){cvAuto();convDialog()}else{if(prodF)prodRefresh();drawStock()}toast('Recipe saved')}catch(e){alert(errMsg(e))}}};
   draw();box.classList.add('on')}
 // 🎯 daily target = max stock − stock (fixed for the day) · the manager can change today's target
 function ptgtHTML(){const T=ST.ptgt;if(!T||!T.rows||!T.rows.length)return '';const mgr=me.role==='manager';
@@ -6448,6 +6448,7 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
   if(d.prkind){prodF=prodF||{};const keep=prodF;prodF={kind:d.prkind,used:keep.used||[{code:'',qty:''}],made:keep.made||[{code:'',qty:''}],note:keep.note||'',extra:''};drawStock();return}
   if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!l.ok)){const n=prodF.used.filter(l=>l.auto&&l.code&&!l.ok).map(l=>'• '+(pBy(l.code)||{}).name).join('\n');
     alert('Checklist not done — tick ✓ each recommended item after checking the actual qty used (change the qty if different, or ✕ remove it):\n\n'+n);const b=document.querySelector('.prchk:not(.on)');if(b)b.scrollIntoView({block:'center'});return}
+  if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!(+l.qty>0))){alert('Type the qty used for (or ✕ remove it if not used):\n\n'+prodF.used.filter(l=>l.auto&&l.code&&!(+l.qty>0)).map(l=>'• '+(pBy(l.code)||{}).name).join('\n'));return}
   if('prsave' in d){prodF.note=$('#pr-note').value;const ok=l=>l.code&&+l.qty>0,used=prodF.used.filter(ok),made=prodF.made.filter(ok);
     if(!made.length)return alert('Add the finished product made and its qty.');
     const over=used.filter(l=>{const p=pBy(l.code);return p&&+l.qty>p.avail});
