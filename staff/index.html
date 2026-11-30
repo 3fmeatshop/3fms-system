@@ -1398,6 +1398,184 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
 .prxb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.prxh{margin-bottom:6px}.prxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}.prxg label{display:grid;gap:3px;font-size:13px}@media(max-width:760px){.prxg{grid-template-columns:1fr 1fr}}
 .prpfrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.prpf{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}.prpf select{min-width:220px}.prpfh{font-size:12px;margin-top:4px}.prmg{margin-top:6px}.prmg input{width:70px;display:inline-block}.prm-bad{color:#B91C1C;font-weight:800}
 .rc-new{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;margin:10px 0}.rc-new select{flex:1;min-width:220px}.rc-new .btn.rc-go{background:#8E1B22;color:#fff;border-color:#8E1B22;font-weight:700}.rc-t td{vertical-align:top}.rc-it{display:flex;justify-content:space-between;gap:12px;padding:2px 0;border-bottom:1px dashed var(--line)}.rc-it:last-child{border-bottom:0}.rc-b{display:flex;gap:6px;flex-wrap:wrap}.rc-del{color:#B91C1C}.rc-cv{font-size:11px;font-weight:800;color:#1D4ED8;background:#DBEAFE;border-radius:999px;padding:1px 7px}
+.oh-card.oh-card[data-ohk="recv"]{background:linear-gradient(135deg,#0B4F5C 0%,#168AA0 100%)!important;box-shadow:0 12px 26px -12px rgba(11,79,92,.65),0 2px 6px rgba(0,0,0,.08)!important}
+.oh-card.oh-card[data-ohk="make"]{background:linear-gradient(135deg,#1F3A68 0%,#3567B5 100%)!important;box-shadow:0 12px 26px -12px rgba(31,58,104,.65),0 2px 6px rgba(0,0,0,.08)!important}
+.oh-card.oh-card[data-ohk="stock"]{background:linear-gradient(135deg,#5A1240 0%,#A3246E 100%)!important;box-shadow:0 12px 26px -12px rgba(90,18,64,.65),0 2px 6px rgba(0,0,0,.08)!important}
+.oh-now button.oh-go{margin-left:auto;align-self:center;background:#fff!important;color:#2B1A18!important;border:0!important;border-radius:999px!important;padding:7px 18px!important;font-weight:800!important;font-size:14px!important;cursor:pointer;opacity:1!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.oh-now .oh-then{flex-basis:100%;font-size:14px;opacity:.92}
+.oh-avi{background:#F3EDEC!important;color:#2B1A18!important;font-size:16px}
+
+/* Today cards: all the same size, text centred; the list opens as a pop-up */
+.oh-grid{align-items:stretch!important;grid-auto-rows:1fr}
+.oh-grid>details.oh-card{height:100%}
+.oh-grid>details.oh-card>summary{height:100%;align-items:center!important;justify-content:center;text-align:center;min-height:250px}
+.oh-grid .oh-hd{justify-content:center;flex-direction:column;gap:8px!important}
+.oh-grid .oh-card .oh-ic{width:48px;height:48px;font-size:25px}
+.oh-grid .oh-card .oh-t{font-size:20px!important;font-weight:800}
+.oh-grid .oh-card .oh-big{font-size:64px!important}
+.oh-grid .oh-card .oh-big small{font-size:28px!important}
+.oh-grid .oh-card .oh-sub{font-size:16px!important;font-weight:600;line-height:1.4;max-width:34ch;color:#fff!important}
+.oh-grid .oh-card .oh-bar{max-width:320px}
+.oh-grid .oh-card .oh-more{align-self:center!important;font-size:14px!important;padding:7px 18px!important}
+.oh-grid .oh-nolist>summary{cursor:default}
+.oh-pop{position:fixed;inset:0;z-index:65;background:rgba(24,12,12,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.oh-pop.on{display:flex}
+body:has(.oh-pop.on){overflow:hidden}
+.oh-pop .oh-pbox{width:min(620px,100%);max-height:88vh;display:flex!important;flex-direction:column;align-items:stretch!important;cursor:default!important;transform:none!important;padding:0!important}
+.oh-phd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;color:#fff}
+.oh-pt{flex:1;display:flex;flex-direction:column;min-width:0}.oh-pt b{font-size:20px;font-weight:800}.oh-pt span{font-size:15px;opacity:.9}.oh-pt span small{font-size:inherit}
+.oh-x{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#2B1A18;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.oh-x:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+.oh-pop .oh-list{max-height:none!important;flex:1;min-height:0;overflow:auto;margin:0 10px 10px!important}
+@media(max-width:600px){.oh-grid>details.oh-card>summary{min-height:210px}.oh-grid .oh-card .oh-big{font-size:52px!important}.oh-pop{padding:8px;align-items:flex-end}.oh-pop .oh-pbox{max-height:92vh}}
+
+/* rectangular cards, no icons */
+.oh-grid>details.oh-card>summary{min-height:0!important;padding:18px 20px 16px!important;gap:4px!important}
+.oh-grid .oh-card .oh-t{font-size:19px!important}
+.oh-grid .oh-card .oh-big{font-size:52px!important;letter-spacing:-1px}
+.oh-grid .oh-card .oh-big small{font-size:24px!important}
+.oh-grid .oh-card .oh-sub{font-size:15px!important;max-width:40ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oh-grid .oh-card .oh-bar{margin-top:8px!important;height:7px!important}
+.oh-grid .oh-card .oh-more{margin-top:8px!important;padding:6px 16px!important}
+.oh-grid .oh-hd{margin-bottom:0!important}
+.oh-pop .oh-li .oh-nm{padding-left:4px}
+@media(max-width:600px){.oh-grid .oh-card .oh-big{font-size:44px!important}.oh-grid>details.oh-card>summary{padding:16px 16px 14px!important}}
+
+/* announcements */
+.ann{background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:0 8px 22px -12px rgba(60,20,20,.35),0 1px 3px rgba(0,0,0,.06);border:1px solid #F0E4E2}
+.ann-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ann-hd h2{margin:0;font-size:19px;font-weight:800;color:#2B1A18;flex:1}
+.ann-new{border:0;background:#9B2C22;color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer}
+.ann-i{position:relative;border-left:5px solid #E0A526;background:#FFFBF0;border-radius:12px;padding:12px 14px;margin-top:8px}
+.ann-i.ann-urgent{border-left-color:#C8102E;background:#FFF1F1}
+.ann-i.ann-unread{box-shadow:0 0 0 2px #E0A526 inset}.ann-i.ann-urgent.ann-unread{box-shadow:0 0 0 2px #C8102E inset}
+.ann-tag{display:inline-block;background:#C8102E;color:#fff;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.ann-txt{font-size:18px;line-height:1.45;font-weight:600;color:#241614;white-space:normal;overflow-wrap:anywhere}
+.ann-ft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ann-meta{flex:1;min-width:160px;font-size:13px;color:#7A6461}
+.ann-act{display:flex;gap:6px;flex-wrap:wrap}
+.ann-act button{border:1px solid #E3D3D0;background:#fff;color:#2B1A18;font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer}
+.ann-act .ann-got{background:#1F7A4D;border-color:#1F7A4D;color:#fff;font-size:15px;padding:8px 20px}
+.ann-act .ann-read{background:#F3EDEC}
+.ann-ok{font-size:13px;font-weight:800;color:#1F7A4D}
+.ann-empty{font-size:15px;color:#7A6461;padding:6px 2px}
+.ann-old{margin-top:10px}.ann-old>summary{cursor:pointer;font-size:14px;font-weight:700;color:#7A6461}.ann-old .ann-i{opacity:.7}
+.ann-bar{margin:10px 0}
+#ann.ann{margin-bottom:2px}
+.ann-who{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #F0E4E2;font-size:15px}.ann-who span{color:#7A6461;font-size:13px}
+.ann button:focus-visible{outline:3px solid #F5C518;outline-offset:2px}
+
+/* ======================= RED & WHITE THEME (Nov 30) =======================
+   White top bar and menu, light gray page, white cards with soft shadows, round red icon badges. */
+:root{--bg:#F4F5F7;--line:#E9E9EE;--muted:#6B7280;--red:#C1121F;--rose:#C1121F;--tink:#1F2430;--tred:#C1121F;--tred2:#E5383B;--tsh:0 10px 30px -12px rgba(16,24,40,.14),0 2px 6px rgba(16,24,40,.04)}
+html body{background:var(--bg)}
+.lic{width:22px;height:22px;display:block}
+/* top bar */
+html body header{background:#fff!important;color:var(--tink)!important;border-bottom:1px solid #ECECF0!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important}
+header h1 .tt{color:var(--tink);border-left-color:#ECECF0!important}header h1 .tt small{color:var(--tred)!important}
+header h1 .b3{border-color:#F1D4D6!important}
+header .hsrch{background:#F4F5F7!important;border:1px solid #ECECF0!important;border-radius:14px!important;box-shadow:none!important;color:#6B7280}
+header .hsrch input{background:transparent!important;color:var(--tink)!important}header .hsrch .hsi{color:#6B7280!important}
+header #me{background:#fff!important;border:1px solid #ECECF0!important;color:var(--tink)!important}
+header #me .hav{background:linear-gradient(135deg,var(--tred2),var(--tred))!important;color:#fff!important;box-shadow:none!important}
+header #me .hmt small{color:#6B7280;opacity:1}header #me .hcar{fill:#6B7280!important}
+header .me.apb{background:#F4F5F7!important;box-shadow:none!important}header .me.apb .hico{fill:#4B5563!important}
+header .clock,header .clock b{color:var(--tink)!important}header .clock small{color:#6B7280!important}
+header .sync{background:#ECFDF3!important;color:#067647!important;border:0!important}
+/* menu */
+@media(min-width:900px){
+ body.sidenav header .wrap{max-width:none!important}
+ body.sidenav>div.wrap{max-width:none!important;padding-left:0!important;padding-right:24px!important;column-gap:28px!important;grid-template-columns:250px minmax(0,1fr)!important}
+ body.sidenav.sncol>div.wrap{grid-template-columns:78px minmax(0,1fr)!important}
+ body.sidenav>div.wrap>.bar{top:var(--hh,70px)!important;margin:0!important;height:calc(100vh - var(--hh,70px));max-height:none!important;border:0!important;border-radius:0!important;background:#fff!important;padding:18px 14px!important;box-shadow:1px 0 0 #ECECF0}
+ body.sidenav>div.wrap>#list{margin-top:22px!important}
+}
+html body.sidenav #seg .snav .sn-top{border-bottom:0!important;margin-bottom:8px!important}
+html body.sidenav #seg .snav .sn-burger{border:0!important;background:#F4F5F7!important;border-radius:12px!important;color:#4B5563!important}
+html body.sidenav #seg .snav .sn-title{color:#9CA3AF!important;letter-spacing:.04em}
+html body.sidenav #seg .snav .sn-row,html body.sidenav #seg .snav .sn-row.sn-main,html body.sidenav #seg .snav .sn-sub>.sn-row{background:transparent!important;box-shadow:none!important;opacity:1!important;margin:2px 0!important;border:0!important;padding:0!important;border-radius:14px!important;filter:none!important}
+html body.sidenav #seg .snav .sn-item,html body.sidenav #seg .snav .sn-row.sn-main>.sn-item,html body.sidenav #seg .snav .sn-main.g-pos>.sn-item,html body.sidenav #seg .snav .sn-main.g-fin>.sn-item{background:transparent!important;color:#4B5563!important;border-left:0!important;border-radius:14px!important;padding:11px 14px!important;gap:14px!important;box-shadow:none!important}
+html body.sidenav #seg .snav .sn-item .sn-lbl,html body.sidenav #seg .snav .sn-row.sn-main>.sn-item .sn-lbl,html body.sidenav #seg .snav .sn-main.g-pos .sn-lbl,html body.sidenav #seg .snav .sn-main.g-fin .sn-lbl{color:inherit!important;font-weight:600!important;font-size:15px;overflow-wrap:normal!important;word-break:normal!important}
+html body.sidenav #seg .snav .sn-ic{width:22px!important;height:22px;display:grid;place-items:center;color:#6B7280;font-size:0}
+html body.sidenav #seg .snav .sn-item:hover{background:#F6F6F8!important}
+html body.sidenav #seg .snav .sn-row.on>.sn-item,html body.sidenav #seg .snav .sn-row.sn-main.on>.sn-item,html body.sidenav #seg .snav .sn-row.on>.sn-item:hover{background:linear-gradient(135deg,var(--tred2),var(--tred))!important;color:#fff!important;box-shadow:0 10px 20px -10px rgba(193,18,31,.75)!important}
+html body.sidenav #seg .snav .sn-row.on>.sn-item .sn-ic{color:#fff}
+html body.sidenav #seg .snav .sn-car,html body.sidenav #seg .snav .sn-row.sn-main>.sn-car{color:#9CA3AF!important;background:transparent!important}
+html body.sidenav #seg .snav .sn-row.on>.sn-car{color:var(--tred)!important}
+html body.sidenav #seg .snav .sn-n,html body.sidenav #seg .snav .sn-row.sn-main .sn-n{background:var(--tred)!important;color:#fff!important;white-space:nowrap}
+html body.sidenav #seg .snav .sn-row.on>.sn-item .sn-n{background:#fff!important;color:var(--tred)!important}
+html body.sidenav #seg .snav .sn-sub{border-left:2px solid #F0F0F3!important;margin:2px 0 6px 25px!important;padding-left:8px!important}
+html body.sidenav #seg .snav .sn-sub .sn-item{padding:9px 10px!important;gap:10px!important}
+html body.sidenav #seg .snav .sn-sub .sn-item .sn-lbl{font-size:14.5px!important}
+html body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item,html body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item:hover{background:#FDECEE!important;color:var(--tred)!important;box-shadow:none!important}
+html body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-ic{color:var(--tred)}
+html body.sidenav #seg .snav .sn-sub .sn-ic .lic{width:18px;height:18px}
+html body .sn-mbar .sn-ml{display:flex;align-items:center;gap:8px;color:var(--tred)!important}html body .sn-mbar .sn-ml .lic{width:20px;height:20px}
+/* NOW banner */
+html body .oh-now{border-radius:22px!important;border:0!important;box-shadow:0 14px 30px -16px rgba(193,18,31,.7)!important}
+html body .oh-now.oh-now{background:linear-gradient(120deg,#A10F1A,var(--tred) 55%,var(--tred2))!important;color:#fff!important;box-shadow:0 14px 30px -16px rgba(193,18,31,.7)!important}
+html body .oh-now.oh-amber{background:linear-gradient(120deg,#7A0B12,#A10F1A 60%,var(--tred))!important}
+/* Today cards: white, round red badge on top */
+.oh-grid{row-gap:44px!important;column-gap:22px!important;margin-top:40px!important}
+.oh-grid>details.oh-card.oh-card.oh-card{background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:var(--tsh)!important;overflow:visible!important;color:var(--tink)!important;position:relative}
+.oh-grid>details.oh-card.oh-card.oh-card:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(16,24,40,.2),0 2px 6px rgba(16,24,40,.05)!important}
+.oh-grid>details.oh-card>summary.oh-sm{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;padding:44px 24px 20px!important;gap:0!important;min-height:0!important;height:100%;color:var(--tink)!important}
+.oh-badge{position:absolute;top:-26px;left:24px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--tred2),var(--tred));box-shadow:0 10px 18px -6px rgba(193,18,31,.55)}
+.oh-badge .lic{width:26px;height:26px}
+.oh-card.oh-bad .oh-badge{background:linear-gradient(135deg,#7A0B12,#C1121F)}
+.oh-sm .oh-t{font-size:20px!important;font-weight:700!important;color:var(--tink)!important;letter-spacing:-.01em;margin:0 0 10px!important}
+.oh-info{display:flex;flex-direction:column;gap:7px;flex:1}
+.oh-info>span{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:#6B7280;line-height:1.35}
+.oh-info>span::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;margin-top:6px;background:#F3B7BC}
+.oh-info b{color:var(--tink)}
+.oh-foot{display:flex;align-items:flex-end;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid #F0F0F3}
+.oh-fcol{display:flex;flex-direction:column;gap:2px;min-width:0}.oh-fcol small{font-size:12.5px;font-weight:700;color:#4B5563}
+.oh-sm .oh-big{font-size:30px!important;font-weight:800!important;line-height:1.05!important;color:var(--tink)!important;letter-spacing:-.02em}
+.oh-sm .oh-big small{font-size:17px!important;color:#9CA3AF!important;font-weight:700}
+.oh-fr{margin-left:auto;align-items:flex-end;width:44%}
+.oh-fr b{font-size:18px;color:var(--tink)}
+.oh-sm .oh-bar{display:block;width:100%;height:6px!important;border-radius:99px;background:#F1F1F4!important;margin-top:4px!important;overflow:hidden}
+.oh-sm .oh-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--tred2),var(--tred))!important}
+.oh-go2{margin-left:auto;font-size:13.5px;font-weight:800;color:var(--tred);white-space:nowrap;padding-bottom:4px}
+.oh-nolist .oh-go2{display:none}
+/* pop-up: white with red header */
+.oh-pop .oh-pbox.oh-card.oh-card{background:#fff!important;border:0!important;border-radius:24px!important;overflow:hidden!important}
+.oh-pop .oh-phd{background:linear-gradient(120deg,#A10F1A,var(--tred) 60%,var(--tred2));color:#fff}
+.oh-phd .oh-badge{position:static;width:44px;height:44px;background:rgba(255,255,255,.18);box-shadow:none;flex:none}.oh-phd .oh-badge .lic{width:22px;height:22px}
+.oh-pop .oh-list{margin:12px!important}
+/* announcements */
+html body .ann{border:0!important;border-radius:22px!important;box-shadow:var(--tsh)!important;padding:18px 20px!important}
+html body .ann-new{background:linear-gradient(135deg,var(--tred2),var(--tred))!important}
+html body .ann-i{background:#FAFAFB!important;border-left-color:#F3B7BC!important}
+html body .ann-i.ann-urgent{background:#FFF3F4!important;border-left-color:var(--tred)!important}
+html body .ann-i.ann-unread{box-shadow:0 0 0 2px #F3B7BC inset!important}html body .ann-i.ann-urgent.ann-unread{box-shadow:0 0 0 2px var(--tred) inset!important}
+html body .ann-tag{background:var(--tred)!important}
+@media(max-width:600px){.oh-grid{row-gap:40px!important}.oh-grid>details.oh-card>summary.oh-sm{padding:40px 18px 16px!important}.oh-sm .oh-big{font-size:28px!important}}
+
+/* other pages: same soft white boxes */
+html body .panel{border:0!important;border-radius:20px!important;box-shadow:var(--tsh)}
+html body .kpi{border-radius:18px}
+html body.sidenav #seg .snav .sn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){body.sidenav>div.wrap{grid-template-columns:266px minmax(0,1fr)!important}}
+html body.sidenav #seg .snav .sn-sub{margin-left:14px!important;padding-left:6px!important}
+html body.sidenav #seg .snav .sn-n{font-size:11px!important;padding:1px 7px!important}
+html body .ann-new{white-space:nowrap}
+@media(max-width:600px){html body .ann-new{font-size:13px!important;padding:7px 12px!important}html body .ann-hd h2{font-size:17px}}
+
+/* red push pin on each announcement */
+html body .ann-i{overflow:visible!important;margin-top:30px!important;padding-left:22px!important;padding-top:16px!important}
+.ann-pin{position:absolute;top:-38px;left:4px;width:62px;height:62px;pointer-events:none;z-index:1}
+
+/* announcements as plain white paper */
+html body .ann{position:relative;z-index:0}
+html body .ann .ann-i,html body .ann .ann-i.ann-urgent,html body .ann .ann-i.ann-unread,html body .ann .ann-i.ann-urgent.ann-unread{background:#fff!important;border:1px solid #EDEDF0!important;border-radius:2px!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 16px -10px rgba(0,0,0,.28)!important;padding:20px 22px 14px 26px!important}
+html body .ann .ann-i::before,html body .ann .ann-i::after{content:'';position:absolute;z-index:-1;bottom:10px;width:46%;height:24%;max-height:60px;box-shadow:0 14px 12px rgba(0,0,0,.2)}
+html body .ann .ann-i::before{left:12px;transform:rotate(-2.2deg)}html body .ann .ann-i::after{right:12px;transform:rotate(2.2deg)}
+html body .ann .ann-txt{color:#1F2430;font-weight:500;font-size:18px}
+html body .ann .ann-ft{border-top:1px dashed #E5E5EA;padding-top:10px;margin-top:12px}
+html body .ann .ann-tag{border-radius:3px!important;letter-spacing:.02em}
+html body .ann .ann-unread .ann-meta::before{content:'New';display:inline-block;background:#FDECEE;color:#C1121F;font-weight:800;font-size:11.5px;border-radius:3px;padding:1px 6px;margin-right:8px}
+html body .ann-bar{position:relative;z-index:0}
 </style>
 </head>
 <body>
@@ -1418,13 +1596,14 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <div class="seg" id="seg"></div>
   </div>
   <div id="attbar"></div>
+  <div id="annbar"></div>
   <div id="list"></div>
   <div class="links" id="links">
     <button id="l-help">❓ How to use</button>
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 1:00 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 4:45 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -1571,6 +1750,54 @@ const pISO=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const addDays=(s,n)=>{const d=pISO(s);d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>iso(new Date());
 const carryDate=o=>{const n=addDays(o.delivery,1),t=today();return n<t?t:n};
+/* ===== LINE ICONS (red & white theme) — replace emojis in the menu and on the Today cards ===== */
+const ICP={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+clip:'<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 12h6M9 16h4"/>',
+clipok:'<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/>',
+cart:'<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',
+pen:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m9 17 1-3 4.5-4.5 2 2L12 16z"/>',
+inbox:'<path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/><path d="M4 14l1.5-5H8M20 14l-1.5-5H16"/><path d="M4 14v5h16v-5h-4.5l-1.5 2h-4l-1.5-2z"/>',
+outbox:'<path d="M12 12V3M8.5 6.5 12 3l3.5 3.5"/><path d="M4 14l1.5-5H8M20 14l-1.5-5H16"/><path d="M4 14v5h16v-5h-4.5l-1.5 2h-4l-1.5-2z"/>',
+scale:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M2 14l3-7 3 7M16 14l3-7 3 7"/><path d="M2 14a3 3 0 0 0 6 0M16 14a3 3 0 0 0 6 0"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/>',
+box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8M7.5 5.5l9 5"/>',
+chart:'<path d="M3 21h18"/><path d="M7 17v-5M12 17V6M17 17V9"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+factory:'<path d="M2 21h20"/><path d="M4 21V10l5 3v-3l5 3V5h5v16"/><path d="M8 17h2M13 17h2"/>',
+truck:'<rect x="2" y="6" width="11" height="10" rx="1"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+scooter:'<circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-4l-2-4H8M17 11h3"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+hist:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4M12 8v4l3 2"/>',
+receipt:'<path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5-2 1.5-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.01"/>',
+bldg:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',
+doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+up:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+down:'<path d="m3 7 6 6 4-4 8 8"/><path d="M21 11v6h-6"/>',
+star:'<path d="M12 3l2.8 5.8 6.2.8-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.8z"/>',
+tag:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>',
+archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
+alert:'<path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17h.01"/>',
+dot:'<circle cx="12" cy="12" r="3"/>'};
+const ICE={'🏠':'home','📋':'clip','🛒':'cart','📝':'pen','📥':'inbox','📤':'outbox','⚖':'scale','✅':'check','📦':'box','📊':'chart','🧮':'calc','🏭':'factory','🚚':'truck','🛵':'scooter','↩':'undo','📜':'hist',
+  '🧾':'receipt','🧑‍💼':'users','👥':'users','📅':'cal','⏱':'clock','💵':'cash','⚙':'sliders','🎯':'target','🔑':'key','💰':'wallet','🏢':'bldg','📑':'doc','💳':'card','📈':'up','⭐':'star','🏷':'tag',
+  '🔪':'store','🗃':'archive','💼':'brief','👔':'user','⛔':'ban','🚨':'alert','📉':'down'};
+const ico=(n,cls)=>`<svg class="lic${cls?' '+cls:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||ICP.dot}</svg>`;
+const icoE=e=>ico(ICE[String(e||'').replace(/️/g,'')]||'dot');
+
 const day=s=>{const d=pISO(s);return DOW[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate()};
 const longDay=s=>{const d=pISO(s);return DOWL[d.getDay()]+', '+MONL[d.getMonth()]+' '+d.getDate()};
 const time12=d=>{let h=d.getHours();const m=String(d.getMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return h+':'+m+' '+ap};
@@ -2253,7 +2480,7 @@ function land(){ // open the screen of the process the person chose
   if(proc==='disp'){const r=db.orders.find(o=>stage(o)==='prep'&&!check(o).notPrep.length);if(r){openId=r.id;render()}}
 }
 function start(fresh){
-  session.user.role=normRole(session.user.role);me=session.user; view=me.role==='rider'?'way':me.role==='cashier'?'pos':me.role==='sales'?'online':(me.role==='ops'||me.role==='manager')?'ohome':'prep'; openId=null;roleHint=null;
+  session.user.role=normRole(session.user.role);me=session.user;ANN=null;ANNat=0; view=me.role==='rider'?'way':me.role==='cashier'?'pos':me.role==='sales'?'online':(me.role==='ops'||me.role==='manager')?'ohome':'prep'; openId=null;roleHint=null;
   if(me.role==='ops')setTimeout(()=>loadStock().then(()=>{if(!STOCKV.includes(view))render()}).catch(()=>{}),800);
   if(me.role==='manager'||me.role==='owner')setTimeout(()=>{if(me&&session&&!OW&&!OWload)owLoad()},2500);   // Accounting loads quietly after login → ready when opened
   setTimeout(()=>{if(me&&session)sbPass()},300);   // get the Supabase pass now → the first save is instant
@@ -2387,7 +2614,7 @@ function deptGo(v,sub){if(!me)return;if(v==='owner'&&sub)OWtab=sub;if(v==='hr'&&
   DLAST[deptOf(v)]={v,sub:sub||''};try{localStorage.setItem('fms_dlast',JSON.stringify(DLAST))}catch(e){}render();if(STOCKV.includes(v)&&ST)drawStock()}
 async function deptAct(a){if(!me)return;if(a==='neworder')return $('#newbtn').click();if(a==='users')return $('#l-users').click();if(a==='bulk')return bulkDialog();
   if(a==='cdisc'){if(!OW){toast('Loading…');try{OW=await api('api_owner',session.token,OWym||'')}catch(e){return alert(errMsg(e))}}return custDiscDialog()}}
-function render(){try{if(me)sessionStorage.setItem('fms_here',J({u:me.id,v:view,o:OWtab,h:typeof HRsub==='undefined'?'':HRsub}))}catch(e){}
+function render(){setTimeout(()=>{annBar();if(me&&session&&!ANNat&&!ANNload)annLoad()},0);try{if(me)sessionStorage.setItem('fms_here',J({u:me.id,v:view,o:OWtab,h:typeof HRsub==='undefined'?'':HRsub}))}catch(e){}
   if(!me)return;
   if(me&&me.role==='manager')setTimeout(aprBadge,0);
   fixWtReq();   // older / carried-over lines ordered in pcs of a kg-stocked product → ask pcs + kg
@@ -2463,7 +2690,7 @@ function render(){try{if(me)sessionStorage.setItem('fms_here',J({u:me.id,v:view,
   if(STOCKV.includes(view)){if(!document.querySelector(`#list .rep[data-v="${view}"]`))renderStock(view);return}
   if(view==='points'){if(!document.querySelector('#list .rep[data-v="points"]'))renderPoints();return}
   if(view==='month'||view==='mgr'){if(!document.querySelector(`#list .rep[data-v="${view}"]`))renderReport();return}
-  if(view==='ohome'){$('#list').innerHTML=opsHomeHTML(prepTodo,dispTodo,way);if(me.role==='ops'&&!ST)loadStock().then(()=>{if(view==='ohome')render()}).catch(()=>{});return}
+  if(view==='ohome'){$('#list').innerHTML=opsHomeHTML(prepTodo,dispTodo,way);if((me.role==='ops'||me.role==='manager')&&!ST)loadStock().then(()=>{if(view==='ohome')render()}).catch(()=>{});return}
   if(view==='undel'){$('#list').innerHTML=closedHTML()+undeliveredHTML(und);return}
   if(view==='online'){const af=document.activeElement&&document.activeElement.id==='onq',cp=af?document.activeElement.selectionStart:0;$('#list').innerHTML=onlineHTML(onl);fillPhotos();wireOnline(onl);if(af){const x=$('#onq');x.focus();try{x.setSelectionRange(cp,cp)}catch(e){}}if($('#feesbtn'))$('#feesbtn').onclick=feesDialog;if($('#bulkbtn2'))$('#bulkbtn2').onclick=bulkDialog;if($('#sbbtn'))$('#sbbtn').onclick=sbDialog;return}
   if(view==='way'){let banner2='';if(me.role!=='rider'&&me.role!=='prep'){const td=today(),tod=db.orders.filter(o=>live(o)&&!o.online&&o.delivery===td&&!o.balanceOf);
@@ -3733,7 +3960,7 @@ function snList(list,lvl){const op=list.filter(snOpenOf),keep=op.length>1?(op.fi
 function snCloseSibs(row){const c=row&&row.parentElement;if(!c)return;[...c.children].forEach(r=>{if(r===row||!r.classList.contains('sn-row'))return;const sub=r.nextElementSibling;
   if(sub&&sub.classList.contains('sn-sub')&&!sub.hidden){sub.hidden=true;const car=r.querySelector('.sn-car');if(car)car.textContent='▸';const k=(r.querySelector('[data-snk]')||{}).dataset;if(k&&k.snk)SNST[k.snk]=false}})}
 function snNode(x,lvl,force){const open=force===false?false:snOpenOf(x);
-  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${x.kids&&x.kids.length?` data-snk="${esc(x.key)}"`:''} title="${esc(x.t)}"><span class="sn-ic">${x.ic}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${x.kids&&x.kids.length?`<button class="sn-car" data-sntog="${esc(x.key)}" aria-label="Show / hide">${open?'▾':'▸'}</button>`:''}</div>
+  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${x.kids&&x.kids.length?` data-snk="${esc(x.key)}"`:''} title="${esc(x.t)}"><span class="sn-ic">${icoE(x.ic)}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${x.kids&&x.kids.length?`<button class="sn-car" data-sntog="${esc(x.key)}" aria-label="Show / hide">${open?'▾':'▸'}</button>`:''}</div>
     ${x.kids&&x.kids.length?`<div class="sn-sub"${open?'':' hidden'}>${snList(x.kids,lvl+1)}</div>`:''}`}
 function snOpen(on){const b=document.body,was=b.classList.contains('snopen');if(on===was)return;b.classList.toggle('snopen',on);
   if(window.innerWidth>=900)return;
@@ -3762,7 +3989,7 @@ window.addEventListener('popstate',()=>{if(document.body.classList.contains('sno
       toast(p.name+': '+qf(p.avail)+' '+p.unit+' in stock');return}
     if(!e.target.closest('#hsrch'))out.classList.remove('on')})})();
 function snCur(nodes){let r=null;const w=xs=>xs.forEach(x=>{if(x.on)r=x;if(x.kids)w(x.kids)});w(nodes);return r}
-function snavHTML(nodes,title){const c=snCur(nodes);return `<button class="sn-mbar" data-snm aria-label="Open the menu"><span class="sn-mb">☰</span><span class="sn-ml">${c?c.ic+' '+esc(c.t):esc(title)}</span></button><div class="sn-back" data-snm></div><nav class="snav"><div class="sn-top"><button class="sn-burger" data-snb title="Collapse / expand the menu">☰</button><span class="sn-title">${esc(title)}</span></div>${snList(nodes,0)}</nav>`}
+function snavHTML(nodes,title){const c=snCur(nodes);return `<button class="sn-mbar" data-snm aria-label="Open the menu"><span class="sn-mb">☰</span><span class="sn-ml">${c?icoE(c.ic)+esc(c.t):esc(title)}</span></button><div class="sn-back" data-snm></div><nav class="snav"><div class="sn-top"><button class="sn-burger" data-snb title="Collapse / expand the menu">☰</button><span class="sn-title">${esc(title)}</span></div>${snList(nodes,0)}</nav>`}
 
 /* ---------- OPERATIONS HOME: what matters NOW (clean, one look) ---------- */
 function opsHomeHTML(prepTodo,dispTodo,way){
@@ -3799,40 +4026,122 @@ function opsHomeHTML(prepTodo,dispTodo,way){
   const appr=[];db.orders.filter(o=>live(o)&&!out(o)&&!o.posSale).forEach(o=>check(o).pend.forEach(i=>appr.push({o,i,q:shortOf(i)})));   // only orders still waiting to go out — already dispatched / delivered / billed ones are history
   appr.sort((a,b)=>a.o.delivery.localeCompare(b.o.delivery));
   const carry=db.orders.filter(o=>live(o)&&o.delivery<=tmr&&o.items.some(i=>i.carryFrom&&!/\d/.test(String(i.actual||'')))).length;
+  // RECEIVING · PRODUCTION · STOCK · APPROVALS (from the stock data; loaded for ops and manager)
+  const S=typeof ST!=='undefined'&&ST?ST:null,mgr=me.role==='manager';
+  const poAll=S&&S.pos?S.pos:[],poDue=poAll.filter(p=>p.status==='open'&&p.expected&&p.expected<=td).sort((a,b)=>String(a.expected).localeCompare(String(b.expected))),poFa=poAll.filter(p=>p.status==='for approval');
+  const poGot=poAll.filter(p=>p.status!=='cancelled'&&p.recv&&p.recv.at&&iso(new Date(p.recv.at))===td),rets=retList('to check');
+  const PT=S&&S.ptgt&&S.ptgt.rows?S.ptgt.rows.filter(r=>r.target>0):[],ptT=PT.reduce((a,r)=>a+r.target,0),ptM=PT.reduce((a,r)=>a+Math.min(r.made,r.target),0),ptLeft=PT.filter(r=>r.made<r.target).sort((a,b)=>(b.target-b.made)/b.target-(a.target-a.made)/a.target);
+  const prods=S&&S.products?S.products.filter(p=>p.on&&!p.na):[],outP=prods.filter(p=>+p.avail<=0),lowP=prods.filter(p=>+p.avail>0&&+p.reorder>0&&+p.avail<=+p.reorder);
+  const unpaid=mgr&&S&&S.prod?S.prod.filter(b=>b.kind!=='conv'&&+b.extra>0&&!b.payFrom):[];
+  const poName=p=>esc(p.no)+' · '+esc(p.supplier||'')+(p.carcass?' · live pig '+(p.carcass.heads||'')+' head'+(+p.carcass.heads===1?'':'s'):(p.items&&p.items.length?' · '+p.items.length+' item'+(p.items.length===1?'':'s'):''));
+  const thenL=[...poDue.slice(0,2).map(p=>'receive '+esc(p.no)+' ('+esc(p.supplier||'')+')'),...ptLeft.slice(0,1).map(r=>'make '+esc(r.name)+' '+qf(r2(r.target-r.made))+' '+esc(String(r.unit).toLowerCase()))];
   // NOW: one clear instruction by the clock
-  let now1,now2,nc;
-  if(hm<dCut){now1=`🚚 Dispatch today's orders`;now2=`before ${t24(settings.stdBefore)} · ${left(dCut-hm)}${carry?` · ⏰ ${carry} carry-over to finish first`:''}`;nc='blue'}
-  else if(hm<pCut){now1=`⚖️ Prepare tomorrow's orders`;now2=`deadline ${t24(prepBy())} today · ${left(pCut-hm)}`;nc='amber'}
-  else{now1=pD<pN?`⚖️ Finish tomorrow's orders — past ${t24(prepBy())}`:`✅ Tomorrow's orders are ready`;now2=pD<pN?'late preparation — finish them now':'receive deliveries · production · clean & arrange the chiller';nc=pD<pN?'red':'green'}
+  let now1,now2,nc,nowV;
+  const nxt=db.orders.filter(o=>live(o)&&o.delivery===td&&!out(o)).sort((a,b)=>String(dWin(a).k).localeCompare(String(dWin(b).k)))[0];
+  if(hm<dCut){now1=`Dispatch today's orders`;now2=`before ${t24(settings.stdBefore)} · ${left(dCut-hm)}${nxt?' · next: '+esc(nxt.customer)+' '+dWin(nxt).t:''}${carry?` · ${carry} carry-over to finish first`:''}`;nc='blue';nowV='disp'}
+  else if(hm<pCut){now1=`Prepare tomorrow's orders`;now2=`deadline ${t24(prepBy())} today · ${left(pCut-hm)} · ${pD}/${pN} items done`;nc='amber';nowV='prep'}
+  else{now1=pD<pN?`Finish tomorrow's orders — past ${t24(prepBy())}`:`Tomorrow's orders are ready`;now2=pD<pN?'late preparation — finish them now':(thenL.length?thenL.join(' · '):'clean & arrange the chiller');nc=pD<pN?'red':'green';nowV=pD<pN?'prep':poDue.length?'recv':ptLeft.length?'prod':''}
   // each customer = a dropdown: tap to see the items (ordered · prepared), then "Open order ›"
-  const ddItems=o=>act(o).map(i=>{const v=actualVal(i),q=shortOf(i);return `<div class="oh-it"><span>${esc(i.product)}${i.carryFrom?' <small>⏰ late</small>':''}</span><span class="oh-q">${fmt(i.qty)} ${esc(i.unit)}</span><b class="${v==null?'np':q?'sh':'ok'}">${v==null?'—':(q?'⚠ ':'✓ ')+fmt(v)+(askWt(i)?' pc'+(i.wt?' · '+esc(i.wt)+' kg':''):'')}</b></div>`}).join('');
+  const ddItems=o=>act(o).map(i=>{const v=actualVal(i),q=shortOf(i);return `<div class="oh-it"><span>${esc(i.product)}${i.carryFrom?' <small>(late)</small>':''}</span><span class="oh-q">${fmt(i.qty)} ${esc(i.unit)}</span><b class="${v==null?'np':q?'sh':'ok'}">${v==null?'—':(q?'':'✓ ')+fmt(v)+(askWt(i)?' pc'+(i.wt?' · '+esc(i.wt)+' kg':''):'')}</b></div>`}).join('');
   const AV=['#B3191B','#E8A317','#8E1B22','#D61F14','#C99700','#6E1414','#F2B705','#A3202A'];
   const av=n=>{const w=String(n||'?').trim().split(/\s+/),ini=(w[0][0]+(w[1]?w[1][0]:'')).toUpperCase();let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))|0;return `<span class="oh-av" style="background:${AV[Math.abs(h)%AV.length]}">${esc(ini)}</span>`};
   const pill=(t,k)=>`<em class="oh-pill p-${k||'info'}">${t}</em>`;
   const mbar=(x,k)=>x==null?'':`<span class="oh-mb"><i class="p-${k||'info'}" style="width:${Math.round(Math.min(1,x)*100)}%"></i></span>`;
   // customer row: avatar · name + delivery time · status pill (+ mini progress) — tap to drop down the items
-  const row=(o,P,k)=>{if(typeof P==='string')P={pill:P};const w=dWin(o);const sub=P.sub!=null?P.sub:'🕖 '+w.t+(w.u?' · usual':'');
+  const row=(o,P,k)=>{if(typeof P==='string')P={pill:P};const w=dWin(o);const sub=P.sub!=null?P.sub:w.t+(w.u?' · usual':'');
     return `<details class="oh-li oh-dd${k?' oh-'+k:''}"><summary>${av(o.customer)}<span class="oh-nm"><b>${esc(o.customer)}</b><small>${sub}</small>${mbar(P.pct,k)}</span>${pill(P.pill,k)}<i>▾</i></summary>`+rowEnd(o)};
-  const rowEnd=o=>`<div class="oh-ddb"><div class="oh-it oh-ith"><span>Product</span><span class="oh-q">Order</span><b>Prepared</b></div>${ddItems(o)||'<div class="oh-it"><span>No items</span></div>'}${o.note?`<div class="oh-note">📝 ${esc(o.note)}</div>`:''}<button class="btn sm oh-open" data-jump="${o.id}">Open order ›</button>${me.role==='manager'&&canClose(o)?` <button class="btn sm oh-open" data-lapse="${o.id}" style="color:var(--rose)">✕ Customer cancelled</button>`:''}</div></details>`;
-  const card=(key,ic,title,big,sub,st,pct,body)=>`<details class="oh-card oh-${st}"${OHOPEN.has(key)?' open':''} data-ohk="${key}"><summary><span class="oh-hd"><span class="oh-ic">${ic}</span><span class="oh-t">${title}</span></span><span class="oh-big">${big}</span><span class="oh-sub">${sub}</span>${pct!=null?`<span class="oh-bar"><i style="width:${Math.round(pct*100)}%"></i></span>`:''}<span class="oh-more">${body?'View list <i>›</i>':''}</span></summary>${body?`<div class="oh-list">${body}</div>`:''}</details>`;
+  const rowEnd=o=>`<div class="oh-ddb"><div class="oh-it oh-ith"><span>Product</span><span class="oh-q">Order</span><b>Prepared</b></div>${ddItems(o)||'<div class="oh-it"><span>No items</span></div>'}${o.note?`<div class="oh-note">Note: ${esc(o.note)}</div>`:''}<button class="btn sm oh-open" data-jump="${o.id}">Open order ›</button>${me.role==='manager'&&canClose(o)?` <button class="btn sm oh-open" data-lapse="${o.id}" style="color:var(--rose)">✕ Customer cancelled</button>`:''}</div></details>`;
+  const POPS=[];   // each card's list opens as a pop-up over the page (the card itself never grows)
+  const OHI={over:'alert',appr:'clipok',disp:'truck',prep:'scale',recv:'inbox',make:'factory',stock:'box',ontime:'clock',short:'down'},
+        OHL={over:'Orders',appr:'Waiting',disp:'Orders out',prep:'Items done',recv:'Received',make:'Made',stock:'Products out',ontime:'On time',short:'Items'};
+  const ohLines=sub=>{const P=[];String(sub||'').split(' · ').forEach(p=>{const l=P[P.length-1];if(l!=null&&(l.match(/<b>/g)||[]).length>(l.match(/<\/b>/g)||[]).length)P[P.length-1]+=' · '+p;else if(p.trim())P.push(p)});return P.slice(0,3)};
+  const card=(key,ic,title,big,sub,st,pct,body)=>{if(body)POPS.push(`<div class="oh-pop${OHOPEN.has(key)?' on':''}" data-ohp="${key}"><div class="oh-pbox oh-card oh-${st}" data-ohk="${key}" role="dialog" aria-label="${title}"><div class="oh-phd"><span class="oh-badge">${ico(OHI[key]||'dot')}</span><span class="oh-pt"><b>${title}</b><span>${big}</span></span><button type="button" class="oh-x" data-ohx aria-label="Close">✕</button></div><div class="oh-list">${body}</div></div></div>`);
+    const pc=pct!=null?Math.max(0,Math.min(100,Math.round(pct*100))):null;
+    return `<details class="oh-card oh-${st}${body?'':' oh-nolist'}" data-ohk="${key}"><summary class="oh-sm"><span class="oh-badge">${ico(OHI[key]||'dot')}</span><span class="oh-t">${title}</span><span class="oh-info">${ohLines(sub).map(l=>`<span><span>${l}</span></span>`).join('')}</span><span class="oh-foot"><span class="oh-fcol"><small>${OHL[key]||''}</small><span class="oh-big">${big}</span></span>${pc!=null?`<span class="oh-fcol oh-fr"><small>Progress</small><b>${pc}%</b><span class="oh-bar"><i style="width:${pc}%"></i></span></span>`:`<span class="oh-go2">View list ›</span>`}</span></summary></details>`};
   const pSt=!pN?'ok':pD===pN?'ok':hm>=pCut?'bad':'warn',dSt=!dP?'ok':dX===dP?'ok':hm>=dCut?'bad':'warn';
-  const pBody=pRows.sort((a,b)=>(a.d===a.n)-(b.d===b.n)).map(r=>row(r.o,{sub:'🚚 '+day(r.o.delivery)+' · 🕖 '+dWin(r.o).t,pill:r.d===r.n?'✓ '+r.n+'/'+r.n:r.d+'/'+r.n,pct:r.d/r.n},r.d===r.n?'ok':hm>=pCut?'bad':'warn')).join('');
-  const dBody=(later.length?`<div class="oh-warn-box">⚠ Deliver later today: ${later.map(x=>esc(x.i.product)+' '+fmt(shortOf(x.i))+' '+esc(x.i.unit)+' ('+esc(x.o.customer)+')').join(' · ')}</div>`:'')
-    +(carried.length?`<div class="oh-warn-box" style="background:#FFF6D1;color:#7A4E00">↪ Carried over (not delivered later today): ${carried.map(x=>esc(x.i.product)+' '+fmt(shortOf(x.i))+' '+esc(x.i.unit)+' ('+esc(x.o.customer)+') → '+day(x.t.delivery)).join(' · ')}</div>`:'')+dRows.map(r=>row(r.o,{sub:(r.pr&&!r.x?'<em class="oh-prio">⏰ PRIORITY</em> '+(r.o.balanceOf?'balance · ':'carry-over · '):'')+'🕖 '+r.w.t+(r.w.u?' · usual':''),pill:r.x?'✓ Out '+time12(new Date(r.o.dispatched.at)):r.p+'/'+r.n+' ready',pct:r.x?1:r.p/r.n},r.x?'ok':r.pr||hm>=dCut?'bad':'warn')).join('');
+  const pBody=pRows.sort((a,b)=>(a.d===a.n)-(b.d===b.n)).map(r=>row(r.o,{sub:day(r.o.delivery)+' · '+dWin(r.o).t,pill:r.d===r.n?'✓ '+r.n+'/'+r.n:r.d+'/'+r.n,pct:r.d/r.n},r.d===r.n?'ok':hm>=pCut?'bad':'warn')).join('');
+  const dBody=(later.length?`<div class="oh-warn-box">Deliver later today: ${later.map(x=>esc(x.i.product)+' '+fmt(shortOf(x.i))+' '+esc(x.i.unit)+' ('+esc(x.o.customer)+')').join(' · ')}</div>`:'')
+    +(carried.length?`<div class="oh-warn-box" style="background:#FFF6D1;color:#7A4E00">↪ Carried over (not delivered later today): ${carried.map(x=>esc(x.i.product)+' '+fmt(shortOf(x.i))+' '+esc(x.i.unit)+' ('+esc(x.o.customer)+') → '+day(x.t.delivery)).join(' · ')}</div>`:'')+dRows.map(r=>row(r.o,{sub:(r.pr&&!r.x?'<em class="oh-prio">PRIORITY</em> '+(r.o.balanceOf?'balance · ':'carry-over · '):'')+r.w.t+(r.w.u?' · usual':''),pill:r.x?'✓ Out '+time12(new Date(r.o.dispatched.at)):r.p+'/'+r.n+' ready',pct:r.x?1:r.p/r.n},r.x?'ok':r.pr||hm>=dCut?'bad':'warn')).join('');
   const tm=o=>o.dispatched?time12(new Date(o.dispatched.at)):'not yet out';
+  const li=(attrs,ic,t,sub,p,k)=>`<button class="oh-li oh-pr${k?' oh-'+k:''}" ${attrs}><span class="oh-nm"><b>${t}</b><small>${sub}</small></span>${p?pill(p,k):''}<i>›</i></button>`;
+  const recvCard=S?card('recv','📥','Receiving today',`${poGot.length}<small>/${poGot.length+poDue.length}</small>`,poDue.length?`P.O. waiting for delivery${rets.length?` · <b>${rets.length} return${rets.length>1?'s':''} to check</b>`:''}`:(poGot.length?'all expected deliveries received':'no delivery expected today')+(rets.length?` · <b>${rets.length} return${rets.length>1?'s':''} to check</b>`:''),poDue.some(p=>p.expected<td)?'bad':poDue.length||rets.length?'warn':'ok',poGot.length+poDue.length?poGot.length/(poGot.length+poDue.length):null,
+    poDue.map(p=>li('data-view="recv"',p.carcass?'🐖':'📦',poName(p),p.expected<td?'expected '+day(p.expected)+' — late':'expected today',p.expected<td?'Late':'Today',p.expected<td?'bad':'warn')).join('')+rets.map(({o,r})=>li('data-view="recv"','↩',esc(r.product||'Return')+' '+(r.qty?fmt(r.qty)+' '+esc(r.unit||''):''),esc(o.customer)+' · return to check','Check','warn')).join('')+poGot.map(p=>li('data-view="recv"','✓',poName(p),'received '+time12(new Date(p.recv.at)),'Received','ok')).join('')):'';
+  const makeCard=PT.length?card('make','🏭','Production today',`${qf(ptM)}<small>/${qf(ptT)}</small>`,ptLeft.length?`made vs today's target · next: <b>${esc(ptLeft[0].name)}</b> ${qf(r2(ptLeft[0].target-ptLeft[0].made))} ${esc(String(ptLeft[0].unit).toLowerCase())} to go`:'✓ all targets done',ptLeft.length?'warn':'ok',ptT?ptM/ptT:null,
+    PT.map(r=>`<button class="oh-li oh-pr${r.made>=r.target?' oh-ok':' oh-warn'}" data-view="prod"><span class="oh-nm"><b>${esc(r.name)}</b><small>${r.made>=r.target?'✓ target done':qf(r2(r.target-r.made))+' '+esc(String(r.unit).toLowerCase())+' to make'} · stock ${qf(r.avail)}</small>${mbar(r.target?Math.min(1,r.made/r.target):1,r.made>=r.target?'ok':'warn')}</span>${pill(qf(r.made)+'/'+qf(r.target),r.made>=r.target?'ok':'warn')}<i>›</i></button>`).join('')):'';
+  const stockCard=S?card('stock','📦','Out of stock',outP.length,outP.length||lowP.length?`product${outP.length===1?'':'s'} out${lowP.length?` · <b>${lowP.length} running low</b>`:''} — order (P.O.) or produce`:'nothing out of stock',outP.length?'bad':lowP.length?'warn':'ok',null,
+    [...outP.map(p=>[p,'Out','bad']),...lowP.map(p=>[p,'Low','warn'])].map(([p,t,k])=>li(`data-view="${(S.pset||{})[p.code]?'prod':'inv'}"`,(S.pset||{})[p.code]?'🏭':'📦',esc(p.name),(t==='Out'?'0':qf(p.avail))+' '+esc(String(p.unit).toLowerCase())+' left'+(+p.reorder>0?' · reorder at '+qf(p.reorder):'')+((S.pset||{})[p.code]?' · has a recipe — produce':''),t,k)).join('')):'';
+  const apN=appr.length+poFa.length+unpaid.length;
+  const apprCard=mgr&&apN?card('appr','📝','For your approval',apN,'waiting for the manager','bad',null,
+    appr.map(({o,i,q})=>li(`data-jump="${o.id}"`,'⚖️',esc(i.product)+' short '+fmt(q)+' '+esc(i.unit),esc(o.customer)+' · '+day(o.delivery),'Short','bad')).join('')
+    +poFa.map(p=>li('data-view="po"','📥',poName(p),'receiving does not match the P.O.','Approve','bad')).join('')
+    +unpaid.map(b=>li('data-view="prod"','🏭',esc(b.no)+' · other costs '+peso(b.extra),'paid from not set','Set','warn')).join('')):'';
   return `<div class="oh">
-    <div class="oh-now oh-${nc}"><span class="oh-nl">NOW</span><b>${now1}</b><span>${now2}</span></div>
+    <div class="oh-now oh-${nc}"><span class="oh-nl">NOW</span><b>${now1}</b><span>${now2}</span>${nowV?`<button class="oh-go" data-view="${nowV}">Open ›</button>`:''}${thenL.length&&nc!=='green'?`<div class="oh-then">Then: ${thenL.join(' · ')}</div>`:''}</div>
+    ${annHTML()}
     <div class="oh-grid">
-      ${card('disp','🚚','Preparation & dispatch today',`${dX}<small>/${dP}</small>`,dP?`dispatch today (${day(td)}) · orders out · ${dIP}/${dIN} items ready${dPr?` · <b>⏰ ${dPr} priority carry-over</b>`:''}${dRows.filter(r=>!r.x).length?' · next: '+esc(dRows.find(r=>!r.x).o.customer)+' '+dRows.find(r=>!r.x).w.t:' · all out ✓'}`:'no deliveries today',dSt,dP?dX/dP:null,dBody)}
-      ${card('prep','⚖️','Preparation today',`${pD}<small>/${pN}</small>`,pN?`items prepared · prepare today, dispatch ${day(tmr)} · deadline ${t24(prepBy())}`:`nothing to prepare for ${day(tmr)} yet`,pSt,pN?pD/pN:null,pBody)}
-      ${card('ontime','✅','On-time dispatch',onT.length,`out before ${t24(settings.stdBefore)}`,onT.length?'ok':'none',null,onT.map(o=>row(o,'✓ '+tm(o),'ok')).join(''))}
       ${overO.length?card('over','🚨','Overdue — not yet out',overO.length,'past '+t24(settings.stdBefore)+' — dispatch now','bad',null,overO.map(o=>row(o,'Not yet out','bad')).join('')):''}
-      ${card('late','⏱','Late dispatch',lateO.length,lateO.length?'dispatched after '+t24(settings.stdBefore):'none late',lateO.length?'bad':'ok',null,lateO.map(o=>row(o,'Out '+tm(o),'bad')).join(''))}
+      ${apprCard}
+      ${card('disp','🚚','Preparation & dispatch today',`${dX}<small>/${dP}</small>`,dP?`dispatch today (${day(td)}) · orders out · ${dIP}/${dIN} items ready${dPr?` · <b>${dPr} priority carry-over</b>`:''}${dRows.filter(r=>!r.x).length?' · next: '+esc(dRows.find(r=>!r.x).o.customer)+' '+dRows.find(r=>!r.x).w.t:' · all out ✓'}`:'no deliveries today',dSt,dP?dX/dP:null,dBody)}
+      ${card('prep','⚖️','Preparation today',`${pD}<small>/${pN}</small>`,pN?`items prepared · prepare today, dispatch ${day(tmr)} · deadline ${t24(prepBy())}`:`nothing to prepare for ${day(tmr)} yet`,pSt,pN?pD/pN:null,pBody)}
+      ${recvCard}${makeCard}${stockCard}
+      ${card('ontime','✅','Dispatch on time',`${onT.length}<small>/${onT.length+lateO.length}</small>`,`out before ${t24(settings.stdBefore)} · <b>${lateO.length} late</b>${overO.length?` · <b>${overO.length} overdue</b>`:''}`,lateO.length?'warn':onT.length?'ok':'none',onT.length+lateO.length?onT.length/(onT.length+lateO.length):null,onT.map(o=>row(o,'✓ '+tm(o),'ok')).join('')+lateO.map(o=>row(o,'Late · out '+tm(o),'bad')).join(''))}
       ${card('short','📉','Short deliveries',shortL.length,shortL.length?`product${shortL.length>1?'s':''} short / carried over`:'none today',shortL.length?'warn':'ok',null,
         shortL.map(({o,i,q})=>`<button class="oh-li oh-pr oh-warn" data-jump="${o.id}">${av(o.customer)}<span class="oh-nm"><b>${esc(i.product)}</b><small>${esc(o.customer)} · short ${fmt(q)} ${esc(i.unit)}</small></span>${pill((()=>{if(!i.short)return 'For approval';const t=fuO(i);return t&&t.delivery>td?'↪ '+day(t.delivery):SH[i.short.d]})(),'warn')}<i>›</i></button>`).join(''))}
     </div>
+    ${POPS.join('')}
   </div>`}
+
+/* ===== ANNOUNCEMENTS — the Manager posts, every staff screen shows them =====
+   Today page: the full board under NOW. Other pages: unread ones only, on top. Staff tap "Got it". */
+var ANN=null,ANNat=0,ANNload=false;
+function hhSet(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}addEventListener('resize',hhSet);setTimeout(hhSet,0);setTimeout(hhSet,1500);
+function annLoad(){if(ANNload||!session||!session.token)return;ANNload=true;
+  api('api_annList',session.token).then(r=>{ANN=r;ANNat=Date.now();annShow()}).catch(()=>{}).finally(()=>{ANNload=false})}
+function annShow(){if(view==='ohome'){const el=$('#ann');if(el)el.outerHTML=annHTML()||'<div id="ann"></div>';else render()}annBar()}
+function annBar(){const el=$('#annbar');if(!el)return;const m=me&&me.role==='manager';
+  const L=(!me||m||view==='ohome')?[]:(ANN||[]).filter(a=>a.live&&!a.seen);
+  el.innerHTML=L.length?`<section class="ann ann-bar" aria-label="Announcements">${L.map(annItem).join('')}</section>`:''}
+function annHTML(){const m=me&&me.role==='manager',L=ANN||[],td=iso(new Date());
+  const live=L.filter(a=>a.live),old=m?L.filter(a=>!a.live):[];
+  if(!m&&!live.length)return'<div id="ann"></div>';
+  return `<section class="ann" id="ann" aria-label="Announcements"><div class="ann-hd"><h2>Announcements</h2>${m?'<button type="button" class="ann-new" data-annnew>+ New announcement</button>':''}</div>
+    ${live.length?live.map(annItem).join(''):`<div class="ann-empty">${ANN?'Nothing posted. Staff see what you post here on every device.':'Loading…'}</div>`}
+    ${old.length?`<details class="ann-old"><summary>Ended or not started yet (${old.length})</summary>${old.map(annItem).join('')}</details>`:''}</section>`}
+function annItem(a){const m=me&&me.role==='manager',td=iso(new Date());
+  const meta=[esc(a.by),stamp(a.at)+(a.edited?' (edited)':''),a.from&&a.from>td?'starts '+day(a.from):'',a.until?'until '+day(a.until):''].filter(Boolean).join(' · ');
+  const act=m?`<button type="button" class="ann-read" data-annread="${a.id}">Read by ${a.read.length} of ${a.read.length+a.unread.length}</button><button type="button" data-annedit="${a.id}">Edit</button><button type="button" data-anndel="${a.id}">Delete</button>`
+    :a.seen?'<span class="ann-ok">✓ Read</span>':`<button type="button" class="ann-got" data-annseen="${a.id}">Got it</button>`;
+  return `<article class="ann-i ann-${a.level}${!m&&!a.seen?' ann-unread':''}"><svg class="ann-pin" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="apB" x1="0" x2="1"><stop offset="0" stop-color="#7A0A12"/><stop offset=".28" stop-color="#E0303C"/><stop offset=".42" stop-color="#FF8A8F"/><stop offset=".62" stop-color="#C8141F"/><stop offset="1" stop-color="#5E060C"/></linearGradient><radialGradient id="apT" cx="38%" cy="35%" r="75%"><stop offset="0" stop-color="#FF9AA0"/><stop offset=".45" stop-color="#E52A36"/><stop offset="1" stop-color="#9E0C16"/></radialGradient><linearGradient id="apN" x1="0" x2="1"><stop offset="0" stop-color="#6B7280"/><stop offset=".45" stop-color="#F3F4F6"/><stop offset="1" stop-color="#4B5563"/></linearGradient><filter id="apS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs><ellipse cx="27" cy="55.5" rx="11" ry="3.6" transform="rotate(-12 27 55.5)" fill="#000" opacity=".32" filter="url(#apS)"/><ellipse cx="15" cy="54" rx="1.6" ry=".8" fill="#000" opacity=".5"/><g transform="translate(15 54) rotate(34) translate(0 9)"><rect x="-.8" y="-15" width="1.6" height="6.4" rx=".8" fill="url(#apN)"/><ellipse cx="0" cy="-14.5" rx="8.2" ry="2.6" fill="#6E0910"/><path d="M-8.2 -14.5 L-8.2 -16.2 A8.2 2.6 0 0 0 8.2 -16.2 L8.2 -14.5 A8.2 2.6 0 0 1 -8.2 -14.5Z" fill="url(#apB)"/><ellipse cx="0" cy="-16.2" rx="8.2" ry="2.6" fill="url(#apB)"/><path d="M-4.6 -16.6 C-3.4 -20 -3 -23 -3.3 -26 L3.3 -26 C3 -23 3.4 -20 4.6 -16.6 A4.6 1.4 0 0 1 -4.6 -16.6Z" fill="url(#apB)"/><path d="M-9.6 -27 L-9.6 -31 A9.6 3.1 0 0 0 9.6 -31 L9.6 -27 A9.6 3.1 0 0 1 -9.6 -27Z" fill="url(#apB)"/><ellipse cx="0" cy="-27" rx="9.6" ry="3.1" fill="url(#apB)"/><ellipse cx="0" cy="-31" rx="9.6" ry="3.1" fill="url(#apT)"/><ellipse cx="-3.4" cy="-31.8" rx="3.4" ry="1" fill="#fff" opacity=".55"/><rect x="-2.4" y="-30" width="1.4" height="2.6" rx=".7" fill="#fff" opacity=".45"/><rect x="-1.4" y="-25" width="1" height="7" rx=".5" fill="#fff" opacity=".35"/></g></svg>${a.level==='urgent'?'<span class="ann-tag">Urgent</span>':''}<div class="ann-txt">${esc(a.text).replace(/\n/g,'<br>')}</div><div class="ann-ft"><span class="ann-meta">${meta}</span><span class="ann-act">${act}</span></div></article>`}
+function annEdit(id){const a=id?(ANN||[]).find(x=>x.id===id):null,box=stBox(),td=iso(new Date());
+  $('#stb').innerHTML=`<h2>${a?'Edit announcement':'New announcement'}</h2>
+    <label>Message<textarea class="edit-in" id="an-t" rows="5" maxlength="600" placeholder="e.g. Inventory count on Saturday after closing. Everyone stays until 5:00 PM.">${a?esc(a.text):''}</textarea></label>
+    <label>Type<select class="edit-in" id="an-l"><option value="info">Normal</option><option value="urgent"${a&&a.level==='urgent'?' selected':''}>Urgent (shown first, in red)</option></select></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><label style="flex:1;min-width:140px">Show from<input type="date" class="edit-in" id="an-f" value="${a?a.from:''}"></label><label style="flex:1;min-width:140px">Show until<input type="date" class="edit-in" id="an-u" min="${td}" value="${a?a.until:''}"></label></div>
+    <div class="unit" style="margin-top:6px">Leave the dates empty to show it from now until you delete it.${a?' Changing the words asks everyone to read it again.':''}</div>
+    <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="an-ok">${a?'Save':'Post'}</button></div>`;box.classList.add('on');setTimeout(()=>$('#an-t').focus(),50);
+  $('#an-ok').onclick=async()=>{const x={id:a?a.id:'',text:$('#an-t').value,level:$('#an-l').value,from:$('#an-f').value,until:$('#an-u').value};
+    if(!x.text.trim()){alert('Type the announcement first');return}
+    try{ANN=await api('api_annSave',session.token,x);ANNat=Date.now();box.classList.remove('on');annShow();toast(a?'Announcement saved':'Announcement posted')}catch(er){alert(errMsg(er))}}}
+function annReadBy(id){const a=(ANN||[]).find(x=>x.id===id);if(!a)return;const box=stBox();
+  $('#stb').innerHTML=`<h2>Who has read it</h2><p class="unit" style="white-space:pre-wrap">${esc(a.text.length>140?a.text.slice(0,140)+'…':a.text)}</p>
+    <h3 style="margin:12px 0 4px">Read (${a.read.length})</h3>${a.read.length?a.read.sort((x,y)=>x.t-y.t).map(r=>`<div class="ann-who"><b>${esc(r.n)}</b><span>${stamp(r.t)}</span></div>`).join(''):'<div class="unit">No one yet</div>'}
+    <h3 style="margin:12px 0 4px">Not yet (${a.unread.length})</h3>${a.unread.length?`<div class="ann-who">${a.unread.map(esc).join(', ')}</div>`:'<div class="unit">Everyone has read it</div>'}
+    <div class="row-end"><button class="go" data-x>Close</button></div>`;box.classList.add('on')}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-annnew],[data-annedit],[data-anndel],[data-annseen],[data-annread]');if(!t)return;e.preventDefault();
+  const d=t.dataset;if('annnew' in d)return annEdit('');if(d.annedit)return annEdit(d.annedit);if(d.annread)return annReadBy(d.annread);
+  if(d.anndel){if(!confirm('Delete this announcement? Staff will no longer see it.'))return;try{ANN=await api('api_annDel',session.token,d.anndel);annShow();toast('Announcement deleted')}catch(er){alert(errMsg(er))}return}
+  if(d.annseen){t.disabled=true;const a=(ANN||[]).find(x=>x.id===d.annseen);if(a)a.seen=true;annShow();
+    try{ANN=await api('api_annSeen',session.token,d.annseen);annShow()}catch(er){if(a)a.seen=false;annShow();alert(errMsg(er))}}});
+setInterval(()=>{if(session&&me&&document.visibilityState==='visible'&&Date.now()-ANNat>110000)annLoad()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session&&me&&Date.now()-ANNat>30000)annLoad()});
+
 let OHOPEN=new Set();
+function ohClose(){OHOPEN.clear();document.querySelectorAll('.oh-pop.on').forEach(p=>p.classList.remove('on'))}
+document.addEventListener('click',e=>{
+  const sm=e.target.closest('.oh-grid > details.oh-card > summary');
+  if(sm){e.preventDefault();const k=sm.parentElement.dataset.ohk,p=document.querySelector(`.oh-pop[data-ohp="${k}"]`);if(!p)return;ohClose();OHOPEN.add(k);p.classList.add('on');const l=p.querySelector('.oh-list');if(l)l.scrollTop=0;return}
+  if(e.target.closest('[data-ohx]')||e.target.classList.contains('oh-pop')){e.preventDefault();ohClose()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.oh-pop.on'))ohClose()});
 /* every single-choice chip filter (.chips2 with a selected button) shows as ONE dropdown — simpler, cleaner, phone-friendly */
 function chipsToSelect(){document.querySelectorAll('.chips2:not(.cv):not(.owtabs):not(.nosel)').forEach(box=>{
   const B=[...box.children].filter(b=>b.tagName==='BUTTON');if(B.length<2||!B.some(b=>b.classList.contains('on'))||box.querySelector('[data-rw]'))return;
