@@ -2078,6 +2078,12 @@ html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))
 .qt-sum{margin-right:auto;align-self:center;color:#6B7280;font-weight:600}
 @media(max-width:700px){.qt-addbar{grid-template-columns:1fr}.qt-lh{display:none}.qt-ln{grid-template-columns:1fr 1fr 44px;grid-template-areas:"n n x" "r p p" "m m m"}.qt-ln>span:first-child{grid-area:n}.qt-rt{grid-area:r}.qt-in{grid-area:p}.qt-ln>input{grid-area:m}.qt-ln>button{grid-area:x}}
 .qt-bad{color:#B42318!important;font-weight:800}
+
+/* equity check */
+.eqc{margin-top:16px}.eq-t{table-layout:fixed;width:100%}.eq-t td{vertical-align:top;white-space:normal;word-break:break-word}.eq-t td.r{width:130px;white-space:nowrap}@media(max-width:600px){.eq-t td.r{width:104px}.eq-t td{font-size:13px;padding:7px 4px}.eq-gap td{font-size:14px!important}.eq-t{font-size:13px}.eq-big td{font-size:15px}.eq-it div{flex-wrap:wrap}}.eq-t details summary{cursor:pointer;white-space:normal;overflow-wrap:anywhere}.eq-t details{min-width:0}.eq-it{margin:6px 0 4px 14px;font-size:12.5px;color:#4B5563;max-height:260px;overflow:auto}
+.eq-it>div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dashed #ECECF0}.eq-neg{color:#B42318}
+.eq-tot td{font-weight:800;border-top:1px solid #E5E7EB}.eq-big td{font-weight:900;font-size:18px;color:var(--navy);border-top:2px solid var(--navy);background:#FBF6EC}.eq-lead{margin:-4px 0 6px}.eqc .eq-t td:first-child{white-space:normal!important;overflow-wrap:anywhere}.eq-split{margin-top:14px}.eq-sh{font-weight:800;font-size:14px;margin:0 0 4px;color:#374151}.eq-cmp{margin-top:14px}.eq-gap td{font-weight:800;font-size:16px}.eq-gap.bad td{color:#B42318;background:#FEF3F2}.eq-gap.ok td{color:#067647;background:#ECFDF3}
+.eq-why{margin-top:8px}.eq-f{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}.eq-f label{font-size:13px;font-weight:600;color:#4B5563}.eq-f2{border-top:1px solid #F1F2F4;padding-top:10px}
 </style>
 </head>
 <body>
@@ -2106,7 +2112,7 @@ html body .hello.bot .bot-art{filter:drop-shadow(0 10px 16px rgba(15,23,42,.18))
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 12:00 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 1:00 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -5305,10 +5311,34 @@ function owReports(){const L=(t,v,b,i)=>`<tr${b?' class="srtot"':''}><td style="
     <div class="panel"><h3>🥧 Where every ₱100 of sales goes · ${ymLbl(O.ym)}</h3>${plPie(T,exC)}
       <div class="unit" style="margin-top:8px">Gross margin ${pc(T.gp)} · net margin ${pc(T.np)}. Money paid for stock, loan principal, owner's drawings and new equipment are not expenses — they don't lower profit (equipment counts through depreciation).</div></div></div>
     <div class="owrow">    <div class="panel"><h3>⚖️ Balance sheet · today</h3><table class="stbl"><tbody>
-    <tr><td colspan="2"><b>ASSETS</b></td></tr>${L('Cash, bank & e-wallets',B.cash,0,1)}${L('Accounts receivable',B.ar,0,1)}${B.lent?L('Cash lent to others',B.lent,0,1):''}${L('Inventory',B.inventory,0,1)}${L('Fixed assets (book value)',B.fixed,0,1)}${B.advances?L('Staff cash advances',B.advances,0,1):''}${L('Total assets',B.assets,1)}
+    <tr><td colspan="2"><b>ASSETS</b></td></tr>${L('Cash, bank & e-wallets',B.cash,0,1)}${L('Accounts receivable',B.ar,0,1)}${B.lent?L('Cash lent to others',B.lent,0,1):''}${L('Inventory',B.inventory,0,1)}${L('Fixed assets (book value)',B.fixed,0,1)}${B.supAdv?L('Paid to suppliers — goods not received yet'+(B.supAdvL&&B.supAdvL.length?' ('+B.supAdvL.map(x=>x.no+(x.status==='cancelled'?' cancelled, refund due':'')).join(', ')+')':''),B.supAdv,0,1):''}${B.advances?L('Staff cash advances',B.advances,0,1):''}${L('Total assets',B.assets,1)}
     <tr><td colspan="2"><b>LIABILITIES</b></td></tr>${L('Accounts payable (suppliers)',B.ap,0,1)}${L('Loans',B.loans,0,1)}${B.contrib?L('SSS / PhilHealth / Pag-IBIG to remit',B.contrib,0,1):''}${L('Total liabilities',B.liabilities,1)}
     <tr><td colspan="2"><b>OWNER'S EQUITY</b></td></tr>${L("Owner's capital",B.capital,0,1)}${L("Less owner's drawings",-B.drawings,0,1)}${L('Retained profit & opening values',B.retained,0,1)}${L("Total owner's equity",B.equity,1)}${L('Liabilities + equity',B.liabilities+B.equity,1)}</tbody></table>
-    <div class="unit">Management report from the app's data — for BIR filings, work with your accountant.</div></div></div>`}
+    <div class="unit">Management report from the app's data — for BIR filings, work with your accountant.</div></div></div>
+    ${eqCard(O.eq)}`}
+function eqCard(E){const pe=v=>(v<0?'−':v>0?'+':'')+peso(Math.abs(v)),det=(t,items,n)=>items&&items.length?`<details><summary>${t} <small class="unit">(${items.length})</small></summary><div class="eq-it">${items.map(i=>`<div><span>${day(i.d)} · ${esc(i.t)}</span><b>${pe(i.amt)}</b></div>`).join('')}</div></details>`:t;
+  if(!E)return '';if(E.err)return `<div class="panel eqc"><h3>⚖️ Equity on your start day</h3><p class="unit">${esc(E.err)}</p></div>`;
+  if(E.other)return `<div class="panel eqc"><h3>⚖️ Equity on your start day</h3><p class="unit">Open the <b>current month</b> to trace your equity back to the day you started.</p></div>`;
+  const ln=k=>E.lines.find(x=>x.k===k)||{amt:0,items:[]},pl=ln('pl'),cap=ln('cap'),drw=ln('drw'),op=ln('open'),lt=ln('late');
+  const lateItems=[...(op.items||[]),...(lt.items||[])];
+  return `<div class="panel eqc"><h3>⚖️ Equity on ${day(E.d)} — traced from your records</h3>
+    <p class="unit eq-lead">Today's equity, minus everything that changed it since ${day(E.d)}.</p>
+    <table class="stbl eq-t"><tbody>
+    <tr class="eq-tot"><td>Equity today (balance sheet)</td><td class="r">${peso(E.actual)}</td></tr>
+    <tr><td>${det('Less the profit made since then (net profit after owner\'s pay)',pl.items)}</td><td class="r ${-pl.amt<0?'eq-neg':''}">${pe(-pl.amt)}</td></tr>
+    <tr><td>${det('Less the capital you put in since then',cap.items)}</td><td class="r ${-cap.amt<0?'eq-neg':''}">${pe(-cap.amt)}</td></tr>
+    <tr><td>${det('Add back the drawings you took out since then',drw.items)}</td><td class="r">${pe(-drw.amt)}</td></tr>
+    <tr class="eq-big"><td>= Equity on ${day(E.d)}</td><td class="r">${peso(E.traced)}</td></tr></tbody></table>
+    ${lateItems.length?`<div class="eq-split"><div class="eq-sh">How that ${peso(E.traced)} splits</div><table class="stbl eq-t"><tbody>
+      <tr><td>Already in the system on ${day(E.d)}</td><td class="r">${peso(E.known)}</td></tr>
+      <tr><td>${det('Entered later as things you already had or owed that day',lateItems)}</td><td class="r ${E.later<0?'eq-neg':''}">${pe(E.later)}</td></tr></tbody></table>
+      <div class="unit eq-why">Open the second line and check each item: did it really exist on ${day(E.d)}? Equipment bought later, a loan taken later or stock received later should not be in this list — fix those and the equity above changes.</div></div>`:''}
+    ${E.start!=null?`<table class="stbl eq-t eq-cmp"><tbody><tr><td>What you remember</td><td class="r">${peso(E.start)}</td></tr>
+      <tr class="eq-gap ${Math.abs(E.diff)>=1?'bad':'ok'}"><td>${Math.abs(E.diff)>=1?(E.diff>0?'You remember more than the records show':'You remember less than the records show'):'Matches your records ✓'}</td><td class="r">${pe(E.diff)}</td></tr></tbody></table>
+      ${Math.abs(E.diff)>=1?`<div class="unit eq-why">Common reasons: something you owned that day was never entered (cash on hand, stock, receivables, equipment); a product cost changed before Dec 1 (those weren't logged); or the amount you remember was a different total (for example fixed assets only, before loans).</div>`:''}`:''}
+    <div class="eq-f eq-f2"><label>Start date<input type="date" class="edit-in" id="eq-d" value="${E.d}"></label><label>What you remember (optional, ₱)<input class="edit-in" id="eq-a" inputmode="decimal" value="${E.start!=null?E.start:''}" placeholder="e.g. 930,500"></label><button class="btn sm" data-eqset>${E.saved?'Update':'Save'}</button></div></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-eqset]');if(!b)return;const d=$('#eq-d').value,a=$('#eq-a').value.replace(/[₱,\s]/g,'');
+  if(!d){alert('Choose the start date');return}if(a!==''&&isNaN(+a)){alert('Type the amount as a number');return}b.disabled=true;try{await api('api_eqStart',session.token,d,a);toast('Saved — checking equity…');OW=await api('api_owner',session.token,OWym||'');drawStock()}catch(er){b.disabled=false;alert(errMsg(er))}});
 function owForm(kind,id){const O=OW,box=stBox(),acc=O.accounts,accSel=(k,v,empty)=>`<select class="edit-in" id="${k}">${empty?'<option value="">—</option>':''}${acc.map(a=>`<option value="${a.id}"${a.id===v?' selected':''}>${ACCI[a.type]||''} ${esc(a.name)}</option>`).join('')}</select>`;
   const x=id?({account:O.accounts,expense:O.expenses,asset:O.assets}[kind]||[]).find(r=>r.id===id)||{}:{};
   const T={account:'💰 Money account',expense:'🧾 Expense',move:'⇄ Transfer · owner · loan',asset:'🏢 Fixed asset'}[kind];
