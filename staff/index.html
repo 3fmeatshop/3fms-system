@@ -1395,6 +1395,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
 .apck{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;margin-right:8px;cursor:pointer}
 .selbar{position:sticky;bottom:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:14px;background:#7F1D1D;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .selbar .btn{background:#fff}
+.prxb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.prxh{margin-bottom:6px}.prxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}.prxg label{display:grid;gap:3px;font-size:13px}@media(max-width:760px){.prxg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1421,7 +1422,7 @@ body.sidenav #seg .snav .sn-sub .sn-row.on>.sn-item .sn-lbl,.snav .sn-sub .sn-ro
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 9:30 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Nov 30 · 10:15 AM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -5599,7 +5600,7 @@ function ptgtHTML(){const T=ST.ptgt;if(!T||!T.rows||!T.rows.length)return '';con
         <div class="ctprog"><i style="width:${pct}%;${pct>=100?'background:#15803d':''}"></i></div>
         <div class="unit">${r.target<=0?'✓ Stock is at max — nothing to make today':pct>=100?'✓ Target done':`<b>${qf(left)} ${u}</b> left to make`} · stock ${qf(r.avail)} / max ${qf(r.max)}${r.week&&r.week.length?` · last 7 days: made <b>${qf(r.week.reduce((a,w)=>a+w.m,0))}</b> of ${qf(r.week.reduce((a,w)=>a+w.t,0))} target`:''}</div></div>`}).join('')}</div>`}
 function prodHTML(){
-  if(!prodF)prodF={kind:'prod',used:[{code:'',qty:''}],made:[{code:'',qty:'',kg:''}],note:'',extra:''};
+  if(!prodF)prodF={kind:'prod',used:[{code:'',qty:''}],made:[{code:'',qty:'',kg:''}],note:'',extra:'',xb:{}};if(!prodF.xb)prodF.xb={};
   const cv=prodF.kind==='conv',mgr=me.role==='manager',C=prodCostJS();
   const tab=(kind,t,s)=>`<h3>${t} <small>${s}</small></h3><div class="sc"><table class="stbl lines pr"><thead><tr><th>Product</th><th style="width:100px">Qty</th><th>Unit</th>${mgr?(kind==='made'?'<th class="r">Cost / unit</th>':'<th class="r">Cost price<br><small>amount</small></th>'):''}<th></th></tr></thead><tbody>${prodLines(kind,C)}</tbody>${kind==='used'&&mgr?`<tfoot><tr><td colspan="3" class="r unit">Raw materials total</td><td class="r"><b id="prutot">${peso(prodF.used.reduce((a,l)=>{const p=pBy(l.code);return a+(p&&+l.qty>0?+l.qty*(p.cost||0):0)},0))}</b></td><td></td></tr></tfoot>`:''}</table></div><button class="btn sm" data-pradd="${kind}">+ Add line</button>`;
   return (cv?'':ptgtHTML())+`<div class="shead"><div><h2>${cv?'🔁 Conversion':'🏭 Production'}</h2><div class="unit">${cv?'Change one product into another: <b>whole chicken → cuts</b>, <b>kilo → packs</b>, <b>box → pieces</b>.':'Raw meat used goes out of stock; finished products (longganisa, siomai…) go in.'} The cost moves to the new product.</div></div><div class="sbtns"><button class="btn sm" data-sref>↻ Refresh</button></div></div>
@@ -5607,12 +5608,12 @@ function prodHTML(){
       return ks.length?`<div class="panel rcp"><b>📋 One-click recipe</b> <span class="unit">tap a product → its standard ${cv?'"from" items':'ingredients'} fill in; change the qty made and they follow</span><div class="rcp-chips">${ks.map(k=>`<button type="button" class="rcp-b${prodF.made.some(m=>m.code===k.replace(/^cv:/,''))?' on':''}" data-prrec="${esc(k)}">${esc(pBy(k.replace(/^cv:/,'')).name)}${S[k].batch?` <small>${qf(S[k].batch)} ${esc(String(pBy(k.replace(/^cv:/,'')).unit).toLowerCase())}</small>`:''}</button>`).join('')}</div></div>`
         :(mgr?`<div class="unit" style="margin:4px 0 10px">💡 Save a recipe once: add the product under ${cv?'"To"':'"Finished made"'} and tap <b>⚙ Recipe & yield</b>. Next time it is one click.</div>`:'')})()}
     <div class="panel">${tab('used',cv?'⬅ From':'🥩 Raw used','taken out of stock')}<div style="height:14px"></div>${tab('made',cv?'➡ To':'📦 Finished made','added to stock')}
-      <div class="fgrid">${cv?'':`<label>Other costs ₱ <small>(manpower, steaming / gas, electricity — not the items listed above)</small><input class="edit-in" type="number" step="0.01" inputmode="decimal" id="pr-extra" data-k="prx" value="${esc(prodF.extra)}" placeholder="0.00"></label>`}
-        <label class="${cv?'full':''}">Note (optional)<input class="edit-in" id="pr-note" data-k="prn" value="${esc(prodF.note)}" placeholder="${cv?'e.g. 10 kg whole chicken cut up':'e.g. 2 kg trimmings'}"></label></div>
+      ${cv?'':`<div class="prxb"><div class="prxh"><b>Other costs ₱</b> <small>(not the items listed above — goes into the cost of what is made, then COGS when sold)</small></div><div class="prxg">${[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].map(([k,t])=>`<label>${t}<input class="edit-in" type="number" step="0.01" min="0" inputmode="decimal" data-prx="${k}" data-k="prx${k}" value="${esc(prodF.xb[k]||'')}" placeholder="0.00"></label>`).join('')}</div><div class="unit">Total other costs: <b id="pr-xtot">${peso(+prodF.extra||0)}</b></div></div>`}<div class="fgrid">
+        <label class="${cv?'full':''}">Note (optional)<input class="edit-in" id="pr-note" data-k="prn" value="${esc(prodF.note)}" placeholder="${cv?'e.g. 10 kg whole chicken cut up':'e.g. Labor: Ana, Joy, Mel · 2 kg trimmings'}"></label></div>
       <div id="prsum">${prodSum(C,mgr)}</div>
       <div class="row-end"><button class="btn" data-prclear>Clear</button><button class="go" data-prsave>✓ Save ${cv?'conversion':'batch'}</button></div></div>
     <div class="panel"><h3>Recent</h3>${(ST.prod||[]).map(b=>`<div class="pocard"><div class="poh"><b>${b.kind==='conv'?'🔁':'🏭'} ${esc(b.no)}</b><span style="flex:1"></span><span class="unit">${stamp(b.at)} · ${esc(b.by)}</span></div>
-      <div class="unit">${b.kind==='conv'?'⬅':'🥩'} ${b.used.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)).join(', ')||'—'}<br>${b.kind==='conv'?'➡':'📦'} <b>${b.made.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)+(mgr&&l.costU?' @ '+peso(l.costU):'')).join(', ')}</b>${b.yieldPct!=null?` · yield <b>${b.yieldPct}%</b>${b.std?' (std '+b.std+'%)':''}`:b.lossPct!=null&&b.outKg?' · loss '+b.lossPct+'%':''}${b.abPct?` <span class="ychip bad">⚠ ${b.abPct}% below standard${mgr&&(b.abVal||b.waste)?' · ≈ '+peso(b.abVal||b.waste)+' extra loss':''}</span>`:''}${b.made.filter(l=>l.perG).map(l=>` · ${esc(l.name)} avg <b>${l.perG} g</b>${l.stdG?' ('+(l.wtPct>0?'+':'')+l.wtPct+'%)':''}`).join('')}${b.note?'<br>📝 '+esc(b.note):''}</div></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div>`}
+      <div class="unit">${b.kind==='conv'?'⬅':'🥩'} ${b.used.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)).join(', ')||'—'}<br>${b.kind==='conv'?'➡':'📦'} <b>${b.made.map(l=>esc(l.name)+' '+qf(l.qty)+' '+esc(l.unit)+(mgr&&l.costU?' @ '+peso(l.costU):'')).join(', ')}</b>${b.yieldPct!=null?` · yield <b>${b.yieldPct}%</b>${b.std?' (std '+b.std+'%)':''}`:b.lossPct!=null&&b.outKg?' · loss '+b.lossPct+'%':''}${b.abPct?` <span class="ychip bad">⚠ ${b.abPct}% below standard${mgr&&(b.abVal||b.waste)?' · ≈ '+peso(b.abVal||b.waste)+' extra loss':''}</span>`:''}${b.made.filter(l=>l.perG).map(l=>` · ${esc(l.name)} avg <b>${l.perG} g</b>${l.stdG?' ('+(l.wtPct>0?'+':'')+l.wtPct+'%)':''}`).join('')}${mgr&&+b.extra>0?'<br>💵 Other costs '+peso(b.extra)+(b.extraBy?': '+[['labor','Manpower'],['gas','Gas / steaming'],['power','Electricity'],['other','Others']].filter(([k])=>+b.extraBy[k]>0).map(([k,t])=>t.toLowerCase()+' '+peso(b.extraBy[k])).join(' · '):'')+(b.extraBy&&+b.extraBy.labor>0&&b.made.length===1&&+b.made[0].qty>0?' · manpower '+peso(Math.round(b.extraBy.labor/b.made[0].qty*100)/100)+' per '+esc(String(b.made[0].unit).toLowerCase()):''):''}${b.note?'<br>📝 '+esc(b.note):''}</div></div>`).join('')||'<div class="empty">Nothing yet.</div>'}</div>`}
 
 /* ---------- POS (cashier) — works offline, sends when online ---------- */
 const priceOf=p=>posPrice==='wholesale'?(p.wholesale||p.retail):p.retail;
@@ -6445,7 +6446,7 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
   if('bundles' in d){bundlesDialog();return}
   if('pullout' in d){pullDialog();return}
   if('pconv' in d){convDialog();return}
-  if(d.prkind){prodF=prodF||{};const keep=prodF;prodF={kind:d.prkind,used:keep.used||[{code:'',qty:''}],made:keep.made||[{code:'',qty:''}],note:keep.note||'',extra:''};drawStock();return}
+  if(d.prkind){prodF=prodF||{};const keep=prodF;prodF={kind:d.prkind,used:keep.used||[{code:'',qty:''}],made:keep.made||[{code:'',qty:''}],note:keep.note||'',extra:'',xb:{}};drawStock();return}
   if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!l.ok)){const n=prodF.used.filter(l=>l.auto&&l.code&&!l.ok).map(l=>'• '+(pBy(l.code)||{}).name).join('\n');
     alert('Checklist not done — tick ✓ each recommended item after checking the actual qty used (change the qty if different, or ✕ remove it):\n\n'+n);const b=document.querySelector('.prchk:not(.on)');if(b)b.scrollIntoView({block:'center'});return}
   if('prsave' in d&&prodF.used.some(l=>l.auto&&l.code&&!(+l.qty>0))){alert('Type the qty used for (or ✕ remove it if not used):\n\n'+prodF.used.filter(l=>l.auto&&l.code&&!(+l.qty>0)).map(l=>'• '+(pBy(l.code)||{}).name).join('\n'));return}
@@ -6453,7 +6454,7 @@ async function stockClick(e){if(!STOCKV.includes(view))return;
     if(!made.length)return alert('Add the finished product made and its qty.');
     const over=used.filter(l=>{const p=pBy(l.code);return p&&+l.qty>p.avail});
     if(over.length&&!confirm('Stock in the system is lower than what you used for: '+over.map(l=>pBy(l.code).name).join(', ')+'. Save anyway?'))return;
-    await busy(async()=>{const bt=await api('api_production',session.token,{kind:prodF.kind,used,made,note:prodF.note,extra:prodF.extra});prodF=null;toast((bt.kind==='conv'?'🔁 Conversion ':'🏭 Batch ')+bt.no+' saved — stock & cost updated');stAfter()});return}
+    await busy(async()=>{const bt=await api('api_production',session.token,{kind:prodF.kind,used,made,note:prodF.note,extra:prodF.extra,extraBy:prodF.xb});prodF=null;toast((bt.kind==='conv'?'🔁 Conversion ':'🏭 Batch ')+bt.no+' saved — stock & cost updated');stAfter()});return}
   // POS
   if(d.pcat!==undefined){posCat=d.pcat;drawStock();return}
   if(d.padd2){addToCart(d.padd2);return}
@@ -6500,7 +6501,7 @@ function stockInput(e){if(!STOCKV.includes(view))return;const t=e.target,d=t.dat
   if(poEdit&&({'po-rt':'rtype','po-et':'etime','po-pay':'pay','po-due':'due','po-by':'payBy','po-inv':'inv','po-d':'d'})[t.id]){poEdit[({'po-rt':'rtype','po-et':'etime','po-pay':'pay','po-due':'due','po-by':'payBy','po-inv':'inv','po-d':'d'})[t.id]]=t.value;return}
   if(poEdit&&t.id==='po-sup'){poEdit.supplier=t.value;return}if(poEdit&&t.id==='po-exp'){poEdit.expected=t.value;return}if(poEdit&&t.id==='po-note'){poEdit.note=t.value;return}
   if(prodF&&t.id==='pr-note'){prodF.note=t.value;return}
-  if(prodF&&t.id==='pr-extra'){prodF.extra=t.value;prodRefresh();return}
+  if(prodF&&t.dataset&&t.dataset.prx){prodF.xb[t.dataset.prx]=t.value;const tot=Object.values(prodF.xb).reduce((a,v)=>a+(+v>0?+v:0),0);prodF.extra=tot?String(Math.round(tot*100)/100):'';const e=document.getElementById('pr-xtot');if(e)e.textContent=peso(tot);prodRefresh();return}
   if(t.id==='rc-why'&&rcC){rcC.lossWhy=t.value;return}
   if(t.id==='fx-why'&&rcC){rcC.why=t.value;return}
   if(d.ck!==undefined&&rcC){const c=rcC.cuts[+d.ck];c.ck=t.value;c.ckSet=true;t.classList.add('ckm');ckLive();return}
