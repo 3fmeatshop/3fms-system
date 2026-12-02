@@ -2227,7 +2227,7 @@ html body.sidenav #seg .snav .sn-item:focus-visible{outline:3px solid #F5C518!im
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 2 · 10:45 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 2 · 11:15 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -4711,7 +4711,10 @@ function opsHomeHTML(prepTodo,dispTodo,way){
   const poAll=S&&S.pos?S.pos:[],poDue=poAll.filter(p=>p.status==='open'&&p.expected&&p.expected<=td).sort((a,b)=>String(a.expected).localeCompare(String(b.expected))),poFa=poAll.filter(p=>p.status==='for approval');
   const poGot=poAll.filter(p=>p.status!=='cancelled'&&p.recv&&p.recv.at&&iso(new Date(p.recv.at))===td),rets=retList('to check');
   const PT=S&&S.ptgt&&S.ptgt.rows?S.ptgt.rows.filter(r=>r.target>0):[],ptT=PT.reduce((a,r)=>a+r.target,0),ptM=PT.reduce((a,r)=>a+Math.min(r.made,r.target),0),ptLeft=PT.filter(r=>r.made<r.target).sort((a,b)=>(b.target-b.made)/b.target-(a.target-a.made)/a.target);
-  const prods=S&&S.products?S.products.filter(p=>p.on&&!p.na):[],outP=prods.filter(p=>+p.avail<=0),lowP=prods.filter(p=>+p.avail>0&&+p.reorder>0&&+p.avail<=+p.reorder);
+  const prods=S&&S.products?S.products.filter(p=>p.on&&!p.na):[],outAll=prods.filter(p=>+p.avail<=0),
+    onPO=(()=>{const m=new Map();poAll.filter(p=>p.status==='open'||p.status==='for approval').forEach(p=>{if(p.kind==='carcass'||p.carcass)prods.filter(x=>/pork/i.test(x.cat||'')).forEach(x=>{if(!m.has(x.code))m.set(x.code,p)});else(p.items||[]).forEach(i=>{if(i.code&&!m.has(i.code))m.set(i.code,p)})});return m})(),
+    planned=new Set((S&&S.ptgt&&S.ptgt.rows?S.ptgt.rows:[]).filter(r=>r.target>r.made).map(r=>r.code)),
+    outP=outAll.filter(p=>!onPO.has(p.code)&&!planned.has(p.code)),outOrd=outAll.filter(p=>onPO.has(p.code)&&onPO.get(p.code).status==='open'),lowP=prods.filter(p=>+p.avail>0&&+p.reorder>0&&+p.avail<=+p.reorder);
   const unpaid=mgr&&S&&S.prod?S.prod.filter(b=>b.kind!=='conv'&&+b.extra>0&&!b.payFrom):[];
   const poName=p=>esc(p.no)+' · '+esc(p.supplier||'')+(p.carcass?' · live pig '+(p.carcass.heads||'')+' head'+(+p.carcass.heads===1?'':'s'):(p.items&&p.items.length?' · '+p.items.length+' item'+(p.items.length===1?'':'s'):''));
   const thenL=[...poDue.slice(0,2).map(p=>'receive '+esc(p.no)+' ('+esc(p.supplier||'')+')'),...ptLeft.slice(0,1).map(r=>'make '+esc(r.name)+' '+qf(r2(r.target-r.made))+' '+esc(String(r.unit).toLowerCase()))];
@@ -4748,8 +4751,9 @@ function opsHomeHTML(prepTodo,dispTodo,way){
     poDue.map(p=>li('data-view="recv"',p.carcass?'🐖':'📦',poName(p),p.expected<td?'expected '+day(p.expected)+' — late':'expected today',p.expected<td?'Late':'Today',p.expected<td?'bad':'warn')).join('')+rets.map(({o,r})=>li('data-view="recv"','↩',esc(r.product||'Return')+' '+(r.qty?fmt(r.qty)+' '+esc(r.unit||''):''),esc(o.customer)+' · return to check','Check','warn')).join('')+poGot.map(p=>li('data-view="recv"','✓',poName(p),'received '+time12(new Date(p.recv.at)),'Received','ok')).join('')):'';
   const makeCard=PT.length?card('make','🏭','Production',`${qf(ptM)}<small>/${qf(ptT)}</small>`,ptLeft.length?`made vs today's target · next: <b>${esc(ptLeft[0].name)}</b> ${qf(r2(ptLeft[0].target-ptLeft[0].made))} ${esc(String(ptLeft[0].unit).toLowerCase())} to go`:'✓ all targets done',ptLeft.length?'warn':'ok',ptT?ptM/ptT:null,
     PT.map(r=>`<button class="oh-li oh-pr${r.made>=r.target?' oh-ok':' oh-warn'}" data-view="prod"><span class="oh-nm"><b>${esc(r.name)}</b><small>${r.made>=r.target?'✓ target done':qf(r2(r.target-r.made))+' '+esc(String(r.unit).toLowerCase())+' to make'} · stock ${qf(r.avail)}</small>${mbar(r.target?Math.min(1,r.made/r.target):1,r.made>=r.target?'ok':'warn')}</span>${pill(qf(r.made)+'/'+qf(r.target),r.made>=r.target?'ok':'warn')}<i>›</i></button>`).join('')):'';
-  const stockCard=S?card('stock','📦','Out of stock',outP.length,outP.length||lowP.length?`product${outP.length===1?'':'s'} out${lowP.length?` · <b>${lowP.length} running low</b>`:''} — order (P.O.) or produce`:'nothing out of stock',outP.length?'bad':lowP.length?'warn':'ok',null,
-    [...outP.map(p=>[p,'Out','bad']),...lowP.map(p=>[p,'Low','warn'])].map(([p,t,k])=>li(`data-view="${(S.pset||{})[p.code]?'prod':'inv'}"`,(S.pset||{})[p.code]?'🏭':'📦',esc(p.name),(t==='Out'?'0':qf(p.avail))+' '+esc(String(p.unit).toLowerCase())+' left'+(+p.reorder>0?' · reorder at '+qf(p.reorder):'')+((S.pset||{})[p.code]?' · has a recipe — produce':''),t,k)).join('')):'';
+  const cover=p=>{const q=onPO.get(p.code);return q?(q.status==='open'?' · on '+esc(q.no)+(q.expected?' (expected '+day(q.expected)+')':''):' · '+esc(q.no)+' waiting for your approval'):planned.has(p.code)?' · in today\'s production plan':''};
+  const stockCard=S?card('stock','📦','Out of stock',outAll.length,outAll.length||lowP.length?`product${outAll.length===1?'':'s'} out${outAll.length-outP.length?` · ${outAll.length-outP.length} already on order / planned`:''}${lowP.length?` · <b>${lowP.length} running low</b>`:''}${outP.length?' — order (P.O.) or produce':''}`:'nothing out of stock',outP.length?'bad':outAll.length||lowP.length?'warn':'ok',null,
+    [...outAll.map(p=>[p,onPO.has(p.code)||planned.has(p.code)?'Ordered':'Out',onPO.has(p.code)||planned.has(p.code)?'warn':'bad']),...lowP.map(p=>[p,'Low','warn'])].map(([p,t,k])=>li(`data-view="${(S.pset||{})[p.code]?'prod':'inv'}"`,(S.pset||{})[p.code]?'🏭':'📦',esc(p.name),(t==='Low'?qf(p.avail):'0')+' '+esc(String(p.unit).toLowerCase())+' left'+cover(p)+(t!=='Low'||!(+p.reorder>0)?'':' · reorder at '+qf(p.reorder))+(t==='Out'&&(S.pset||{})[p.code]?' · has a recipe — produce':''),t,k)).join('')):'';
   const apN=appr.length+poFa.length+unpaid.length;
   const apprCard=mgr&&apN?card('appr','📝','Approvals',apN,'waiting for the manager','bad',null,
     appr.map(({o,i,q})=>li(`data-jump="${o.id}"`,'⚖️',esc(i.product)+' short '+fmt(q)+' '+esc(i.unit),esc(o.customer)+' · '+day(o.delivery),'Short','bad')).join('')
@@ -4758,7 +4762,7 @@ function opsHomeHTML(prepTodo,dispTodo,way){
   const prepMap={};pO.forEach(o=>pAct(o).forEach(i=>{const k=String(i.product).toUpperCase()+'|'+String(i.unit).toLowerCase(),r=prepMap[k]||(prepMap[k]={name:i.product,u:i.unit,q:0,n:0,d:0});r.q=r2(r.q+(+i.qty||0));r.n++;if(done(i))r.d++}));
   const prepList=Object.values(prepMap).sort((a,b)=>(a.d>=a.n)-(b.d>=b.n)||b.q-a.q);
   return `<div class="oh oh2"><div class="oh2-main">
-    ${helloHTML({hm,dCut,pCut,dLeft:dP-dX,dTime:left(dCut-hm),nxt:nxt?nxt.customer+' '+dWin(nxt).t:'',carry,pLeft:pN-pD,pTime:left(pCut-hm),outN:outP.length,outNames:outP.slice(0,3).map(p=>esc(p.name)).join(', ')+(outP.length>3?', more':''),poDueN:poDue.length,poDue:poDue.slice(0,2).map(p=>esc(p.no)+' ('+esc(p.supplier||'')+')').join(' and ')+(poDue.length>2?' and '+(poDue.length-2)+' more':''),prodLeft:ptLeft.length?esc(ptLeft[0].name)+' '+qf(r2(ptLeft[0].target-ptLeft[0].made))+' '+esc(String(ptLeft[0].unit).toLowerCase()):'',overN:overO.length,apprN:appr.length,poFaN:poFa.length,unpaidN:unpaid.length})}
+    ${helloHTML({hm,dCut,pCut,dLeft:dP-dX,dTime:left(dCut-hm),nxt:nxt?nxt.customer+' '+dWin(nxt).t:'',carry,pLeft:pN-pD,pTime:left(pCut-hm),outN:outP.length,outNames:outP.slice(0,3).map(p=>esc(p.name)).join(', ')+(outP.length>3?', more':''),outOrdN:outOrd.length,outOrdPO:[...new Set(outOrd.map(p=>onPO.get(p.code)))].slice(0,2).map(p=>esc(p.no)+(p.expected?' (expected '+day(p.expected)+')':'')).join(', '),poDueN:poDue.length,poDue:poDue.slice(0,2).map(p=>esc(p.no)+' ('+esc(p.supplier||'')+')').join(' and ')+(poDue.length>2?' and '+(poDue.length-2)+' more':''),prodLeft:ptLeft.length?esc(ptLeft[0].name)+' '+qf(r2(ptLeft[0].target-ptLeft[0].made))+' '+esc(String(ptLeft[0].unit).toLowerCase()):'',overN:overO.length,apprN:appr.length,poFaN:poFa.length,unpaidN:unpaid.length})}
     ${annHTML()}
     <div class="oh-grid">
       ${overO.length?card('over','🚨','Overdue',overO.length,'past '+t24(settings.stdBefore)+' — dispatch now','bad',null,overO.map(o=>row(o,'Not yet out','bad')).join('')):''}
@@ -4951,13 +4955,14 @@ function botTips(c){const T=[],K=MYK&&MYK.kpi?MYK.kpi:[],kOf=k=>K.find(x=>x.key=
     if(c.apprN)add(95,`<b>${c.apprN} short item${c.apprN>1?'s need':' needs'} your decision</b> before dispatch.`,'','');
     if(c.poFaN)add(90,`<b>${c.poFaN} receiving${c.poFaN>1?'s':''}</b> waiting for your approval.`,'','po');
     if(c.unpaidN)add(70,`<b>${c.unpaidN} production batch${c.unpaidN>1?'es have':' has'}</b> no "Paid from" yet.`,'','prod');
-    if(c.outN)add(60,`<b>${c.outN} product${c.outN>1?'s are':' is'} out of stock.</b> Approve a P.O. or plan production.`,'','inv');
+    if(c.outN)add(60,`<b>${c.outN} product${c.outN>1?'s are':' is'} out of stock</b> with no P.O. or production plan yet${c.outNames?' ('+c.outNames+')':''}. Make a P.O. or plan production.`,'','po');
+    else if(c.outOrdN)add(30,`<b>${c.outOrdN} out-of-stock product${c.outOrdN>1?'s are':' is'} on order:</b> ${c.outOrdPO}. Receive it when it arrives.`,'','recv');
     if(c.pLeft&&c.hm>=c.pCut)add(85,`Tomorrow's orders are late: <b>${c.pLeft} item${c.pLeft>1?'s':''}</b> still not prepared.`,'','prep');
   } else {
     if(c.dLeft&&c.hm<c.dCut)add(100,`Dispatch the <b>${c.dLeft} remaining order${c.dLeft>1?'s':''}</b> before ${t24(settings.stdBefore)} (${c.dTime}).${c.nxt?' Next: <b>'+esc(c.nxt)+'</b>.':''}`,'teamDisp','disp');
     if(c.carry)add(96,`Finish the <b>${c.carry} carry-over order${c.carry>1?'s':''}</b> first. They are priority this morning.`,'prepOn','prep');
     if(c.pLeft)add(c.hm>=c.pCut?98:c.hm>=c.dCut?92:80,c.hm>=c.pCut?`Tomorrow's orders are late: <b>${c.pLeft} item${c.pLeft>1?'s':''}</b> still not prepared. Finish them now.`:`Prepare <b>${c.pLeft} item${c.pLeft>1?'s':''}</b> for tomorrow before ${t24(prepBy())}${c.pTime?' ('+c.pTime+')':''}.`,kOf('prepOn')?'prepOn':'teamPrep','prep');
-    if(c.outN&&kOf('stockReady'))add(88,`<b>${c.outN} product${c.outN>1?'s are':' is'} out of stock</b>${c.outNames?' ('+c.outNames+')':''}. Make a P.O. or plan production before prep day.`,'stockReady','po');
+    if(c.outN&&kOf('stockReady'))add(88,`<b>${c.outN} product${c.outN>1?'s are':' is'} out of stock</b> with no P.O. yet${c.outNames?' ('+c.outNames+')':''}. Make a P.O. or plan production before prep day.`,'stockReady','po');
     if(c.poDueN)add(74,`Receive <b>${c.poDue}</b>. Weigh and count everything before you sign.`,kOf('accGen')?'accGen':'','recv');
     if(c.prodLeft)add(66,`Production: make <b>${c.prodLeft}</b> more to reach today's target.`,kOf('prod')?'prod':'','prod');
     const top2=T.slice().sort((a,b)=>b.p-a.p).slice(0,2).map(x=>x.k),wk=K.filter(x=>x.low&&BOT_KPI[x.key]&&!top2.includes(x.key)).sort((a,b)=>a.o-b.o)[0];
