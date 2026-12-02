@@ -2171,6 +2171,8 @@ html body.sidenav #seg .snav .sn-row:not(.on)>.sn-item:active{background:#FBEFF0
 html body.sidenav #seg .snav .sn-row.on>.sn-item{transition:none!important}
 @media (hover:none){html body.sidenav #seg .snav .sn-row:not(.on)>.sn-item:hover{background:transparent}}
 @media (prefers-reduced-motion:reduce){html body.sidenav #seg .snav .sn-sub,html body.sidenav #seg .snav .sn-car{transition:none}}
+html body.sidenav #seg .snav .sn-item:focus,html body.sidenav #seg .snav .sn-car:focus{outline:none}
+html body.sidenav #seg .snav .sn-item:focus-visible{outline:3px solid #F5C518!important;outline-offset:-3px}
 /* quotations */
 .qt-srch{max-width:420px;margin:0 0 12px}
 .qt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -2224,7 +2226,7 @@ html body.sidenav #seg .snav .sn-row.on>.sn-item{transition:none!important}
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 11:30 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 2 · 8:50 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -4599,9 +4601,12 @@ const snSig=nodes=>{const w=xs=>xs.map(x=>[snId(x),x.t,x.ic,x.g||'',x.c||'',x.ki
 const snHas=x=>!!(x.kids&&x.kids.length);
 const snDeepOn=x=>!!(x.on||x.kidOn||(x.kids||[]).some(snDeepOn));
 function snNode(x,lvl,open){const k=snHas(x);
-  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}${k&&open?' exp':''}" data-snid="${esc(snId(x))}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${k?` data-snk="${esc(snId(x))}" aria-expanded="${open?'true':'false'}"`:''} title="${esc(x.t)}"><span class="sn-ic">${icoE(x.ic)}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${k?`<button type="button" class="sn-car" tabindex="-1" aria-hidden="true">▸</button>`:''}</div>
+  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}${k&&open?' exp':''}" data-on="${x.on?1:0}" data-snid="${esc(snId(x))}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${k?` data-snk="${esc(snId(x))}" aria-expanded="${open?'true':'false'}"`:''} title="${esc(x.t)}"><span class="sn-ic">${icoE(x.ic)}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${k?`<button type="button" class="sn-car" tabindex="-1" aria-hidden="true">▸</button>`:''}</div>
     ${k?`<div class="sn-sub${open?' open':''}"${open?'':' hidden'}>${snList(x.kids,lvl+1)}</div>`:''}`}
 function snList(list,lvl){const cur=list.find(k=>snHas(k)&&snDeepOn(k));return list.map(k=>snNode(k,lvl,k===cur)).join('')}   // only the list holding the current page starts open
+/* main bars: the red highlight goes to the bar whose list is OPEN; the bar of the current page (if closed) keeps a thin red mark */
+function snPaintMain(nav){nav=nav||document.querySelector('#seg>nav.snav');if(!nav)return;const mains=[...nav.querySelectorAll(':scope>.sn-row.sn-main')],open=mains.find(r=>r.classList.contains('exp'));
+  mains.forEach(r=>{const real=r.dataset.on==='1',vis=open?r===open:real;r.classList.toggle('on',vis);r.classList.remove('here')})}
 function snCur(nodes){let r=null;const w=xs=>xs.forEach(x=>{if(x.on)r=x;if(x.kids)w(x.kids)});w(nodes);return r}
 function snavHTML(nodes,title){SNQ={nodes,title};const c=snCur(nodes);
   return `<button class="sn-mbar" data-snm aria-label="Open the menu"><span class="sn-mb">☰</span><span class="sn-ml">${c?icoE(c.ic)+esc(c.t):esc(title)}</span></button>`}
@@ -4611,15 +4616,15 @@ function segPaint(html){const seg=$('#seg');let nav=seg.querySelector(':scope>na
   if(!bk)seg.insertAdjacentHTML('beforeend','<div class="sn-back" data-snm></div>');
   if(!nav){seg.insertAdjacentHTML('beforeend','<nav class="snav" aria-label="Menu"></nav>')}snSync()}
 function snSync(){const nav=document.querySelector('#seg>nav.snav');if(!nav||!SNQ)return;const {nodes,title}=SNQ,sig=snSig(nodes)+'|'+title;
-  if(nav.dataset.sig!==sig){const st=nav.scrollTop;nav.innerHTML=`<div class="sn-top"><span class="b3 logo3f sn-logo" aria-hidden="true"></span><span class="sn-title">3FMS SYSTEM<small>${esc(title)}</small></span><button type="button" class="sn-x" data-snm aria-label="Close the menu">✕</button></div>${snList(nodes,0)}`;nav.dataset.sig=sig;nav.scrollTop=st;return}
+  if(nav.dataset.sig!==sig){const st=nav.scrollTop;nav.innerHTML=`<div class="sn-top"><span class="b3 logo3f sn-logo" aria-hidden="true"></span><span class="sn-title">3FMS SYSTEM<small>${esc(title)}</small></span><button type="button" class="sn-x" data-snm aria-label="Close the menu">✕</button></div>${snList(nodes,0)}`;nav.dataset.sig=sig;nav.scrollTop=st;snPaintMain(nav);return}
   const all=[];const w=xs=>xs.forEach(x=>{all.push(x);if(x.kids)w(x.kids)});w(nodes);
-  all.forEach(x=>{const r=nav.querySelector(`.sn-row[data-snid="${CSS.escape(snId(x))}"]`);if(!r)return;r.classList.toggle('on',!!x.on);
+  all.forEach(x=>{const r=nav.querySelector(`.sn-row[data-snid="${CSS.escape(snId(x))}"]`);if(!r)return;r.dataset.on=x.on?'1':'0';r.classList.toggle('on',!!x.on);
     const it=r.querySelector(':scope>.sn-item'),n=it&&it.querySelector('.sn-n');if(!it)return;
-    if(x.n){if(n){if(n.textContent!==String(x.n))n.textContent=x.n}else{const car=it.querySelector('.sn-lbl');car.insertAdjacentHTML('afterend',`<span class="sn-n">${x.n}</span>`)}}else if(n)n.remove()})}
+    if(x.n){if(n){if(n.textContent!==String(x.n))n.textContent=x.n}else{const car=it.querySelector('.sn-lbl');car.insertAdjacentHTML('afterend',`<span class="sn-n">${x.n}</span>`)}}else if(n)n.remove()});snPaintMain(nav)}
 const snRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function snSet(sub,open,anim){if(!sub||!sub.classList.contains('sn-sub'))return;const row=sub.previousElementSibling,it=row&&row.querySelector(':scope>.sn-item');
   if(sub.classList.contains('open')===open&&sub.hidden===!open)return;
-  sub.classList.toggle('open',open);if(row)row.classList.toggle('exp',open);if(it)it.setAttribute('aria-expanded',open?'true':'false');clearTimeout(sub.__t);
+  sub.classList.toggle('open',open);if(row)row.classList.toggle('exp',open);if(it)it.setAttribute('aria-expanded',open?'true':'false');clearTimeout(sub.__t);if(row&&row.classList.contains('sn-main'))snPaintMain(row.closest('nav.snav'));
   if(!anim||snRM()){sub.hidden=!open;sub.style.height='';sub.style.opacity='';return}
   if(open){sub.hidden=false;const h=sub.scrollHeight;sub.style.height='0px';sub.style.opacity='0';void sub.offsetHeight;sub.style.height=h+'px';sub.style.opacity='1'}
   else{sub.style.height=sub.scrollHeight+'px';sub.style.opacity='1';void sub.offsetHeight;sub.style.height='0px';sub.style.opacity='0'}
@@ -4633,8 +4638,9 @@ function snFollow(){const nav=document.querySelector('#seg>nav.snav');if(!nav)re
   let r=on;while(r){const sub=r.parentElement&&r.parentElement.closest('.sn-sub');if(!sub)break;keep.add(sub);r=sub.previousElementSibling}
   nav.querySelectorAll('.sn-sub').forEach(s=>snSet(s,keep.has(s),false));if(on){const n=nav.getBoundingClientRect(),b=on.getBoundingClientRect();if(b.top<n.top+60||b.bottom>n.bottom)nav.scrollTop+=b.top-n.top-120}}
 /* light up the tapped item at once (and its main bar), update the ☰ label */
-function snMark(it){const nav=it.closest('nav.snav');if(!nav)return;nav.querySelectorAll('.sn-row.on').forEach(r=>r.classList.remove('on'));const row=it.closest('.sn-row');row.classList.add('on');
-  let s=row.parentElement.closest('.sn-sub');while(s){const pr=s.previousElementSibling;if(pr&&pr.classList.contains('sn-main'))pr.classList.add('on');s=pr?pr.parentElement.closest('.sn-sub'):null}
+function snMark(it){const nav=it.closest('nav.snav');if(!nav)return;nav.querySelectorAll('.sn-row').forEach(r=>{r.classList.remove('on','here');r.dataset.on='0'});const row=it.closest('.sn-row');row.classList.add('on');row.dataset.on='1';
+  let s=row.parentElement.closest('.sn-sub');while(s){const pr=s.previousElementSibling;if(pr&&pr.classList.contains('sn-main')){pr.classList.add('on');pr.dataset.on='1'}s=pr?pr.parentElement.closest('.sn-sub'):null}
+  if(!row.parentElement.closest('.sn-sub'))nav.querySelectorAll(':scope>.sn-row.exp').forEach(r=>snSet(r.nextElementSibling,false,false));snPaintMain(nav);
   const ml=document.querySelector('#seg .sn-ml'),ic=it.querySelector('.sn-ic'),lb=it.querySelector('.sn-lbl');if(ml&&ic&&lb)ml.innerHTML=ic.innerHTML+esc(lb.textContent)}
 function snOpen(on){const b=document.body,was=b.classList.contains('snopen');if(on===was)return;if(on)snFollow();b.classList.toggle('snopen',on);b.classList.remove('sncol');
   if(on)setTimeout(()=>{const x=document.querySelector('.snav .sn-x');if(x)x.focus({preventScroll:true})},260);
