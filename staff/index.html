@@ -2160,6 +2160,17 @@ html body .hello.bot.bn3 [data-ohgo]:focus-visible{outline:3px solid #F5C518;out
 .setg .setg-c:hover{border-color:rgba(140,15,26,.35)}.setg .setg-c[data-setnone]{cursor:default}.setg .setg-c[data-setnone] i{display:none}
 .setg .setg-ic{flex:0 0 40px;height:40px;border-radius:12px;background:#FBF1F1;display:grid;place-items:center;font-size:20px}
 .setg .setg-c b{display:block;font-size:15px}.setg .setg-c small{display:block;font-size:12.5px;color:#6B7280;margin-top:2px}.setg .setg-c>span:nth-child(2){flex:1}.setg .setg-c i{font-style:normal;font-size:20px;color:#B9A9A0}
+/* ===== ☰ drawer: accordion animation, chevron, instant tap feedback (no sticky hover on touch) ===== */
+html body.sidenav #seg .snav{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+html body.sidenav #seg .snav .sn-sub{overflow:hidden;transition:height .22s ease,opacity .2s ease;will-change:height}
+html body.sidenav #seg .snav .sn-car{display:grid;place-items:center;transition:transform .2s ease,color .2s;font-size:13px}
+html body.sidenav #seg .snav .sn-row.exp>.sn-car{transform:rotate(90deg)}
+html body.sidenav #seg .snav .sn-item,html body.sidenav #seg .snav .sn-car{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+html body.sidenav #seg .snav .sn-sub .sn-item{min-height:40px}
+html body.sidenav #seg .snav .sn-row:not(.on)>.sn-item:active{background:#FBEFF0!important}
+html body.sidenav #seg .snav .sn-row.on>.sn-item{transition:none!important}
+@media (hover:none){html body.sidenav #seg .snav .sn-row:not(.on)>.sn-item:hover{background:transparent}}
+@media (prefers-reduced-motion:reduce){html body.sidenav #seg .snav .sn-sub,html body.sidenav #seg .snav .sn-car{transition:none}}
 /* quotations */
 .qt-srch{max-width:420px;margin:0 0 12px}
 .qt-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
@@ -2213,7 +2224,7 @@ html body .hello.bot.bn3 [data-ohgo]:focus-visible{outline:3px solid #F5C518;out
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 3:00 AM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 1 · 11:30 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -3320,7 +3331,7 @@ function render(){setTimeout(()=>{annBar();if(me&&session&&!ANNat&&!ANNload)annL
   if(!tabs.some(t=>t[0]===view))view=tabs[0][0];
   if(me.role==='ops'&&view==='recv'&&!ST)loadStock().then(()=>{if(view==='recv')renderStock('recv',true)}).catch(()=>{});
   $('#seg').style.display=tabs.length<2?'none':'';$('#seg').classList.toggle('opsseg',!!opsSeg);document.body.classList.toggle('sidenav',!!opsSeg);
-  if(opsSeg)$('#seg').innerHTML=opsSeg;else $('#seg').innerHTML=tabs.map(([k,l,a])=>`<button data-view="${k}" class="${view===k||(k==='pos'&&view==='srep')?'on':''}">${l}${a?` (${a.length})`:''}${k==='delivered'&&nFail?` <small style="color:var(--rose)">· ↩ ${nFail}</small>`:''}</button>`).join('');
+  if(opsSeg)segPaint(opsSeg);else{SNQ=null;$('#seg').innerHTML=tabs.map(([k,l,a])=>`<button data-view="${k}" class="${view===k||(k==='pos'&&view==='srep')?'on':''}">${l}${a?` (${a.length})`:''}${k==='delivered'&&nFail?` <small style="color:var(--rose)">· ↩ ${nFail}</small>`:''}</button>`).join('');}
   if(STOCKV.includes(view)){if(!document.querySelector(`#list .rep[data-v="${view}"]`))renderStock(view);return}
   if(view==='points'){if(!document.querySelector('#list .rep[data-v="points"]'))renderPoints();return}
   if(view==='month'||view==='mgr'){if(!document.querySelector(`#list .rep[data-v="${view}"]`))renderReport();return}
@@ -4312,11 +4323,6 @@ function resetChecks(o,i){removeFollowUp(i);i.checked=null;i.short=null;o.approv
 async function saveThenAsync(){if(dirtyOrders().length){clearTimeout(flushTimer);try{await flush()}catch(e){}}}
 document.addEventListener('click',async e=>{
   if(e.target.closest('[data-snm]')){snOpen(!document.body.classList.contains('snopen'));return}
-  if(e.target.closest('.snav .sn-item'))snOpen(false);      // phone: picking a screen closes the menu
-  if(e.target.closest('[data-snb]')){if(window.innerWidth<900){snOpen(false);return}const c=document.body.classList.toggle('sncol');try{localStorage.setItem('fms_sncol',c?'1':'0')}catch(_){}return}
-  const tg=e.target.closest('[data-sntog]');if(tg){const k=tg.dataset.sntog,sub=tg.closest('.sn-row').nextElementSibling;
-    if(sub&&sub.classList.contains('sn-sub')){sub.hidden=!sub.hidden;if(!sub.hidden)snCloseSibs(tg.closest('.sn-row'));tg.textContent=sub.hidden?'▸':'▾';SNST[k]=!sub.hidden}else{SNST[k]=tg.textContent.trim()!=='▾';render()}
-    try{localStorage.setItem('fms_snst',JSON.stringify(SNST))}catch(_){}return}
   const im=e.target.closest('img[data-ph]');if(im){$('#v-img').src=im.src;$('#v-cap').textContent=im.dataset.cap;$('#viewer').classList.add('on');return}
   const og=e.target.closest('[data-ohgo]');if(og){view=og.dataset.ohgo;openId=null;editId=null;render();window.scrollTo(0,0);return}
   const j=e.target.closest('[data-jump]');if(j){const t=find(j.dataset.jump);if(t){view=stage(t);openId=t.id;editId=null;dateF=t.delivery;render();const el=document.getElementById('c-'+t.id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
@@ -4584,29 +4590,61 @@ function actHTML(){if(!ACF.from){const[f,t]=srPreset('today');ACF.from=f;ACF.to=
 function acCsv(){downloadCsv([['Date','Time','Type','What','Details','Reference','Staff','Amount']].concat(acRows().map(r=>{const d=new Date(r.t);return [ymdL(d),r.x&&r.x.nt?'':time12(d),(ACT[r.type]||[,r.type])[1],r.act,r.what,r.ref,r.by,r.amt!=null?r.amt:'']})),'3FMS-activity-'+ACF.from+'-to-'+ACF.to+'.csv')}
 
 /* ---------- SIDE MENU (tablet / computer) ---------- */
-let SNST={};try{SNST=JSON.parse(localStorage.getItem('fms_snst')||'{}')||{}}catch(e){}   // open / closed state of each dropdown
-/* the menu is a slide-in drawer now — no collapsed rail */
+/* ===== ☰ MENU DRAWER — stays on the page (refreshes only patch the highlight & counts), ACCORDION (one list open per level, animated),
+   instant highlight on tap: the tapped item lights up and the menu closes first, then the page loads ===== */
+let SNQ=null;
 const snIc=t=>{const m=String(t).match(/^(\p{Extended_Pictographic}️?|[↩⏱⇄✕])\s*/u);return m?[m[1],String(t).slice(m[0].length)]:['•',String(t)]};
-// node: {ic,t,n,c,attrs,on,kids:[...],key}
-/* ACCORDION: only one list open at a time on each level — opening one closes the others (the one with the current page wins) */
-const snOpenOf=x=>!!(x.kids&&x.kids.length&&(x.key in SNST?SNST[x.key]:!!(x.on||x.kidOn)));
-function snList(list,lvl){const op=list.filter(snOpenOf),keep=op.length>1?(op.find(k=>k.on||k.kidOn)||op[op.length-1]):null;
-  return list.map(k=>snNode(k,lvl,keep&&k!==keep?false:undefined)).join('')}
-function snCloseSibs(row){const c=row&&row.parentElement;if(!c)return;[...c.children].forEach(r=>{if(r===row||!r.classList.contains('sn-row'))return;const sub=r.nextElementSibling;
-  if(sub&&sub.classList.contains('sn-sub')&&!sub.hidden){sub.hidden=true;const car=r.querySelector('.sn-car');if(car)car.textContent='▸';const k=(r.querySelector('[data-snk]')||{}).dataset;if(k&&k.snk)SNST[k.snk]=false}})}
-function snNode(x,lvl,force){const open=force===false?false:snOpenOf(x);
-  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${x.kids&&x.kids.length?` data-snk="${esc(x.key)}"`:''} title="${esc(x.t)}"><span class="sn-ic">${icoE(x.ic)}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${x.kids&&x.kids.length?`<button class="sn-car" data-sntog="${esc(x.key)}" aria-label="Show / hide">${open?'▾':'▸'}</button>`:''}</div>
-    ${x.kids&&x.kids.length?`<div class="sn-sub"${open?'':' hidden'}>${snList(x.kids,lvl+1)}</div>`:''}`}
-function snOpen(on){const b=document.body,was=b.classList.contains('snopen');if(on===was)return;b.classList.toggle('snopen',on);b.classList.remove('sncol');
-  if(on)setTimeout(()=>{const x=document.querySelector('.snav .sn-x');if(x)x.focus()},260);
+const snId=x=>x.key||x.attrs||x.t;
+const snSig=nodes=>{const w=xs=>xs.map(x=>[snId(x),x.t,x.ic,x.g||'',x.c||'',x.kids&&x.kids.length?w(x.kids):0]);return JSON.stringify(w(nodes))};
+const snHas=x=>!!(x.kids&&x.kids.length);
+const snDeepOn=x=>!!(x.on||x.kidOn||(x.kids||[]).some(snDeepOn));
+function snNode(x,lvl,open){const k=snHas(x);
+  return `<div class="sn-row${x.on?' on':''}${x.g?' sn-main g-'+x.g:''}${k&&open?' exp':''}" data-snid="${esc(snId(x))}" style="${x.c?'--oc:'+x.c:''}"><button class="sn-item" ${x.attrs}${k?` data-snk="${esc(snId(x))}" aria-expanded="${open?'true':'false'}"`:''} title="${esc(x.t)}"><span class="sn-ic">${icoE(x.ic)}</span><span class="sn-lbl">${esc(x.t)}</span>${x.n?`<span class="sn-n">${x.n}</span>`:''}</button>${k?`<button type="button" class="sn-car" tabindex="-1" aria-hidden="true">▸</button>`:''}</div>
+    ${k?`<div class="sn-sub${open?' open':''}"${open?'':' hidden'}>${snList(x.kids,lvl+1)}</div>`:''}`}
+function snList(list,lvl){const cur=list.find(k=>snHas(k)&&snDeepOn(k));return list.map(k=>snNode(k,lvl,k===cur)).join('')}   // only the list holding the current page starts open
+function snCur(nodes){let r=null;const w=xs=>xs.forEach(x=>{if(x.on)r=x;if(x.kids)w(x.kids)});w(nodes);return r}
+function snavHTML(nodes,title){SNQ={nodes,title};const c=snCur(nodes);
+  return `<button class="sn-mbar" data-snm aria-label="Open the menu"><span class="sn-mb">☰</span><span class="sn-ml">${c?icoE(c.ic)+esc(c.t):esc(title)}</span></button>`}
+/* put the tabs into #seg but KEEP the drawer element — so a refresh never resets its scroll, open lists or a tap in progress */
+function segPaint(html){const seg=$('#seg');let nav=seg.querySelector(':scope>nav.snav'),bk=seg.querySelector(':scope>.sn-back');
+  [...seg.children].forEach(c=>{if(c!==nav&&c!==bk)c.remove()});seg.insertAdjacentHTML('afterbegin',html);
+  if(!bk)seg.insertAdjacentHTML('beforeend','<div class="sn-back" data-snm></div>');
+  if(!nav){seg.insertAdjacentHTML('beforeend','<nav class="snav" aria-label="Menu"></nav>')}snSync()}
+function snSync(){const nav=document.querySelector('#seg>nav.snav');if(!nav||!SNQ)return;const {nodes,title}=SNQ,sig=snSig(nodes)+'|'+title;
+  if(nav.dataset.sig!==sig){const st=nav.scrollTop;nav.innerHTML=`<div class="sn-top"><span class="b3 logo3f sn-logo" aria-hidden="true"></span><span class="sn-title">3FMS SYSTEM<small>${esc(title)}</small></span><button type="button" class="sn-x" data-snm aria-label="Close the menu">✕</button></div>${snList(nodes,0)}`;nav.dataset.sig=sig;nav.scrollTop=st;return}
+  const all=[];const w=xs=>xs.forEach(x=>{all.push(x);if(x.kids)w(x.kids)});w(nodes);
+  all.forEach(x=>{const r=nav.querySelector(`.sn-row[data-snid="${CSS.escape(snId(x))}"]`);if(!r)return;r.classList.toggle('on',!!x.on);
+    const it=r.querySelector(':scope>.sn-item'),n=it&&it.querySelector('.sn-n');if(!it)return;
+    if(x.n){if(n){if(n.textContent!==String(x.n))n.textContent=x.n}else{const car=it.querySelector('.sn-lbl');car.insertAdjacentHTML('afterend',`<span class="sn-n">${x.n}</span>`)}}else if(n)n.remove()})}
+const snRM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function snSet(sub,open,anim){if(!sub||!sub.classList.contains('sn-sub'))return;const row=sub.previousElementSibling,it=row&&row.querySelector(':scope>.sn-item');
+  if(sub.classList.contains('open')===open&&sub.hidden===!open)return;
+  sub.classList.toggle('open',open);if(row)row.classList.toggle('exp',open);if(it)it.setAttribute('aria-expanded',open?'true':'false');clearTimeout(sub.__t);
+  if(!anim||snRM()){sub.hidden=!open;sub.style.height='';sub.style.opacity='';return}
+  if(open){sub.hidden=false;const h=sub.scrollHeight;sub.style.height='0px';sub.style.opacity='0';void sub.offsetHeight;sub.style.height=h+'px';sub.style.opacity='1'}
+  else{sub.style.height=sub.scrollHeight+'px';sub.style.opacity='1';void sub.offsetHeight;sub.style.height='0px';sub.style.opacity='0'}
+  sub.__t=setTimeout(()=>{sub.style.height='';sub.style.opacity='';if(!sub.classList.contains('open'))sub.hidden=true},240)}
+/* tap a bar that has a list: open it and close the other lists on the same level */
+function snToggleRow(row){const sub=row&&row.nextElementSibling;if(!sub||!sub.classList.contains('sn-sub'))return;const open=!sub.classList.contains('open');
+  if(open)[...row.parentElement.children].forEach(c=>{if(c!==sub&&c.classList.contains('sn-sub'))snSet(c,false,true)});
+  snSet(sub,open,true);if(open)setTimeout(()=>{const nav=row.closest('nav.snav');if(!nav)return;const b=sub.getBoundingClientRect(),n=nav.getBoundingClientRect();if(b.bottom>n.bottom)nav.scrollBy({top:Math.min(b.bottom-n.bottom+12,row.getBoundingClientRect().top-n.top-8),behavior:snRM()?'auto':'smooth'})},250)}
+/* when the menu opens: the list of the current page is open, the others closed */
+function snFollow(){const nav=document.querySelector('#seg>nav.snav');if(!nav)return;const on=[...nav.querySelectorAll('.sn-row.on')].pop(),keep=new Set();
+  let r=on;while(r){const sub=r.parentElement&&r.parentElement.closest('.sn-sub');if(!sub)break;keep.add(sub);r=sub.previousElementSibling}
+  nav.querySelectorAll('.sn-sub').forEach(s=>snSet(s,keep.has(s),false));if(on){const n=nav.getBoundingClientRect(),b=on.getBoundingClientRect();if(b.top<n.top+60||b.bottom>n.bottom)nav.scrollTop+=b.top-n.top-120}}
+/* light up the tapped item at once (and its main bar), update the ☰ label */
+function snMark(it){const nav=it.closest('nav.snav');if(!nav)return;nav.querySelectorAll('.sn-row.on').forEach(r=>r.classList.remove('on'));const row=it.closest('.sn-row');row.classList.add('on');
+  let s=row.parentElement.closest('.sn-sub');while(s){const pr=s.previousElementSibling;if(pr&&pr.classList.contains('sn-main'))pr.classList.add('on');s=pr?pr.parentElement.closest('.sn-sub'):null}
+  const ml=document.querySelector('#seg .sn-ml'),ic=it.querySelector('.sn-ic'),lb=it.querySelector('.sn-lbl');if(ml&&ic&&lb)ml.innerHTML=ic.innerHTML+esc(lb.textContent)}
+function snOpen(on){const b=document.body,was=b.classList.contains('snopen');if(on===was)return;if(on)snFollow();b.classList.toggle('snopen',on);b.classList.remove('sncol');
+  if(on)setTimeout(()=>{const x=document.querySelector('.snav .sn-x');if(x)x.focus({preventScroll:true})},260);
   try{if(on)history.pushState({sn:1},'');else if(history.state&&history.state.sn)history.back()}catch(e){}}
-/* a menu bar that has a list under it (▸): tapping the whole bar opens / closes the list — it does not jump to a page
-   (only on the collapsed desktop rail, where lists can't show, it still goes to the page) */
-function snToggle(row){const sub=row&&row.nextElementSibling,car=row&&row.querySelector('.sn-car');if(!sub||!sub.classList.contains('sn-sub'))return false;
-  sub.hidden=!sub.hidden;if(!sub.hidden)snCloseSibs(row);if(car)car.textContent=sub.hidden?'▸':'▾';const k=(row.querySelector('[data-snk]')||{}).dataset;if(k&&k.snk){SNST[k.snk]=!sub.hidden;try{localStorage.setItem('fms_snst',JSON.stringify(SNST))}catch(_){}}return true}
-document.addEventListener('click',e=>{const b=e.target.closest('.snav .sn-item[data-snk]');if(!b)return;
-  if(window.innerWidth>=900&&document.body.classList.contains('sncol'))return;
-  if(snToggle(b.closest('.sn-row'))){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('click',e=>{const nav=e.target.closest('#seg>nav.snav');if(!nav)return;
+  const car=e.target.closest('.sn-car'),it=e.target.closest('.sn-item');
+  if(car||(it&&it.dataset.snk!==undefined)){e.preventDefault();e.stopPropagation();snToggleRow((car||it).closest('.sn-row'));return}
+  if(!it)return;if(it.__snGo){it.__snGo=0;return}
+  e.preventDefault();e.stopPropagation();snMark(it);snOpen(false);
+  requestAnimationFrame(()=>setTimeout(()=>{if(!it.isConnected)return;it.__snGo=1;it.click()},20))},true);
 window.addEventListener('popstate',()=>{if(document.body.classList.contains('snopen'))document.body.classList.remove('snopen')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('snopen'))snOpen(false)});
 document.body&&document.body.classList.remove('sncol');   // phone Back = close the menu
@@ -4625,8 +4663,6 @@ document.body&&document.body.classList.remove('sncol');   // phone Back = close 
       if(view==='pos'&&$('#posq')){const i=$('#posq');i.value=p.code;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));q.value='';return}
       toast(p.name+': '+qf(p.avail)+' '+p.unit+' in stock');return}
     if(!e.target.closest('#hsrch'))out.classList.remove('on')})})();
-function snCur(nodes){let r=null;const w=xs=>xs.forEach(x=>{if(x.on)r=x;if(x.kids)w(x.kids)});w(nodes);return r}
-function snavHTML(nodes,title){const c=snCur(nodes);return `<button class="sn-mbar" data-snm aria-label="Open the menu"><span class="sn-mb">☰</span><span class="sn-ml">${c?icoE(c.ic)+esc(c.t):esc(title)}</span></button><div class="sn-back" data-snm></div><nav class="snav" aria-label="Menu"><div class="sn-top"><span class="b3 logo3f sn-logo" aria-hidden="true"></span><span class="sn-title">3FMS SYSTEM<small>${esc(title)}</small></span><button type="button" class="sn-x" data-snm aria-label="Close the menu">✕</button></div>${snList(nodes,0)}</nav>`}
 
 /* ---------- OPERATIONS HOME: what matters NOW (clean, one look) ---------- */
 function opsHomeHTML(prepTodo,dispTodo,way){
