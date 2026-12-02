@@ -2227,7 +2227,7 @@ html body.sidenav #seg .snav .sn-item:focus-visible{outline:3px solid #F5C518!im
     <button id="l-users">Users &amp; PINs</button>
     <button id="l-report">Open Google Sheet report</button>
     <button id="l-import">Import offline backup</button>
-    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 2 · 9:00 PM</b></span>
+    <span class="appver" style="font-size:12px;color:var(--muted);align-self:center">App version: <b>Dec 2 · 10:45 PM</b></span>
   </div>
   <input type="file" id="file" accept=".json" hidden>
 </div>
@@ -7050,15 +7050,15 @@ async function rcpClick(e){const b=e.target.closest&&e.target.closest('button');
       try{ST=await api('api_prodSet',session.token,tk,{pack:(src.pack||[]).map(x=>({code:x.code,per:x.per||0})),std:'',batch:src.batch||''});stCache();box.classList.remove('on');drawStock();toast('Recipe copied to '+rcName(tk))}catch(er){alert(errMsg(er))}};return true}
   return false}
 /* batches saved before "Paid from" existed → set it now (manager) */
-const prPayLbl=pf=>pf==='drawer'?'cash drawer':pf==='owner'?"owner's own money":pf==='later'?'not paid yet / separately':/^acc:/.test(pf||'')?(((ST.accounts||[]).find(a=>'acc:'+a.id===pf)||{}).name||'money account'):'';
+const prPayLbl=pf=>pf==='drawer'?'cash drawer':pf==='owner'?"owner's own money":pf==='later'?'not paid yet / separately':pf==='exp'?'already recorded as an expense':/^acc:/.test(pf||'')?(((ST.accounts||[]).find(a=>'acc:'+a.id===pf)||{}).name||'money account'):'';
 function prPayDialog(no){const b=(ST.prod||[]).find(x=>x.no===no);if(!b)return;const box=stBox();
   $('#stb').innerHTML=`<h2>Paid from — ${esc(b.no)}</h2><p class="unit">Saved ${stamp(b.at)} by ${esc(b.by)}, before "Paid from" existed. Other costs <b>${peso(b.extra)}</b>${b.extraBy?' ('+Object.entries(b.extraBy).map(([k,v])=>({labor:'manpower',gas:'gas',power:'electricity',other:'others'}[k])+' '+peso(v)).join(', ')+')':''}.</p>
     <label>Paid from<select class="edit-in" id="pp-pf">${prPayOpts().map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>
-    <div class="unit" style="margin-top:8px">Cash drawer = a cash out is made now in the open drawer (Z reading) · money account = taken from it on the batch date · owner = your own money put into the business.<br><b>Already recorded the payment somewhere?</b> Choose "Not paid yet / paid separately" so it is not counted twice.</div>
+    <div class="unit" style="margin-top:8px">Cash drawer = a cash out is made now in the open drawer (Z reading) · money account = taken from it on the batch date · owner = your own money put into the business.<br><b>Already recorded these costs in Expenses or as a POS cash-out (expense)?</b> Choose <b>"Already recorded as an expense"</b> — no money moves again, and the P&L counts the cost once (in the product cost), not twice.</div>
     <div class="row-end"><button class="btn" data-x>Cancel</button><button class="go" id="pp-ok">Save</button></div>`;box.classList.add('on');
   $('#pp-ok').onclick=async()=>{const pf=$('#pp-pf').value;if(!pf){alert('Choose where the money was paid from');return}
     try{ST=await api('api_prodPay',session.token,b.no,pf);stCache();box.classList.remove('on');drawStock();toast(b.no+' — paid from '+prPayLbl(pf))}catch(er){alert(errMsg(er))}}}
-function prPayOpts(){const m=me.role==='manager',o=[['','— choose —'],['drawer','Cash drawer (POS)']];if(m)(ST.accounts||[]).filter(a=>a.link!=='pos-cash').forEach(a=>o.push(['acc:'+a.id,'Money account: '+a.name]));if(m)o.push(['owner',"Owner's own money"]);o.push(['later','Not paid yet / paid separately']);return o}
+function prPayOpts(){const m=me.role==='manager',o=[['','— choose —'],['drawer','Cash drawer (POS)']];if(m)(ST.accounts||[]).filter(a=>a.link!=='pos-cash').forEach(a=>o.push(['acc:'+a.id,'Money account: '+a.name]));if(m)o.push(['owner',"Owner's own money"]);if(m)o.push(['exp','Already recorded as an expense']);o.push(['later','Not paid yet / paid separately']);return o}
 const prGp=(u,p)=>p&&+p.retail>0&&u!=null?Math.round((p.retail-u)/p.retail*1000)/10:null;
 function prodRefresh(){prodAuto();if(me.role==='manager'){let t=0;prodF.used.forEach((l,k)=>{const p=pBy(l.code),a=p&&+l.qty>0?r2(+l.qty*(p.cost||0)):0;t+=a;const e=document.getElementById('prua'+k);if(e)e.textContent=a?peso(a):''});const T=document.getElementById('prutot');if(T)T.textContent=peso(r2(t))}prodF.used.forEach((l,k)=>{if(!l.auto)return;const e=document.querySelector(`[data-prq="used:${k}"]`);if(e&&e!==document.activeElement)e.value=l.qty});prchkSync();
   const C=prodCostJS(),mgr=me.role==='manager',mn=ST.minGp!=null?+ST.minGp:20;C.unit.forEach((u,k)=>{const e=document.getElementById('prcu'+k);if(!e)return;const p=pBy((prodF.made[k]||{}).code),g=mgr&&prodF.kind!=='conv'?prGp(u,p):null;e.innerHTML=(u!=null?peso(u):'—')+(g!=null?`<br><small class="${g<mn?'prm-bad':'unit'}">sells ${peso(p.retail)} · margin ${g}%</small>`:'')});
