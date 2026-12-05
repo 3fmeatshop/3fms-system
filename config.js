@@ -14,3 +14,21 @@ window.TS_SITE = '';
 // Example: window.NEW_PRODUCTS = ['Japanese Siomai', 'Beef Bulalo (Fresh)'];
 // Leave it empty [] to hide the section.
 window.NEW_PRODUCTS = [];
+
+// 📣 PROMO POSTERS — one pops up when a customer opens the shop (once a day on each phone/computer).
+// newCustomer: shown to visitors who are not logged in and to customers who have NOT used their first-order voucher yet.
+// posters:     the DEFAULT posters for everyone else (voucher already used or expired, wholesale, bulk).
+//              Put 2 or more and they take turns, one per day.
+// For each poster:
+//   image: the poster file uploaded to the top of the GitHub repo (portrait, best 1080 x 1350).
+//   until: last day to show it (YYYY-MM-DD), or '' for no end date.
+//   link:  where tapping the poster goes ('' = the product list).
+//   on:    false = hide this poster.
+// on: false (at the top) = turn ALL promo popups off.
+window.PROMO = {
+  on: true,
+  newCustomer: { image: 'promo.jpg', until: '', link: '', alt: 'First order? P50 off + free delivery for 5 kg and up' },
+  posters: [
+    { image: 'promo-default.jpg', until: '', link: '', alt: 'Free delivery for orders 5 kg and up' }
+  ]
+};
