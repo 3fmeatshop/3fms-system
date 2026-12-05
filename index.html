@@ -721,6 +721,8 @@ body{background:#fff!important;background-image:none!important}
 .pm-x{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#222;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:grid;place-items:center}
 .pm-x:hover{background:#C0111F;color:#fff}
 @media (max-width:760px){.pm-x{top:-12px;right:-6px}}
+.cartbar{display:none!important}
+@media (max-width:760px){body.vshop main#view{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -1041,7 +1043,7 @@ function setQty(code,v){const p=prod(code);if(!p)return;v=Math.max(0,Math.round(
   if(v>p.avail){v=Math.floor(p.avail);toast('Sorry — that is the most we can take for '+p.name+' today')}
   if(v>0)cart[code]=v;else delete cart[code];saveCart();}
 function cartLines(){return Object.entries(cart).map(([c,qty])=>{const p=prod(c);return p?{p,qty,amt:Math.round(qty*priceOf(p)*100)/100}:null}).filter(Boolean)}
-function cartBar(){const L=cartLines(),b=$('#cartbar');if(!L.length||isBulk()||view!=='shop'){b.hidden=true;return}
+function cartBar(){const L=cartLines(),b=$('#cartbar');if(true||!L.length||isBulk()||view!=='shop'){b.hidden=true;return}   /* bottom cart bar removed: the header Cart and the "just added" popup cover it */
   b.hidden=false;const k=cartKg(),f=freeKg();$('#cbn').textContent='🧺 '+L.length+' item'+(L.length>1?'s':'')+' · '+fmt(k)+' kg'+(!isWs()&&f?(k>=f?' · 🎉 FREE delivery':' · '+fmt(Math.round((f-k)*1000)/1000)+' kg more for FREE delivery'):'');$('#cbt').textContent=peso(L.reduce((a,l)=>a+l.amt,0));}
 const cartKg=()=>Math.round(cartLines().reduce((a,l)=>a+l.qty*(l.p.kg||0),0)*1000)/1000;
 const freeKg=()=>(info&&info.set&&info.set.freeKg)||0;
