@@ -819,6 +819,25 @@ html{font-synthesis:none}
   .cgrid{grid-template-columns:repeat(4,1fr)!important}
   .modal .box,.sheet{max-height:calc(100vh - 24px);overflow:auto}
 }
+
+/* ---- "Skip the palengke" slide: meat photo on the right, dark slanted panel for the words ---- */
+.bn-s.s-pal.ph::after{background:linear-gradient(180deg,#24090C,#150406);opacity:.95;clip-path:polygon(0 0,46% 0,38% 100%,0 100%)}
+.bn-s.s-pal .bn-cut{position:absolute;inset:0;z-index:1;background:var(--gold);clip-path:polygon(46% 0,46.7% 0,38.7% 100%,38% 100%);font-style:normal}
+.bn-s.s-pal:not(.ph) .bn-cut{display:none}
+.bn-s.s-pal.ph .bn-t{max-width:40%}
+.bn-s.s-pal.ph .bn-t h1{color:#fff}.bn-s.s-pal.ph .bn-t small{color:var(--gold)}
+.bn-s.s-pal .bn-ph{object-position:100% 50%}
+.bn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bn-chips span{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 14px;font-size:var(--fs-sm);font-weight:600;color:#fff}
+.bn-s:not(.ph) .bn-chips span{color:var(--ink);border-color:rgba(0,0,0,.2)}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+  .bn-s.s-pal.ph::after{clip-path:polygon(0 0,64% 0,54% 100%,0 100%)}
+  .bn-s.s-pal .bn-cut{clip-path:polygon(64% 0,65.2% 0,55.2% 100%,54% 100%)}
+  .bn-s.s-pal.ph .bn-t{max-width:58%}
+  .bn-chips{display:none}
+  .bn-s.s-pal .bn-t small{letter-spacing:1px;white-space:nowrap}
+}
+@media (max-height:500px) and (max-width:1000px){.bn-s.s-pal.ph .bn-t{max-width:50%}.bn-s.s-pal.ph .bn-t p{max-width:360px}}
 </style>
 </head>
 <body>
@@ -938,11 +957,11 @@ function banners(){const s=info.set||{},f=fmt(s.freeKg||5),dd=longDay(info.deliv
   return [
    {c:'b-red',k:'Free delivery',h:'FREE<br>DELIVERY!',p:`For <b>${f} kg and up</b> · wholesale always free`,tag:`Min. ${f} kg`,art:A[2].svg,fl:['🥩','🍗','📦']},
    {c:'b-cream',k:'Order today',h:'ORDER NGAYON,<br>DELIVER BUKAS!',p:`Next delivery: <b>${esc(dd)}</b>`,tag:'Sariwa!',art:A[0].svg,fl:['🥩','🌿','⭐']},
-   {c:'b-rose',k:'Fresh · Frozen · Fine cuts',h:'SKIP THE<br>PALENGKE!',p:'Sariwang karne, hatid sa pinto mo — walang pila, walang init.',tag:'Walang pila!',art:A[1].svg,fl:['🍖','🥓','🌿']}]}
+   {c:'b-rose s-pal',cut:1,k:'Fresh · Frozen · Fine cuts',h:'SKIP THE<br>PALENGKE!',p:'Sariwang karne, hatid sa pinto mo — walang pila, walang init.',x:'<div class="bn-chips"><span>Pork</span><span>Beef</span><span>Chicken</span></div>',tag:'Walang pila!',art:A[1].svg,fl:['🍖','🥓','🌿']}]}
 function hero(){const B=banners();bnI%=B.length;
   const PH=window.BNPH=window.BNPH||{};   /* 📷 your own banner photo: upload banner1.jpg / banner2.jpg / banner3.jpg to the top of the GitHub repo */
   return `<div class="bn" id="bn" aria-roledescription="carousel">${B.map((b,i)=>`<div class="bn-s ${b.c}${i===bnI?' on':''}${PH[i]===true?' ph':''}" aria-hidden="${i!==bnI}">${PH[i]===false?'':`<img class="bn-ph" src="banner${i+1}.jpg" alt="" onload="BNPH[${i}]=true;this.parentNode.classList.add('ph')" onerror="BNPH[${i}]=false;this.remove()">`}
-      <div class="bn-t"><small>${b.k}</small><h1>${b.h}</h1><p>${b.p}</p><button class="btn gold sm" data-v="info">How to order →</button></div>
+      ${b.cut?'<i class="bn-cut"></i>':''}<div class="bn-t"><small>${b.k}</small><h1>${b.h}</h1><p>${b.p}</p>${b.x||''}<button class="btn gold sm" data-v="info">How to order →</button></div>
       <div class="bn-a"><span class="fl f1">${b.fl[0]}</span><span class="fl f2">${b.fl[1]}</span><span class="fl f3">${b.fl[2]}</span>${b.art.replace('viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice"','viewBox="0 70 600 390" preserveAspectRatio="xMidYMid slice"')}<span class="bn-tag">${b.tag}</span></div></div>`).join('')}
     <button class="bn-nav prev" data-bn="-1" aria-label="Previous">‹</button><button class="bn-nav next" data-bn="1" aria-label="Next">›</button>
     <div class="bn-dots">${B.map((b,i)=>`<button data-bn-go="${i}" class="${i===bnI?'on':''}" aria-label="Banner ${i+1}"></button>`).join('')}</div></div>`}
