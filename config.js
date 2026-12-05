@@ -9,3 +9,8 @@ window.SB_URL = 'https://jcanexvhiafixylrfqyr.supabase.co';
 window.SB_KEY = 'sb_publishable_hL99UrC3OZoYwgW16Xh04A_d2V7XZ2C';
 // 🤖 Cloudflare Turnstile "I am human" check — the SITE key (public). Leave blank to switch it off.
 window.TS_SITE = '';
+
+// 🆕 NEW PRODUCTS on the home page — type the product names exactly as they show in the shop, between quotes, separated by commas.
+// Example: window.NEW_PRODUCTS = ['Japanese Siomai', 'Beef Bulalo (Fresh)'];
+// Leave it empty [] to hide the section.
+window.NEW_PRODUCTS = [];

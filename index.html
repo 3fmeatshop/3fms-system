@@ -632,6 +632,65 @@ header .hb:hover{box-shadow:0 4px 12px rgba(60,0,5,.3)}
   header .brand{min-height:52px;--lg:42px}
   header .hsearch{height:44px;padding:4px}header .hsgo{width:50px}
 }
+/* 🧾 SIMPLE PRODUCT CARDS — centred grid of white cards: photo, name, price, − qty +, ADD TO CART */
+#prods.sec-h{text-align:center}
+#prods.sec-h small{display:none}
+#prods.sec-h h2{font-family:var(--cond);font-weight:500;font-size:clamp(20px,1.8vw,26px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:10px 0 4px}
+#prods.sec-h p{margin:0 auto;font-size:14px;color:var(--muted)}#prods.sec-h i{display:block;font-size:12.5px}
+#prods .ctabs{justify-content:center;border-bottom:0}
+.grid.sgrid{grid-template-columns:repeat(auto-fill,196px)!important;justify-content:center;gap:12px!important;max-width:1060px;margin:0 auto}
+.sgrid .prod.tile{border:0;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:14px 12px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff}
+.sgrid .prod.tile:hover{transform:none;border:0;box-shadow:0 8px 22px rgba(0,0,0,.1)}
+.sgrid .prod.tile .pimg{width:100%;margin:0 0 10px;border:0;border-radius:6px;aspect-ratio:4/3}
+.sgrid .prod.tile .pimg .pem{font-size:64px}
+.sgrid .sbody{display:flex;flex-direction:column;align-items:center;width:100%;flex:1}
+.snm{font-size:15px;font-weight:500;line-height:1.25;color:var(--ink);min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.sunit{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sprice{font-weight:800;font-size:15px;color:var(--ink);margin:6px 0 2px}
+.sws{font-size:12px;color:var(--muted)}
+.sq{display:inline-flex;align-items:center;margin-top:auto;padding-top:0;border:1.5px solid #3a2a2c;border-radius:8px;height:36px;overflow:hidden;background:#fff}
+.sbody .sq{margin-top:14px}
+.sq button{width:32px;height:100%;border:0;background:#fff;font-size:18px;color:#3a2a2c;cursor:pointer}.sq button:hover{background:var(--rosel);color:var(--red)}
+.sq input{width:42px;height:100%;border:0;text-align:center;font-size:15px;font-weight:600;color:var(--ink);background:#fff;-moz-appearance:textfield;appearance:textfield}
+.sq input::-webkit-outer-spin-button,.sq input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sadd{margin-top:12px;border:0;border-radius:8px;background:#C0111F;color:#fff;font:600 13px system-ui;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;min-width:120px;cursor:pointer;transition:background .15s}
+.sadd:hover:not(:disabled){background:var(--red)}.sadd.done,.sadd.done:hover:not(:disabled){background:var(--green)}.sadd:disabled{background:#cfc4c2;cursor:not-allowed}
+.sgrid .avail{margin-top:10px}
+.pd-more .prod.tile{border:0;padding:12px 10px 16px;text-align:center;align-items:center;background:#fff}
+.prod.tile:has(.sbody) .pimg{width:100%;align-self:stretch;margin:0 0 10px;border:0;border-radius:6px;aspect-ratio:4/3}
+.sbody{display:flex;flex-direction:column;align-items:center;width:100%;flex:1}
+@media (max-width:760px){
+  .grid.sgrid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .sgrid .prod.tile{padding:10px 8px 14px}
+  .snm{font-size:14px}.sadd{width:100%;min-width:0;padding:10px 6px;font-size:12px}
+}
+/* ⬜ pure white shop background; cards get a thin grey line so they still stand out */
+body{background:#fff!important;background-image:none!important}
+.sgrid .prod.tile,.pd-more .prod.tile{border:0!important;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04);transition:box-shadow .2s,transform .2s}
+.sgrid .prod.tile:hover,.pd-more .prod.tile:hover{border:0!important;transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.11),0 2px 6px rgba(0,0,0,.05)}
+/* 🛒 just-added popup */
+#apop{position:fixed;top:calc(var(--hh,86px) + 10px);right:16px;z-index:60;width:340px;max-width:calc(100vw - 24px);background:#fff;border:0;border-radius:14px;padding:14px 18px 16px;box-shadow:0 10px 30px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.06);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+#apop.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.ap-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #e6e6e6}
+.ap-h b{font:600 12.5px system-ui;letter-spacing:.04em;text-transform:uppercase;color:#222}
+.ap-h button{border:0;background:none;font-size:26px;line-height:1;color:#222;cursor:pointer;padding:0 2px}
+.ap-r{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:start;padding:12px 0 14px}
+.ap-i{width:56px;height:44px;position:relative;display:grid;place-items:center;font-size:30px;overflow:hidden}.ap-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ap-n{font-size:15px;color:#333;line-height:1.25}.ap-n small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.ap-q{font-size:13px;color:#333;white-space:nowrap}
+.ap-v{display:block;width:100%;border:1.5px solid #C0111F;background:#fff;color:#C0111F;font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;padding:11px;border-radius:8px;cursor:pointer}
+.ap-v:hover{background:#C0111F;color:#fff}
+.ap-c{display:block;margin:10px auto 0;border:0;background:none;color:#C0111F;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:760px){#apop{top:calc(var(--hh,120px) + 6px);right:12px;left:12px;width:auto}}
+/* 🆕 New products row */
+.nsec{text-align:center;margin-top:8px}
+.nsec small{display:inline-block;background:#C0111F;color:#fff;font:700 11px system-ui;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+#newp.sec-h h2{font-family:var(--cond);font-weight:500;font-size:clamp(20px,1.8vw,26px);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin:10px 0 4px}
+#newp.sec-h p{margin:0 auto;font-size:14px;color:var(--muted)}
+.grid.sgrid.nrow{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:196px;justify-content:safe center;overflow-x:auto;padding:8px 6px 22px;scroll-snap-type:x mandatory;margin-bottom:10px}
+.nrow .prod{scroll-snap-align:start}
+.nbadge{position:absolute;right:8px;top:8px;z-index:2;background:#C0111F;color:#fff;font:800 11px system-ui;letter-spacing:.1em;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(192,17,31,.35)}
+@media (max-width:760px){.grid.sgrid.nrow{grid-auto-columns:46%;gap:8px!important}}
 </style>
 </head>
 <body>
@@ -777,9 +836,9 @@ function rShop(){
   const ql=q.trim().toLowerCase(),list=info.products.filter(p=>ql?(p.name+' '+p.cat).toLowerCase().includes(ql):(cat==='All'||p.cat===cat));
   $('#view').innerHTML=(ql?`<div class="srch-h"><b>${list.length} result${list.length===1?'':'s'} for “${esc(q.trim())}”</b><button class="btn sec sm" data-qclr>✕ Clear search</button></div>`:hero()+`
     ${!me?'':isWs()?`<div class="rule">✅ Wholesale account — wholesale prices and <b>free delivery</b>${info.set.wsMin?' · minimum order '+peso(info.set.wsMin):''}.</div>`:''}`)+`
-    ${!ql?bunSection():''}${ql?'':`<div class="sec-h" id="prods"><small>Today's products</small><h2>Choose your fresh cuts</h2><p>Fresh &amp; frozen meat, prepared the day before and delivered to your door.</p><i>*Prices are per kg or per pack. Availability changes daily.</i>
+    ${!ql?bunSection()+newSection():''}${ql?'':`<div class="sec-h" id="prods"><small>Today's products</small><h2>Choose your fresh cuts</h2><p>Fresh &amp; frozen meat, prepared the day before and delivered to your door.</p><i>*Prices are per kg or per pack. Availability changes daily.</i>
       ${cats.length>2?`<div class="ctabs" role="tablist">${cats.map(c=>`<button data-cat="${esc(c)}" role="tab" aria-selected="${c===cat}" class="${c===cat?'on':''}">${c==='All'?'All':esc(c)}</button>`).join('')}</div>`:''}</div>`}
-    ${list.length?`<div class="grid">${list.map(prodCard).join('')}</div>`:`<div class="empty">${ql?'No product matches “'+esc(q.trim())+'”. Try another word, like “pork” or “chicken”.':'No products found.'}</div>`}`;
+    ${list.length?`<div class="grid sgrid">${list.map(prodCard).join('')}</div>`:`<div class="empty">${ql?'No product matches “'+esc(q.trim())+'”. Try another word, like “pork” or “chicken”.':'No products found.'}</div>`}`;
   setLogos();bnWire();
 
 }
@@ -787,12 +846,11 @@ function prodCard(p){
   const inC=cart[p.code]||0,out=p.avail<1;
   const ph=p.photo&&window.SB_URL?window.SB_URL.replace(/\/$/,'')+'/storage/v1/object/public/products/'+p.photo:'';
   const tint=['#FDECEA','#FFF3D6','#EAF4EC','#EDEBFA','#FCE9F1','#E8F1FA'][[...String(p.cat)].reduce((a,c)=>a+c.charCodeAt(0),0)%6];
-  return `<div class="prod tile${out?' out':''}${ph?' hasph':''}" data-p="${esc(p.code)}"><div class="pimg${ph?'':' noph'}" style="${ph?'':'background:'+tint}">${ph?`<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.closest('.prod').classList.remove('hasph');this.parentNode.classList.add('noph');this.replaceWith(Object.assign(document.createElement('span'),{className:'em pem',textContent:'${emo(p.cat)}'}))">`:`<span class="em pem">${emo(p.cat)}</span>`}${out?'<span class="pso">Unavailable today</span>':''}</div>
-    <div class="top"><div style="min-width:0"><b>${esc(p.name)}</b><span class="cat">${esc(p.cat)} · per ${p.unit==='Kg'?'kg':p.unit.toLowerCase()}${p.unit!=='Kg'&&p.kg?' ('+fmt(p.kg)+' kg)':''}</span></div></div>
-    ${!me&&p.wholesale&&p.wholesale!==p.retail?`<div class="price2">Wholesale ${peso(p.wholesale)}</div>`:''}
-    <div class="pbot"><div class="price">${peso(priceOf(p))}<small>/${p.unit==='Kg'?'kg':p.unit.toLowerCase()}</small></div>
-      ${isBulk()?(out?'<span class="avail none">Unavailable today</span>':''):out?'<button class="add2 na" disabled>Unavailable today</button>':inC?`<div class="mstep" aria-label="In cart"><button data-dec="${esc(p.code)}" aria-label="Less">−</button><b>${fmt(inC)} ${uN(p,inC)}</b><button data-inc="${esc(p.code)}" aria-label="More">+</button></div>`
-        :`<button class="add2" data-add="${esc(p.code)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>Add</span></button>`}</div></div>`;
+  return `<div class="prod tile${out?' out':''}${ph?' hasph':''}" data-p="${esc(p.code)}"><div class="pimg${ph?'':' noph'}" style="${ph?'':'background:'+tint}">${ph?`<img src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.closest('.prod').classList.remove('hasph');this.parentNode.classList.add('noph');this.replaceWith(Object.assign(document.createElement('span'),{className:'em pem',textContent:'${emo(p.cat)}'}))">`:`<span class="em pem">${emo(p.cat)}</span>`}${out?'<span class="pso">Unavailable today</span>':''}${isNewP(p)?'<span class="nbadge">NEW</span>':''}</div>
+    <div class="sbody"><div class="snm">${esc(p.name)}</div><div class="sunit">per ${p.unit==='Kg'?'kg':esc(p.unit.toLowerCase())}${p.unit!=='Kg'&&p.kg?' · '+fmt(p.kg)+' kg':''}</div>
+    <div class="sprice">${peso(priceOf(p))}</div>${!me&&p.wholesale&&p.wholesale!==p.retail?`<div class="sws">Wholesale ${peso(p.wholesale)}</div>`:''}
+    ${isBulk()?(out?'<span class="avail none">Unavailable today</span>':''):out?'<button class="sadd" disabled>Unavailable today</button>':`<div class="sq"><button data-dec="${esc(p.code)}" aria-label="Less">−</button><input data-qty="${esc(p.code)}" type="number" inputmode="numeric" min="1" step="1" value="${inC||1}" aria-label="Quantity"><button data-inc="${esc(p.code)}" aria-label="More">+</button></div>
+    <button class="sadd${inC?' done':''}" data-add="${esc(p.code)}">${inC?'✓ In cart':'Add to cart'}</button>`}</div></div>`;
 }
 const NI={trk:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',shop:'<path d="M4 9.5 5.3 4.6A1 1 0 0 1 6.3 4h11.4a1 1 0 0 1 1 .6L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/><path d="M10 20v-4.5h4V20"/>',
   cart:'<path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/>',
@@ -807,6 +865,26 @@ const prod=c=>{if(!info)return undefined;if(String(c).startsWith('b:')){const b=
 const pBase=n=>String(n).replace(/\s*[\(\[].*$/,'').replace(/\s+[-–—]\s+.*$/,'').trim().toLowerCase();
 const pVarLab=(x,b)=>{const t=x.name.trim(),r=t.slice(b.length).replace(/^[\s\-–—(\[]+|[)\]\s]+$/g,'').trim();return t.toLowerCase().startsWith(b)&&r?r:t};
 const pPhoto=p=>p.photo&&window.SB_URL?window.SB_URL.replace(/\/$/,'')+'/storage/v1/object/public/products/'+p.photo:'';
+// 🆕 New products: the list in config.js (window.NEW_PRODUCTS, product names or codes) — or, if products carry a date added, the ones added in the last 45 days
+function newList(){if(!info)return[];const P=info.products,L=window.NEW_PRODUCTS;
+  if(Array.isArray(L)&&L.length){const out=[];L.forEach(x=>{const k=String(x).trim().toLowerCase();const p=P.find(p=>String(p.code).toLowerCase()===k||String(p.name).trim().toLowerCase()===k);if(p&&!out.includes(p))out.push(p)});return out}
+  const dk=['created_at','createdAt','created','added','added_at','date_added'],d=p=>{for(const k of dk)if(p[k]){const t=Date.parse(p[k]);if(t)return t}return 0},lim=Date.now()-45*864e5;
+  return P.filter(p=>d(p)>lim).sort((a,b)=>d(b)-d(a)).slice(0,10)}
+const isNewP=p=>newList().includes(p);
+function newSection(){const L=newList();if(!L.length)return'';
+  return `<div class="sec-h nsec" id="newp"><small>Just arrived</small><h2>New products</h2><p>Bago sa 3F — try them first!</p></div><div class="grid sgrid nrow">${L.map(prodCard).join('')}</div>`}
+// 🛒 "Just added to your cart" popup (top right on computers, top of the screen on phones)
+let apT=0;
+function addedPop(c){const p=prod(c);if(!p)return;let el=document.getElementById('apop');
+  if(!el){el=document.createElement('div');el.id='apop';el.setAttribute('role','status');document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target.closest('[data-apx],[data-v]'))apClose()});
+    el.addEventListener('mouseenter',()=>clearTimeout(apT));el.addEventListener('mouseleave',()=>{apT=setTimeout(apClose,4000)})}
+  const ph=pPhoto(p),q=cart[c]||0;
+  el.innerHTML=`<div class="ap-h"><b>Just added to your cart</b><button data-apx aria-label="Close">×</button></div>
+  <div class="ap-r"><div class="ap-i">${ph?`<img src="${esc(ph)}" alt="">`:emo(p.cat)}</div><div class="ap-n">${esc(p.name)}<small>${peso(priceOf(p))}/${uOf(p)}</small></div><div class="ap-q">Qty: ${fmt(q)} ${uN(p,q)}</div></div>
+  <button class="ap-v" data-v="cart">View cart</button><button class="ap-c" data-apx>Continue shopping</button>`;
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(apT);apT=setTimeout(apClose,6000)}
+function apClose(){const el=document.getElementById('apop');if(el)el.classList.remove('on');clearTimeout(apT)}
 // 📷 auto-zoom: trim the empty background around a product photo so the product sits in the centre and fills the frame (the whole product still shows)
 const FIT={};
 function fitPhoto(el){const src=el.currentSrc||el.src;if(!src||el.dataset.fit||src.startsWith('blob:')||src.startsWith('data:'))return;el.dataset.fit='1';
@@ -1476,7 +1554,7 @@ document.addEventListener('click',async e=>{
   if(d.pq){pq=+d.pq;rItem();return}
   if(d.pstep){pq=Math.max(1,pq+(+d.pstep));rItem();return}
   if(d.badd){bunAdd(d.badd,b);if(view==='shop')rShop();return}
-  if(d.padd){const p=prod(d.padd);if(!p)return;const fr=(document.querySelector('.pd-img img')||document.querySelector('.pd-img')).getBoundingClientRect();setQty(p.code,pq);nav();cartBar();flyToCart(fr,emo(p.cat),p.code);toast('🛒 '+fmt(cart[p.code]||0)+' '+uN(p,cart[p.code]||0)+' '+p.name+' in your cart');rItem();return}
+  if(d.padd){const p=prod(d.padd);if(!p)return;const fr=(document.querySelector('.pd-img img')||document.querySelector('.pd-img')).getBoundingClientRect();setQty(p.code,pq);nav();cartBar();flyToCart(fr,emo(p.cat),p.code);addedPop(p.code);rItem();return}
   if(d.pshare){const p=prod(d.pshare),url=location.origin+location.pathname+location.search+'#p='+encodeURIComponent(d.pshare),t=p?p.name+' — '+peso(p.retail)+'/'+uOf(p)+' at 3F Meatshop':'3F Meatshop';
     try{if(navigator.share){await navigator.share({title:t,text:t,url});return}}catch(er){if(er&&er.name==='AbortError')return}
     try{await navigator.clipboard.writeText(url);toast('🔗 Link copied — paste it on Facebook or Messenger')}catch(er){prompt('Copy this link:',url)}return}
@@ -1486,12 +1564,12 @@ document.addEventListener('click',async e=>{
   if(d.v){if(d.v!=='orders')newsShown=null;if(pv){pv=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(er){}}view=d.v;if(view==='orders'){PH=true;if(me){orders=orders||null;loadOrders()}}render();scrollTo(0,0);return}
   if(d.cat!==undefined){cat=d.cat;rShop();const y=$('#prods');if(y&&y.getBoundingClientRect().top<80)y.scrollIntoView({block:'start'});return}
   if(d.lm){lmode=d.lm;rLogin();return}
-  if(d.inc||d.dec){const c=d.inc||d.dec,p=prod(c),st=stepOf(p),inp=document.querySelector(`[data-qty="${CSS.escape(c)}"]`);let v=+(inp&&inp.value)||cart[c]||0;v=d.inc?v+st:v-st;
+  if(d.inc||d.dec){const c=d.inc||d.dec,p=prod(c),st=stepOf(p),inp=(b.closest('.prod,.step,.sq')||document).querySelector(`[data-qty="${CSS.escape(c)}"]`)||document.querySelector(`[data-qty="${CSS.escape(c)}"]`);let v=+(inp&&inp.value)||cart[c]||0;v=d.inc?v+st:v-st;
     if(view==='cart'){setQty(c,v);rCart();cartBar();nav();return}
-    v=Math.max(0,Math.min(Math.floor(p.avail),Math.round(v)));if(inp)inp.value=v||'';if(cart[c]){setQty(c,v);rShop();nav();cartBar()}return}
-  if(d.add){const c=d.add,p=prod(c),inp=document.querySelector(`[data-qty="${CSS.escape(c)}"]`);let v=+(inp&&inp.value)||0;if(!v)v=stepOf(p)===0.5?1:1;
+    v=Math.max(cart[c]?0:1,Math.min(Math.floor(p.avail),Math.round(v)));if(inp)inp.value=v||'';if(cart[c]){setQty(c,v);rShop();nav();cartBar()}return}
+  if(d.add){const c=d.add,p=prod(c),inp=(b.closest('.prod')||document).querySelector(`[data-qty="${CSS.escape(c)}"]`)||document.querySelector(`[data-qty="${CSS.escape(c)}"]`);let v=+(inp&&inp.value)||0;if(!v)v=stepOf(p)===0.5?1:1;
     const from=(b.closest('.prod')||b).querySelector('.pimg img')||(b.closest('.prod')||b).querySelector('.em');const fr=from?from.getBoundingClientRect():b.getBoundingClientRect();
-    setQty(c,v);rShop();nav();cartBar();flyToCart(fr,emo(p.cat),c);toast('Added '+fmt(cart[c]||0)+' '+(p.unit==='Kg'?'kg':p.unit.toLowerCase())+' '+p.name);return}
+    setQty(c,v);rShop();nav();cartBar();flyToCart(fr,emo(p.cat),c);addedPop(c);return}
   if(d.rm){delete cart[d.rm];saveCart();rCart();nav();return}
   if(d.pay){pay=d.pay;rCart();return}
   if(d.again){const o=orders.find(x=>x.id===d.again);if(!o||!info)return;let added=0,miss=[];
